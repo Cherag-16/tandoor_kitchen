@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #FAF6F0;
+    --bg-secondary: #F4EDE2;
+    --text-primary: #1A110B;
+    --text-secondary: #5A4538;
+    --brand-terracotta: #9E4B2F;
+    --brand-gold: #BA8F4D;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF6F0;
+    color: #1A110B;
+  }
+
+  body {
+    background-color: #FAF6F0;
+    color: #1A110B;
+    overflow-x: hidden;
+    selection-background-color: #9E4B2F;
+    selection-color: #FFFFFF;
+  }
+
+  ::selection {
+    background: #9E4B2F;
+    color: #FFFFFF;
+  }
+}
+
+/* Custom Utilities for 3D Book & Editorial Layouts */
+@layer utilities {
+  .perspective-book {
+    perspective: 2400px;
+    transform-style: preserve-3d;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .glass-parchment {
+    background: rgba(250, 246, 240, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(158, 75, 47, 0.15);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(158, 75, 47, 0.12);
+  }
+
+  .paper-shadow {
+    box-shadow: 0 10px 30px -5px rgba(42, 24, 16, 0.08), 0 0 0 1px rgba(158, 75, 47, 0.06);
+  }
+
+  .book-gutter-shadow {
+    box-shadow: inset 18px 0 25px -10px rgba(42, 24, 16, 0.15), inset -18px 0 25px -10px rgba(42, 24, 16, 0.15);
+  }
+
+  .rattan-pattern {
+    background-color: #FAF6F0;
+    background-image: radial-gradient(rgba(158, 75, 47, 0.08) 1px, transparent 0), radial-gradient(rgba(158, 75, 47, 0.08) 1px, #FAF6F0 1px);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+  }
+
+  .dot-leader {
+    background-image: radial-gradient(circle, rgba(158, 75, 47, 0.4) 1px, transparent 1px);
+    background-size: 8px 8px;
+    background-repeat: repeat-x;
+    background-position: bottom;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4EDE2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CA7956;
+  border-radius: 9999px;
+  border: 2px solid #F4EDE2;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9E4B2F;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
