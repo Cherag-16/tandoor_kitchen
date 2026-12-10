@@ -280,3 +280,60 @@
     outline-offset: 2px;
   }
 }
+
+/* Accessible Surface-Aware Skeleton System */
+.tandur-skeleton[aria-busy="true"] {
+  --skeleton-tone: #ECE2D0;
+  --skeleton-tone: color-mix(in oklab, #FAF6F0 84%, #1A110B 16%);
+  --skeleton-highlight: #FDFBF7;
+  --skeleton-highlight: color-mix(in oklab, #FAF6F0 94%, #BA8F4D 16%);
+}
+
+.tandur-skeleton.tandur-skeleton-bar[aria-busy="true"] {
+  --skeleton-tone: #211710;
+  --skeleton-tone: color-mix(in oklab, #100C09 82%, #B88A46 18%);
+  --skeleton-highlight: #2F2117;
+  --skeleton-highlight: color-mix(in oklab, #19110C 74%, #D99A43 26%);
+}
+
+.tandur-skeleton[aria-busy="true"] :is(.sk-bar, .sk-media, .sk-chip) {
+  color: transparent;
+  user-select: none;
+  border-color: transparent;
+  background-color: var(--skeleton-tone);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes tandur-skeleton-sweep {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  .tandur-skeleton[aria-busy="true"] :is(.sk-bar, .sk-media, .sk-chip) {
+    background-image: linear-gradient(
+      110deg,
+      transparent 22%,
+      var(--skeleton-highlight) 50%,
+      transparent 78%
+    );
+    background-size: 200% 100%;
+    background-attachment: fixed;
+    animation: tandur-skeleton-sweep 1.8s linear infinite;
+  }
+}
+
+@media (forced-colors: active) {
+  .tandur-skeleton[aria-busy="true"] {
+    --skeleton-tone: GrayText;
+    --skeleton-highlight: GrayText;
+  }
+
+  .tandur-skeleton[aria-busy="true"] :is(.sk-bar, .sk-media, .sk-chip) {
+    forced-color-adjust: none;
+    background-image: none;
+  }
+}

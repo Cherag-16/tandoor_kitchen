@@ -27,7 +27,9 @@ import {
   Database,
   ShieldAlert,
   ArrowLeft,
+  AlertCircle,
 } from "lucide-react";
+import { AdminDashboardSkeleton } from "@/components/common/EditorialSkeletons";
 
 type AdminTab = "overview" | "reservations" | "catering" | "private" | "menu" | "settings";
 
@@ -287,11 +289,7 @@ export const AdminDashboard: React.FC = () => {
   };
 
   if (!authChecked) {
-    return (
-      <div className="min-h-screen bg-cream-100 flex items-center justify-center text-sm text-espresso-600">
-        Loading staff portal...
-      </div>
-    );
+    return <AdminDashboardSkeleton mode="portal" />;
   }
 
   if (!clientReady) {
@@ -471,19 +469,56 @@ export const AdminDashboard: React.FC = () => {
         </div>
 
         {apiError && (
-          <div className="mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 text-xs text-red-800 flex items-center justify-between gap-3">
-            <span>
-              {apiError}
-              {apiError.toLowerCase().includes("forbidden") && (
-                <>
-                  {" "}
-                  (Ensure UID <strong>{user.uid}</strong> exists in Firestore{" "}
-                  <code>admin_users</code> with <code>active: true</code>.)
-                </>
-              )}
-            </span>
+          <div className="mb-6 p-5 sm:p-6 rounded-3xl bg-cream-50 border border-terracotta-400/40 shadow-luxury flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <div className="w-9 h-9 rounded-full bg-terracotta-100 text-terracotta-700 flex items-center justify-center shrink-0 mt-0.5">
+                <AlertCircle className="w-4 h-4" />
+              </div>
+              <div className="space-y-1 text-xs">
+                <h2 className="font-serif text-lg text-espresso-900 font-medium leading-snug">
+                  Unable to Load Admin Data
+                </h2>
+                <p className="text-espresso-700 leading-relaxed">
+                  {apiError}
+                  {apiError.toLowerCase().includes("forbidden") && (
+                    <>
+                      {" "}
+                      (Ensure UID <strong>{user.uid}</strong> exists in Firestore{" "}
+                      <code>admin_users</code> with <code>active: true</code>.)
+                    </>
+                  )}
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={loadActiveTab}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-terracotta-600 hover:bg-terracotta-700 text-white text-[11px] uppercase tracking-luxury font-semibold transition-colors"
+              >
+                <RefreshCw className="w-3.5 h-3.5" />
+                <span>Retry</span>
+              </button>
+              <a
+                href="/api/health"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cream-200 hover:bg-cream-300 text-espresso-800 text-[11px] uppercase tracking-luxury font-semibold transition-colors"
+              >
+                System Health
+              </a>
+            </div>
           </div>
         )}
+
+        {loading &&
+          ((tab === "overview" && !overview) ||
+            (tab === "reservations" && reservations.length === 0) ||
+            (tab === "catering" && cateringList.length === 0) ||
+            (tab === "private" && privateList.length === 0) ||
+            (tab === "menu" && menuList.length === 0)) && (
+            <AdminDashboardSkeleton mode="tab" tab={tab} />
+          )}
 
         {/* OVERVIEW */}
         {tab === "overview" && overview && (
