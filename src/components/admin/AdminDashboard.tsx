@@ -111,9 +111,19 @@ export const AdminDashboard: React.FC = () => {
           ...(options.headers || {}),
         },
       });
-      const json = await res.json();
+      const rawText = await res.text();
+      let json: any = {};
+      try {
+        json = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        throw new Error(
+          `Server returned non-JSON HTTP ${res.status} from ${url}. Check Vercel Function logs and ensure Node.js 22.x is enabled.`
+        );
+      }
       if (!res.ok) {
-        throw new Error(json.error || `HTTP ${res.status}`);
+        const err: Error & { status?: number } = new Error(json.error || `HTTP ${res.status}`);
+        err.status = res.status;
+        throw err;
       }
       return json;
     },
@@ -461,8 +471,17 @@ export const AdminDashboard: React.FC = () => {
         </div>
 
         {apiError && (
-          <div className="mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 text-xs text-red-800 flex items-center justify-between">
-            <span>{apiError} (Ensure UID <strong>{user.uid}</strong> exists in Firestore `admin_users` with `active: true`.)</span>
+          <div className="mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 text-xs text-red-800 flex items-center justify-between gap-3">
+            <span>
+              {apiError}
+              {apiError.toLowerCase().includes("forbidden") && (
+                <>
+                  {" "}
+                  (Ensure UID <strong>{user.uid}</strong> exists in Firestore{" "}
+                  <code>admin_users</code> with <code>active: true</code>.)
+                </>
+              )}
+            </span>
           </div>
         )}
 

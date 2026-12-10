@@ -253,7 +253,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
             : "bg-cream-50/95 backdrop-blur-md border-cream-300/80 py-3"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-5 xl:px-8 flex items-center justify-between gap-2 lg:gap-2.5 xl:gap-4">
           {/* Brand Mark */}
           <Link
             href={isBarRoute ? "/bar" : "/"}
@@ -299,7 +299,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
             <Link
               href="/"
               aria-current={!isBarRoute ? "true" : undefined}
-              className={`inline-flex items-center gap-1.5 px-2.5 xl:px-3.5 py-1 xl:py-1.5 rounded-full text-[10px] xl:text-[11px] uppercase tracking-wider font-semibold transition-all whitespace-nowrap ${
+              className={`inline-flex items-center gap-1 xl:gap-1.5 px-2 xl:px-3.5 py-1 xl:py-1.5 rounded-full text-[10px] xl:text-[11px] uppercase tracking-wide xl:tracking-wider font-semibold transition-all whitespace-nowrap ${
                 !isBarRoute
                   ? "bg-terracotta-600 text-white shadow-sm"
                   : "text-bar-muted hover:text-bar-parchment"
@@ -311,7 +311,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
             <Link
               href="/bar"
               aria-current={isBarRoute ? "true" : undefined}
-              className={`inline-flex items-center gap-1.5 px-2.5 xl:px-3.5 py-1 xl:py-1.5 rounded-full text-[10px] xl:text-[11px] uppercase tracking-wider font-semibold transition-all whitespace-nowrap ${
+              className={`inline-flex items-center gap-1 xl:gap-1.5 px-2 xl:px-3.5 py-1 xl:py-1.5 rounded-full text-[10px] xl:text-[11px] uppercase tracking-wide xl:tracking-wider font-semibold transition-all whitespace-nowrap ${
                 isBarRoute
                   ? "bg-bar-brass text-bar-obsidian shadow-sm"
                   : "text-espresso-700 hover:text-terracotta-700"
@@ -324,7 +324,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
 
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:block" aria-label="Main navigation">
-            <ul className="flex items-center gap-3.5 xl:gap-6">
+            <ul className="flex items-center gap-2.5 xl:gap-6">
               {navLinks.map((link) => {
                 const active = isLinkActive(link.href);
                 return (
@@ -332,7 +332,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
                     <Link
                       href={link.href}
                       aria-current={active ? "page" : undefined}
-                      className={`tandur-nav-link relative py-1 text-[11px] xl:text-xs uppercase tracking-[0.13em] xl:tracking-luxury font-semibold transition-colors whitespace-nowrap ${
+                      className={`tandur-nav-link relative py-1 text-[11px] xl:text-xs uppercase tracking-[0.07em] xl:tracking-luxury font-semibold transition-colors whitespace-nowrap ${
                         isBarRoute
                           ? active
                             ? "text-bar-amber"

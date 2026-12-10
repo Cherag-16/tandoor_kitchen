@@ -22,7 +22,7 @@ Copy `.env.example` and populate:
 ## 3. Deploying to Vercel (GitHub → Vercel)
 1. Verify `.env.local` and `_media_backup/` are **not** staged (`git status --short` must exclude them).
 2. Stage, commit, and push application changes to GitHub (`origin/main`), then let Vercel auto-deploy (or click **Deploy / Redeploy** in **Vercel → Project → Deployments**).
-   - Ensure Vercel **Framework Preset** is `Next.js` and **Build Command** is `npm run build`.
+   - Ensure Vercel **Framework Preset** is `Next.js`, **Build Command** is `npm run build`, and **Node.js Version** is **`22.x`** (matching `"engines": { "node": "22.x" }` in `package.json`, required by `firebase-admin@14` and `jwks-rsa` / `jose`).
    - `.vercelignore` excludes local backup/workspace folders automatically during deployment.
 
 ## 4. Firebase Setup Checklist (`tandur-kitchen-oakville`)
@@ -52,7 +52,8 @@ Copy `.env.example` and populate:
 2. To enable customer confirmation emails in production, add your domain in **Resend → Domains**, publish the Resend `SPF` (`TXT`), `DKIM` (`TXT`/`CNAME`), and `DMARC` (`TXT _dmarc`) DNS records in Cloudflare or your domain registrar, wait for `Verified`, and update `RESEND_FROM_EMAIL` (e.g. `tandùr Kitchen & Bar <reservations@tandurkitchen.ca>`) in Vercel → Redeploy.
 
 ## 6. Post-Deploy Live Verification Checklist
-1. Open `https://<your-domain>/admin`, sign in with the Firebase Auth owner account (`tanduroakville@gmail.com`), confirm Overview loads, and click **Seed All 118 Verified Items to Firestore** under **Menu Catalog**.
+1. Open `https://<your-domain>/api/health` first and confirm `ok: true`, `nodeVersion` is `v22.x`, and `firebaseInitialized: true`.
+2. Open `https://<your-domain>/admin`, sign in with the Firebase Auth owner account (`tanduroakville@gmail.com`), confirm Overview loads, and click **Seed All 118 Verified Items to Firestore** under **Menu Catalog**.
 2. Submit a test **Kitchen** reservation (`/`), a **Bar** reservation (`/bar`), a **Catering** enquiry (`/catering`), and a **Private Dining** request (`/private-dining`).
 3. Confirm each appears inside `/admin` (backed by Firestore collections `reservations`, `catering_inquiries`, `private_dining_inquiries`) and delivers a staff email to `tanduroakville@gmail.com`.
 4. Confirm `GET /sitemap.xml`, `GET /robots.txt`, and `GET /llms.txt` resolve with HTTP `200` on your deployed domain.
