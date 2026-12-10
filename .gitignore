@@ -1,11 +1,14 @@
 node_modules/
 .next/
+.next-dev/
 out/
 dist/
 build/
 .env
 .env.*
 !.env.example
+_media_backup/
 .vscode/
 .DS_Store
 Thumbs.db
+.env.local

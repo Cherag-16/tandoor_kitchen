@@ -1,27 +1,13 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  Wine,
-  Sparkles,
-  Play,
-  Pause,
-  Volume2,
-  VolumeX,
-  Calendar,
-  Clock,
-  Instagram,
-  GlassWater,
-  Flame,
-  CheckCircle2,
-} from "lucide-react";
+import { Wine, Calendar, CheckCircle2, ArrowRight, Sparkles } from "lucide-react";
 import { SectionHeading } from "@/components/common/SectionHeading";
-import { MagneticButton } from "@/components/common/MagneticButton";
-import { allMenuItems, MenuItem } from "@/data/menuData";
-import { restaurantInfo } from "@/data/restaurantInfo";
+import { barMenuItems } from "@/data/menuData";
+import { imageBlurData } from "@/data/imageBlurData";
+import { useBooking } from "@/components/providers/BookingProvider";
 
 interface CraftBarSectionProps {
   onOpenReservation?: () => void;
@@ -32,311 +18,197 @@ export const CraftBarSection: React.FC<CraftBarSectionProps> = ({
   onOpenReservation,
   isStandalonePage = false,
 }) => {
-  const [activeTab, setActiveTab] = useState<"all" | "cocktails" | "mocktails" | "bites">("all");
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const { openReservation } = useBooking();
+  const [activeTab, setActiveTab] = useState<"featured" | "cocktails" | "mocktails" | "bites">("featured");
 
-  const togglePlay = () => {
-    if (!videoRef.current) return;
-    if (isPlaying) {
-      videoRef.current.pause();
-      setIsPlaying(false);
-    } else {
-      videoRef.current.play();
-      setIsPlaying(true);
-    }
+  const filteredItems = barMenuItems
+    .filter((item) => {
+      if (activeTab === "cocktails") return item.category === "cocktails";
+      if (activeTab === "mocktails") return item.category === "mocktails";
+      if (activeTab === "bites") return item.category === "small-bites";
+      return item.featured;
+    })
+    .slice(0, 6);
+
+  const handleReserve = () => {
+    if (onOpenReservation) onOpenReservation();
+    else openReservation("bar");
   };
-
-  const toggleMute = () => {
-    if (!videoRef.current) return;
-    videoRef.current.muted = !isMuted;
-    setIsMuted(!isMuted);
-  };
-
-  // Filter ONLY bar items (Cocktails, Mocktails, Bar Small Bites)
-  const barItems = allMenuItems.filter(
-    (item) =>
-      item.category === "cocktails" ||
-      item.category === "mocktails" ||
-      item.subcategory === "SMALL BITES"
-  );
-
-  const filteredItems = barItems.filter((item) => {
-    if (activeTab === "cocktails") return item.category === "cocktails";
-    if (activeTab === "mocktails") return item.category === "mocktails" && item.subcategory !== "SMALL BITES";
-    if (activeTab === "bites") return item.subcategory === "SMALL BITES";
-    return true;
-  });
-
-  const barPhotos = [
-    {
-      title: "The Marble Cocktail Counter",
-      category: "Bar Atmosphere",
-      src: "/assets/gallery/PMJ06286.jpg",
-      desc: "Intimate bar counter seating with bespoke Indian botanical infusions.",
-    },
-    {
-      title: "Kesari Royale with 24K Gold",
-      category: "Signature Craft",
-      src: "/assets/gallery/PMJ072548.jpg",
-      desc: "Small-batch gin infused with saffron and elderflower.",
-    },
-    {
-      title: "Evening Bar Gathering",
-      category: "Lounge Seating",
-      src: "/assets/gallery/menu_social.jpg",
-      desc: "Warm ambient glow, craft draughts, and late-night conversation.",
-    },
-  ];
 
   return (
     <section
       id="craft-bar"
-      className={`relative w-full overflow-hidden ${
-        isStandalonePage ? "py-12" : "py-24 sm:py-32"
-      } bg-cream-50/70`}
+      className={`relative w-full overflow-hidden bg-bar-obsidian text-bar-parchment bar-ambiance-pattern ${
+        isStandalonePage ? "py-14 sm:py-16" : "py-14 sm:py-20"
+      }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Heading with User's Exact Copy */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-terracotta-100/80 border border-terracotta-300/60 text-terracotta-800 text-xs font-semibold tracking-luxury uppercase mb-4 shadow-sm">
-            <Wine className="w-3.5 h-3.5 text-terracotta-600" />
-            <span>Evening Cocktail Bar & Lounge</span>
-          </div>
+        <SectionHeading
+          theme="bar"
+          subtitle="Evening Cocktail Bar & Lounge"
+          title="Crafted Infusions, Spirits & Lounge Seating"
+          description="Saffron-cardamom cocktails, house-smoked classics, zero-proof spice refreshers, single malts, wine, and crisp bar bites in Oakville."
+        />
 
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-espresso-900 font-normal tracking-tight mb-4">
-            Reserve Your Seat at the Bar
-          </h2>
-
-          <p className="text-sm sm:text-base text-espresso-700 font-light leading-relaxed">
-            Join us for pre-dinner aperitifs, late-night craft cocktails, or artisanal mocktail
-            flights in Oakville. Walk-ins welcome at the bar counter; reservations recommended for groups.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-4 mt-6">
-            <MagneticButton
-              variant="terracotta"
-              size="md"
-              onClick={onOpenReservation}
-            >
-              <Calendar className="w-4 h-4 mr-1.5" />
-              Reserve Bar Seat
-            </MagneticButton>
-
-            <a
-              href="https://www.instagram.com/tandurkitchenandbar"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cream-100 hover:bg-cream-200 border border-cream-300 text-espresso-800 text-xs uppercase tracking-luxury font-semibold transition-all shadow-sm"
-            >
-              <Instagram className="w-4 h-4 text-terracotta-600" />
-              <span>Follow @tandurkitchenandbar</span>
-            </a>
-          </div>
-        </div>
-
-        {/* Bartending Video Showcase & Bar Images Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-20">
-          {/* Main Bartending Video Player */}
-          <div className="lg:col-span-7 rounded-3xl overflow-hidden shadow-2xl bg-espresso-900 relative aspect-[16/10] border border-cream-300 group">
-            <video
-              ref={videoRef}
-              src="/assets/videos/tandur_tv.mp4"
-              autoPlay
-              loop
-              muted={isMuted}
-              playsInline
-              className="w-full h-full object-cover"
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
+          <div className="lg:col-span-6 rounded-3xl overflow-hidden bg-bar-espresso border border-bar-brass/25 shadow-2xl relative aspect-[4/3]">
+            <Image
+              src="/assets/bar/tandur-bar-interior.webp"
+              alt="Inside Tandùr Craft Bar & Lounge with warm timber ceiling Edison lights and illuminated shelves"
+              fill
+              sizes="(max-width: 1024px) 100vw, 600px"
+              placeholder={imageBlurData["/assets/bar/tandur-bar-interior.webp"] ? "blur" : "empty"}
+              blurDataURL={imageBlurData["/assets/bar/tandur-bar-interior.webp"]}
+              className="object-cover"
             />
-
-            {/* Video Overlay Gradient */}
-            <div className="absolute inset-0 bg-gradient-to-t from-espresso-950/80 via-transparent to-espresso-950/30 pointer-events-none" />
-
-            {/* Video Controls and Caption */}
-            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white z-10">
-              <div>
-                <span className="text-[10px] uppercase tracking-widest text-spice-300 font-semibold block">
-                  Live Mixology Craft
-                </span>
-                <h4 className="font-serif text-lg font-normal text-cream-100">
-                  Behind the Tandùr Marble Bar
-                </h4>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={togglePlay}
-                  className="p-2.5 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white transition-all"
-                  aria-label={isPlaying ? "Pause video" : "Play video"}
-                >
-                  {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-current" />}
-                </button>
-
-                <button
-                  onClick={toggleMute}
-                  className="p-2.5 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white transition-all"
-                  aria-label={isMuted ? "Unmute video" : "Mute video"}
-                >
-                  {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-                </button>
-              </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-bar-obsidian/80 via-transparent to-bar-obsidian/25 pointer-events-none" />
+            <div className="absolute top-4 left-4 pointer-events-none">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-bar text-bar-amber text-[10px] uppercase tracking-luxury font-semibold">
+                <Sparkles className="w-3 h-3" /> Inside Tandùr Bar
+              </span>
+            </div>
+            <div className="absolute bottom-4 left-5 right-5 pointer-events-none">
+              <p className="font-serif text-lg text-bar-parchment">
+                Warm Edison Canopy &amp; Illuminated Spirits Bar
+              </p>
             </div>
           </div>
 
-          {/* Bar Ambience Photography Cards */}
-          <div className="lg:col-span-5 space-y-4">
-            <h3 className="font-serif text-2xl text-espresso-900 font-normal">
-              Oakville’s Botanical Mixology Sanctuary
-            </h3>
-            <p className="text-xs sm:text-sm text-espresso-600 font-light leading-relaxed">
-              Every cocktail is composed with intention—infusing freshly crushed cardamom, saffron syrup,
-              roasted cumin mist, and seasonal botanicals into Canada’s finest spirits.
-            </p>
+          <div className="lg:col-span-6 space-y-5">
+            <div className="grid grid-cols-2 gap-4">
+              <div className="rounded-2xl overflow-hidden relative aspect-[4/5] border border-bar-brass/25">
+                <Image
+                  src="/assets/gallery/mocktail_1.webp"
+                  alt="Artisanal botanical mocktail with lime garnish at Tandùr"
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 320px"
+                  placeholder={imageBlurData["/assets/gallery/mocktail_1.webp"] ? "blur" : "empty"}
+                  blurDataURL={imageBlurData["/assets/gallery/mocktail_1.webp"]}
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-bar-obsidian/80 via-transparent to-transparent" />
+                <span className="absolute bottom-3 left-3 text-xs font-serif text-bar-parchment">
+                  Botanical Highballs
+                </span>
+              </div>
 
-            <div className="grid grid-cols-3 gap-3 pt-2">
-              {barPhotos.map((photo, i) => (
-                <div
-                  key={i}
-                  className="rounded-2xl overflow-hidden relative aspect-square shadow-md border border-cream-300 group cursor-pointer"
-                >
-                  <Image
-                    src={photo.src}
-                    alt={photo.title}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-espresso-950/20 group-hover:bg-espresso-950/40 transition-colors" />
-                </div>
-              ))}
+              <div className="rounded-2xl overflow-hidden relative aspect-[4/5] border border-bar-brass/25">
+                <Image
+                  src="/assets/gallery/menu_social.webp"
+                  alt="Signature cocktail and printed menu at Tandùr Oakville"
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 320px"
+                  placeholder={imageBlurData["/assets/gallery/menu_social.webp"] ? "blur" : "empty"}
+                  blurDataURL={imageBlurData["/assets/gallery/menu_social.webp"]}
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-bar-obsidian/80 via-transparent to-transparent" />
+                <span className="absolute bottom-3 left-3 text-xs font-serif text-bar-parchment">
+                  Aperitifs &amp; Infusions
+                </span>
+              </div>
             </div>
 
-            <div className="pt-2 space-y-2 text-xs text-espresso-700">
+            <div className="space-y-2 text-xs text-bar-muted">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-terracotta-500 shrink-0" />
-                <span>Small-batch infusions, house-smoked bitters & edible gold</span>
+                <CheckCircle2 className="w-4 h-4 text-bar-brass shrink-0" />
+                <span>Signature cocktails, 9 zero-proof mocktails, spirits (30ml/60ml), wine &amp; draught beer</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-terracotta-500 shrink-0" />
-                <span>Zero-proof artisanal mocktails crafted with fresh fruit nectars</span>
+                <CheckCircle2 className="w-4 h-4 text-bar-brass shrink-0" />
+                <span>Bar &amp; lounge open daily 12:00 PM – 10:00 PM • Walk-ins &amp; seat requests welcome</span>
               </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-terracotta-500 shrink-0" />
-                <span>Bar counter open daily 12:00 PM – 10:00 PM</span>
-              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-3 pt-1">
+              <button
+                type="button"
+                onClick={handleReserve}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-bar-brass hover:bg-bar-amber text-bar-obsidian text-xs uppercase tracking-luxury font-semibold transition-all"
+              >
+                <Calendar className="w-3.5 h-3.5" />
+                <span>Reserve Bar Seat</span>
+              </button>
+
+              <Link
+                href={isStandalonePage ? "/bar/menu" : "/bar"}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-bar-brass/40 hover:border-bar-brass text-bar-parchment text-xs uppercase tracking-luxury font-semibold transition-all"
+              >
+                <Wine className="w-3.5 h-3.5 text-bar-brass" />
+                <span>{isStandalonePage ? "Full Bar & Spirits Menu" : "Enter Craft Bar Experience"}</span>
+                <ArrowRight className="w-3.5 h-3.5 text-bar-brass" />
+              </Link>
             </div>
           </div>
         </div>
 
-        {/* BAR MENU ONLY Section */}
-        <div className="mt-16 pt-12 border-t border-cream-300">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div className="pt-8 border-t border-bar-brass/20">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
-              <span className="text-[10px] uppercase tracking-widestPlus text-terracotta-600 font-semibold block mb-1">
-                The Official Bar List
+              <span className="text-[10px] uppercase tracking-widestPlus text-bar-brass font-semibold block">
+                Highlights From the Bar
               </span>
-              <h3 className="font-serif text-2xl sm:text-3xl text-espresso-900 font-normal">
-                Curated Cocktails, Mocktails & Bar Bites
+              <h3 className="font-serif text-2xl sm:text-3xl text-bar-parchment font-normal">
+                Cocktails, Mocktails &amp; Bar Bites
               </h3>
             </div>
 
-            {/* Filter Tabs */}
-            <div className="flex flex-wrap items-center gap-2 bg-cream-100 p-1.5 rounded-full border border-cream-300 self-start sm:self-auto">
-              <button
-                onClick={() => setActiveTab("all")}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold tracking-luxury uppercase transition-all ${
-                  activeTab === "all"
-                    ? "bg-terracotta-500 text-white shadow-sm"
-                    : "text-espresso-700 hover:text-terracotta-600"
-                }`}
-              >
-                All Bar ({barItems.length})
-              </button>
-
-              <button
-                onClick={() => setActiveTab("cocktails")}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold tracking-luxury uppercase transition-all ${
-                  activeTab === "cocktails"
-                    ? "bg-terracotta-500 text-white shadow-sm"
-                    : "text-espresso-700 hover:text-terracotta-600"
-                }`}
-              >
-                Craft Cocktails
-              </button>
-
-              <button
-                onClick={() => setActiveTab("mocktails")}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold tracking-luxury uppercase transition-all ${
-                  activeTab === "mocktails"
-                    ? "bg-terracotta-500 text-white shadow-sm"
-                    : "text-espresso-700 hover:text-terracotta-600"
-                }`}
-              >
-                Artisanal Mocktails
-              </button>
-
-              <button
-                onClick={() => setActiveTab("bites")}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold tracking-luxury uppercase transition-all ${
-                  activeTab === "bites"
-                    ? "bg-terracotta-500 text-white shadow-sm"
-                    : "text-espresso-700 hover:text-terracotta-600"
-                }`}
-              >
-                Small Bites
-              </button>
+            <div className="flex flex-wrap gap-1.5 bg-bar-espresso p-1 rounded-full border border-bar-brass/20 self-start">
+              {[
+                { id: "featured", label: "Signature Pours" },
+                { id: "cocktails", label: "Cocktails" },
+                { id: "mocktails", label: "Mocktails" },
+                { id: "bites", label: "Small Bites" },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setActiveTab(t.id as typeof activeTab)}
+                  className={`px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider transition-all ${
+                    activeTab === t.id
+                      ? "bg-bar-brass text-bar-obsidian"
+                      : "text-bar-muted hover:text-bar-parchment"
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Bar Items Grid */}
-          <motion.div
-            layout
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-          >
-            <AnimatePresence>
-              {filteredItems.map((item) => (
-                <motion.div
-                  layout
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.25 }}
-                  key={item.id}
-                  className="p-6 rounded-3xl bg-cream-50 border border-cream-300 shadow-luxury flex flex-col justify-between hover:shadow-card-hover transition-all duration-300"
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-2 mb-2">
-                      <h4 className="font-serif text-lg text-espresso-900 font-medium">
-                        {item.name}
-                      </h4>
-                      <span className="font-serif text-lg text-terracotta-700 font-semibold shrink-0">
-                        ${item.price}
-                      </span>
-                    </div>
-
-                    <p className="text-xs text-espresso-600 font-light leading-relaxed mb-4">
-                      {item.description || "Freshly prepared at the Tandùr craft bar counter."}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between pt-3 border-t border-cream-200 text-[11px]">
-                    <span className="text-espresso-500 uppercase tracking-widest font-medium">
-                      {item.category === "cocktails"
-                        ? "Craft Cocktail"
-                        : item.category === "mocktails" && item.subcategory !== "SMALL BITES"
-                        ? "Artisanal Mocktail"
-                        : "Bar Small Bite"}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {filteredItems.map((item) => (
+              <div
+                key={item.id}
+                className="p-5 rounded-2xl bg-bar-espresso/90 border border-bar-brass/20 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-2 mb-1.5">
+                    <h4 className="font-serif text-lg text-bar-parchment">{item.name}</h4>
+                    <span className="font-serif text-lg text-bar-brass font-semibold shrink-0">
+                      ${item.price}
                     </span>
-                    {item.featured && (
-                      <span className="px-2 py-0.5 rounded-full bg-spice-100 text-spice-800 font-semibold">
-                        Patron Favorite
-                      </span>
-                    )}
                   </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+                  <p className="text-xs text-bar-muted font-light leading-relaxed">
+                    {item.description || "Prepared fresh to order at the bar counter."}
+                  </p>
+                </div>
+                <span className="text-[10px] uppercase tracking-widest text-bar-brass/80 mt-3 pt-2.5 border-t border-bar-brass/15">
+                  {item.subcategory}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 text-center">
+            <Link
+              href="/bar/menu"
+              className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-bar-espresso hover:bg-bar-mahogany border border-bar-brass/40 text-bar-brass text-xs uppercase tracking-luxury font-semibold transition-all"
+            >
+              <span>View Complete Bar, Spirits, Beer &amp; Wine Menu</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </div>
     </section>

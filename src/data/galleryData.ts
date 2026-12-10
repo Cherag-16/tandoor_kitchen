@@ -15,112 +15,122 @@ export const galleryItems: GalleryItem[] = [
     id: "gal-1",
     title: "The Grand Royal Feast",
     category: "Dishes",
-    image: "/assets/gallery/01_copy.jpg",
+    image: "/assets/gallery/01_copy.webp",
     aspect: "landscape",
-    description: "An authentic spread of live clay-oven tikkas, stuffed Amritsari kulchas, and slow-cooked heritage curries in Oakville.",
+    description:
+      "An authentic spread of copper-pot Murg Dum Biryani, charred tandoori chicken, hand-minced seekh kebabs, and Hariyali paneer tikka.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
     id: "gal-2",
-    title: "Clay Oven Tandoor in Action (Reel)",
+    title: "Tandùr Culinary Showcase (Reel)",
     category: "Reels & Videos",
-    image: "/assets/gallery/chicken_biryani_2.jpg",
-    videoUrl: "/assets/videos/tandur_tv.mp4",
+    image: "/assets/gallery/chicken_biryani_2.webp",
+    videoUrl: "/assets/videos/tandur_tv_optimized.mp4",
     isVideo: true,
     aspect: "portrait",
-    description: "Watch our master chef bake layered Amritsari kulchas against 900°F live clay walls. Watch full reel on Instagram.",
+    description:
+      "Inside our Oakville kitchen: live clay-oven skewers, blistered breads, and cocktail table pours.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
     id: "gal-3",
-    title: "Charred Murgh Malai Skewers",
+    title: "Paneer Tikka on Slate",
     category: "Tandoor Flame",
-    image: "/assets/dishes/appetizers/PMJ06192.jpg",
-    aspect: "portrait",
-    description: "Charcoal-kissed chicken suprêmes marinated in cardamom cream, yogurt, and toasted white peppercorns.",
+    image: "/assets/gallery/PMJ06253.webp",
+    aspect: "landscape",
+    description:
+      "Charcoal-kissed cottage cheese cubes marinated in spiced curd with fire-blistered bell peppers and mint chutney.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
     id: "gal-4",
-    title: "Amritsari Stuffed Kulcha & Chana",
+    title: "Amritsari Stuffed Kulcha & Chole",
     category: "Dishes",
-    image: "/assets/gallery/kulcha_offer_2.jpg",
-    aspect: "landscape",
-    description: "Hand-rolled layered flatbread blistered against red-hot clay walls, served with spicy Pindi chana and tamarind chutney.",
+    image: "/assets/gallery/kulcha_offer_2.webp",
+    aspect: "portrait",
+    description:
+      "Flaky hand-stretched layered kulcha blistered in the clay oven, served with spiced Pindi chana, raita, and chutneys.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
     id: "gal-5",
-    title: "Smoked Cocktail Pouring (Reel)",
-    category: "Reels & Videos",
-    image: "/assets/gallery/PMJ06247.jpg",
-    videoUrl: "/assets/videos/tandur_tv.mp4",
-    isVideo: true,
+    title: "Botanical Highball Pour",
+    category: "Bar & Cocktails",
+    image: "/assets/gallery/mocktail_1.webp",
     aspect: "portrait",
-    description: "The Royal Smoke Old Fashioned cloaked in live aromatic cedar wood smoke at the marble bar counter.",
+    description:
+      "Handcrafted mocktails and botanical cocktails built over crystal ice with fresh lime and aromatic house spices.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
     id: "gal-6",
-    title: "Botanical Mixology & Saffron Spritz",
+    title: "Signature Cocktail & Dining Menu",
     category: "Bar & Cocktails",
-    image: "/assets/gallery/mocktail_1.jpg",
+    image: "/assets/gallery/menu_social.webp",
     aspect: "portrait",
-    description: "Handcrafted cocktails and mocktails infused with Kashmiri saffron, green cardamom, fresh lime, and botanicals.",
+    description:
+      "Sunlit aperitif pairings beside our printed culinary guide at Tandùr Kitchen & Bar in Oakville.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
     id: "gal-7",
-    title: "Live Hardwood Charcoal Flame",
+    title: "Charcoal Skewer & Mint Chutney",
     category: "Tandoor Flame",
-    image: "/assets/gallery/PMJ06261.jpg",
-    aspect: "landscape",
-    description: "Spiced lamb kebabs and paneer skewers char-grilled on live embers in our open tandoor station.",
+    image: "/assets/gallery/PMJ06261.webp",
+    aspect: "portrait",
+    description:
+      "Succulent spiced skewers finished over glowing hardwood charcoal and plated with fresh garden mint emulsion.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
     id: "gal-8",
-    title: "Kesari Royale with 24K Gold Leaf",
-    category: "Bar & Cocktails",
-    image: "/assets/gallery/PMJ072548.jpg",
-    aspect: "square",
-    description: "Small-batch gin infused with saffron and elderflower, topped with Valdobbiadene prosecco and edible 24k gold.",
+    title: "Mixed Grill Trio Spread",
+    category: "Tandoor Flame",
+    image: "/assets/gallery/PMJ072548.webp",
+    aspect: "portrait",
+    description:
+      "Char-grilled tandoori chicken legs, hand-minced mutton seekh kebabs, and malai paneer tikka skewers.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
     id: "gal-9",
-    title: "Social Dining Moments @tandurkitchenandbar",
+    title: "Steaming Copper-Pot Dum Biryani",
     category: "Atmosphere",
-    image: "/assets/gallery/menu_social.jpg",
-    aspect: "landscape",
-    description: "Gather around the fire with family and friends. Shared platters and celebratory gatherings in Oakville.",
+    image: "/assets/gallery/PMJ07225.webp",
+    aspect: "portrait",
+    description:
+      "Slow-cooked saffron basmati rice and tender spiced chicken served steaming from the copper handi.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
     id: "gal-10",
-    title: "Oakville Dining Room Ambiance",
+    title: "Chicken Tikka at the Table",
     category: "Atmosphere",
-    image: "/assets/gallery/PMJ07225.jpg",
-    aspect: "landscape",
-    description: "A serene, light-luxury sanctuary celebrating authentic subcontinental warmth and modern Canadian hospitality.",
+    image: "/assets/gallery/PMJ06247.webp",
+    aspect: "portrait",
+    description:
+      "Overnight-marinated boneless chicken tikka served with lachha onions and herb chutney in our rattan-accented dining room.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
     id: "gal-11",
-    title: "The Marble Cocktail Counter",
-    category: "Bar & Cocktails",
-    image: "/assets/gallery/PMJ06286.jpg",
-    aspect: "landscape",
-    description: "Late night craft cocktails, artisanal mocktails, and curated Niagara and international wines.",
+    title: "Hariyali Paneer Skewer",
+    category: "Dishes",
+    image: "/assets/gallery/PMJ06286.webp",
+    aspect: "portrait",
+    description:
+      "Cottage cheese marinated with crushed garden mint and coriander, served with spiced masala onion rings.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
     id: "gal-12",
-    title: "Clay Oven Butter Naan Craft",
-    category: "Tandoor Flame",
-    image: "/assets/gallery/PMJ06319.jpg",
+    title: "Chef's Finishing Touch: Chicken 65",
+    category: "Dishes",
+    image: "/assets/gallery/PMJ06319.webp",
     aspect: "portrait",
-    description: "Hand-stretched leavened dough slapped onto glowing 900°F clay walls until bubbling and golden.",
+    description:
+      "Crisp spiced chicken tossed with curry leaves and garlic, finished tableside with fresh coriander.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
 ];
@@ -131,50 +141,33 @@ export interface Testimonial {
   location: string;
   review: string;
   rating: number;
+  breakdown?: string;
   dish: string;
   source?: string;
 }
 
+// Verified verbatim reviews preserved from local Google review records (restaurantguru_details.txt)
 export const testimonials: Testimonial[] = [
   {
     id: "t1",
     name: "Diksha Wasal",
-    location: "Oakville, ON (Google Review)",
+    location: "Oakville, ON • Dine-In Dinner",
     review:
       "Had a great experience at Tandur Kitchen in Oakville. I tried the kadhi paneer and dal makhni both were creamy, rich, and full of flavour. The chef’s special kulcha was a pleasant surprise, stuffed with cream and perfectly cooked. The masala onions on the side were absolutely amazing and elevated the whole meal. Our server was really nice, attentive, and helpful throughout. Overall, a delicious and satisfying dining experience. I’d definitely come back again.",
     rating: 5,
+    breakdown: "Food 5 • Service 5 • Atmosphere 5",
     dish: "Kadhi Paneer, Dal Makhani & Chef's Special Kulcha",
-    source: "Google Verified Dine-in",
+    source: "Google Review",
   },
   {
     id: "t2",
     name: "Sonam Jain",
-    location: "Oakville, ON (Google Review)",
+    location: "Oakville, ON • Anniversary Lunch",
     review:
-      "Great ambiance and excellent service by Lovepreet. We visited for our anniversary lunch and ordered the Dahi Ke Sholay, Paneer Lababdar, Pyaaz Kulcha, Dhaba Wali Dal, and Garlic Naan. Everything was delicious and full of flavor. A special mention for the kulcha, dabbewali dal—it was perfectly crispy, flavorful, and definitely one of the highlights of the meal. Overall, we had a wonderful dining experience and enjoyed celebrating our special day here.",
+      "Great ambiance and excellent service by Lovepreet. We visited for our anniversary lunch and ordered the Dahi Ke Sholay, Paneer Lababdar, Pyaaz Kulcha, Dhaba Wali Dal, and Garlic Naan. Everything was delicious and full of flavor. The only minor issue was that the naan was a bit soft and doughy on the inside, whereas we personally prefer it thinner and crispier. A special mention for the kulcha, dabbewali dal—it was perfectly crispy, flavorful, and definitely one of the highlights of the meal. Overall, we had a wonderful dining experience and enjoyed celebrating our special day here.",
     rating: 5,
+    breakdown: "Food 4 • Service 5 • Atmosphere 5",
     dish: "Dahi Ke Sholay, Paneer Lababdar & Pyaaz Kulcha",
-    source: "Google Verified Dine-in",
-  },
-  {
-    id: "t3",
-    name: "Gurpreet Singh",
-    location: "Halton Region, ON (Google Review)",
-    review:
-      "Outstanding Amritsari Kulchas right here in Oakville! The blistered crispness of the crust, generous spiced potato and paneer stuffing, and authentic chole remind me of the legendary dhabas of Amritsar. The tandoori chicken tikka has that unmistakable smoky charcoal aroma that only a genuine 900°F clay oven delivers. Tandùr Kitchen & Bar is easily the best new dining destination in Halton.",
-    rating: 5,
-    dish: "Amritsari Kulchas & Tandoori Chicken Tikka",
-    source: "Google Verified Dine-in",
-  },
-  {
-    id: "t4",
-    name: "Harman Preet",
-    location: "Oakville, ON (Google Review)",
-    review:
-      "The hospitality, warmth, and food quality at Tandur Kitchen & Bar are remarkable. The butter chicken and garlic naan are rich and comforting, and their craft botanical cocktail and mocktail selection is unlike any Indian lounge in the GTA. Beautiful modern interiors and great vibes for an evening out.",
-    rating: 5,
-    dish: "Butter Chicken, Garlic Naan & Kesari Royale",
-    source: "Google Verified Dine-in",
+    source: "Google Review",
   },
 ];
-

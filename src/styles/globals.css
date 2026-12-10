@@ -10,29 +10,44 @@
     --text-secondary: #5A4538;
     --brand-terracotta: #9E4B2F;
     --brand-gold: #BA8F4D;
+    --bar-bg: #100C09;
+    --bar-surface: #19110C;
+    --bar-card: #211710;
+    --bar-text: #F3E8D5;
+    --bar-muted: #B8A897;
+    --bar-amber: #D99A43;
+    --bar-brass: #B88A46;
+    --bar-border: rgba(190, 145, 82, 0.22);
   }
 
   html {
     scroll-behavior: smooth;
     background-color: #FAF6F0;
     color: #1A110B;
+    overflow-x: clip;
   }
 
   body {
     background-color: #FAF6F0;
     color: #1A110B;
-    overflow-x: hidden;
-    selection-background-color: #9E4B2F;
-    selection-color: #FFFFFF;
+    overflow-x: clip;
   }
 
   ::selection {
     background: #9E4B2F;
     color: #FFFFFF;
   }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #BA8F4D;
+    outline-offset: 2px;
+  }
 }
 
-/* Custom Utilities for 3D Book & Editorial Layouts */
 @layer utilities {
   .perspective-book {
     perspective: 2400px;
@@ -49,43 +64,98 @@
   }
 
   .glass-parchment {
-    background: rgba(250, 246, 240, 0.88);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(158, 75, 47, 0.15);
-  }
-
-  .glass-card {
-    background: rgba(255, 255, 255, 0.82);
+    background: rgba(250, 246, 240, 0.9);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(158, 75, 47, 0.12);
+    border: 1px solid rgba(158, 75, 47, 0.16);
   }
 
-  .paper-shadow {
-    box-shadow: 0 10px 30px -5px rgba(42, 24, 16, 0.08), 0 0 0 1px rgba(158, 75, 47, 0.06);
-  }
-
-  .book-gutter-shadow {
-    box-shadow: inset 18px 0 25px -10px rgba(42, 24, 16, 0.15), inset -18px 0 25px -10px rgba(42, 24, 16, 0.15);
+  .glass-bar {
+    background: rgba(16, 12, 9, 0.8);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(190, 145, 82, 0.22);
   }
 
   .rattan-pattern {
     background-color: #FAF6F0;
-    background-image: radial-gradient(rgba(158, 75, 47, 0.08) 1px, transparent 0), radial-gradient(rgba(158, 75, 47, 0.08) 1px, #FAF6F0 1px);
-    background-size: 20px 20px;
-    background-position: 0 0, 10px 10px;
+    background-image:
+      radial-gradient(rgba(158, 75, 47, 0.07) 1px, transparent 0),
+      radial-gradient(rgba(158, 75, 47, 0.06) 1px, #FAF6F0 1px);
+    background-size: 22px 22px;
+    background-position: 0 0, 11px 11px;
+  }
+
+  .bar-ambiance-pattern {
+    background-color: #100C09;
+    background-image:
+      radial-gradient(circle at 22% 18%, rgba(217, 154, 67, 0.12), transparent 45%),
+      radial-gradient(circle at 82% 72%, rgba(184, 138, 70, 0.1), transparent 50%);
+  }
+
+  .bar-edison-radial {
+    background:
+      radial-gradient(ellipse 75% 55% at 55% 28%, rgba(217, 154, 67, 0.16), transparent 68%),
+      radial-gradient(ellipse 65% 50% at 25% 75%, rgba(184, 138, 70, 0.1), transparent 72%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes barSlowZoom {
+      0% {
+        transform: scale(1);
+      }
+      100% {
+        transform: scale(1.07);
+      }
+    }
+
+    .bar-hero-slow-zoom {
+      animation: barSlowZoom 22s ease-in-out alternate infinite;
+    }
+
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      @keyframes barScrollZoomReveal {
+        entry 0% {
+          opacity: 0.45;
+          transform: scale(0.96) translateY(20px);
+        }
+        entry 100% {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      .bar-scroll-panel {
+        animation: barScrollZoomReveal linear both;
+        animation-timeline: view();
+        animation-range: entry 5% cover 38%;
+      }
+    }
   }
 
   .dot-leader {
-    background-image: radial-gradient(circle, rgba(158, 75, 47, 0.4) 1px, transparent 1px);
+    background-image: radial-gradient(circle, rgba(158, 75, 47, 0.35) 1px, transparent 1px);
     background-size: 8px 8px;
     background-repeat: repeat-x;
     background-position: bottom;
   }
+
+  .dot-leader-brass {
+    background-image: radial-gradient(circle, rgba(186, 143, 77, 0.45) 1px, transparent 1px);
+    background-size: 8px 8px;
+    background-repeat: repeat-x;
+    background-position: bottom;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 }
 
-/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -105,7 +175,6 @@
   background: #9E4B2F;
 }
 
-/* Accessibility: Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
@@ -114,5 +183,100 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Top-Layer Accessible Navigation Drawer (swipe-to-dismiss scroll-snap) */
+.tandur-drawer {
+  --drawer-width: min(22rem, 84dvw, 100dvw - 24px);
+  --drawer-backdrop: 0;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.tandur-drawer::backdrop {
+  background: #100C09;
+  opacity: calc(var(--drawer-backdrop) * 0.68);
+}
+
+.tandur-drawer-scroller {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--drawer-width) 100%;
+  overflow-x: scroll;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: auto;
+}
+
+.tandur-drawer-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tandur-drawer-scroller {
+    scroll-behavior: smooth;
+  }
+}
+
+.tandur-drawer-scroller::after {
+  content: "";
+  scroll-snap-align: end;
+  scroll-initial-target: nearest;
+}
+
+.tandur-drawer-sheet {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100svh;
+  overflow-y: auto;
+  scroll-snap-align: start;
+  scrollbar-width: none;
+}
+
+.tandur-drawer-sheet::-webkit-scrollbar {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @property --drawer-backdrop {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+  }
+
+  @keyframes tandur-drawer-backdrop-fade {
+    0% {
+      --drawer-backdrop: 1;
+    }
+    100% {
+      --drawer-backdrop: 0;
+    }
+  }
+
+  .tandur-drawer {
+    timeline-scope: --tandur-drawer-fade;
+    animation: tandur-drawer-backdrop-fade linear both;
+    animation-timeline: --tandur-drawer-fade;
+  }
+
+  .tandur-drawer-scroller {
+    scroll-timeline: --tandur-drawer-fade x;
+  }
+}
+
+@media (forced-colors: active) {
+  .tandur-nav-link[aria-current="page"] {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
   }
 }

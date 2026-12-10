@@ -21,30 +21,38 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
   onClose,
   onSelect,
 }) => {
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (!isOpen || !item) return;
-      if (e.key === "Escape") onClose();
-      if (e.key === "ArrowLeft") handlePrev();
-      if (e.key === "ArrowRight") handleNext();
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  });
-
-  if (!item) return null;
-
-  const currentIndex = items.findIndex((i) => i.id === item.id);
+  const currentIndex = item ? items.findIndex((i) => i.id === item.id) : -1;
 
   const handlePrev = () => {
+    if (!item || items.length === 0) return;
     const prevIndex = (currentIndex - 1 + items.length) % items.length;
     onSelect(items[prevIndex]);
   };
 
   const handleNext = () => {
+    if (!item || items.length === 0) return;
     const nextIndex = (currentIndex + 1) % items.length;
     onSelect(items[nextIndex]);
   };
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!isOpen || !item) return;
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowLeft") {
+        const prevIndex = (currentIndex - 1 + items.length) % items.length;
+        onSelect(items[prevIndex]);
+      }
+      if (e.key === "ArrowRight") {
+        const nextIndex = (currentIndex + 1) % items.length;
+        onSelect(items[nextIndex]);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, item, currentIndex, items, onClose, onSelect]);
+
+  if (!item) return null;
 
   return (
     <AnimatePresence>
@@ -53,7 +61,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           {/* Close button */}
           <button
             onClick={onClose}
-            className="absolute top-6 right-6 z-50 w-12 h-12 rounded-full bg-cream-100/90 hover:bg-cream-100 text-espresso-900 flex items-center justify-center shadow-lg transition-transform hover:scale-105"
+            className="absolute top-3 right-3 sm:top-6 sm:right-6 z-50 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-cream-100/90 hover:bg-cream-100 text-espresso-900 flex items-center justify-center shadow-lg transition-transform hover:scale-105"
             aria-label="Close lightbox"
           >
             <X className="w-5 h-5" />
@@ -62,18 +70,18 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           {/* Navigation Arrows */}
           <button
             onClick={handlePrev}
-            className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-cream-100/80 hover:bg-cream-100 text-espresso-900 flex items-center justify-center shadow-lg transition-transform hover:scale-105"
+            className="absolute left-2 sm:left-8 top-1/2 -translate-y-1/2 z-50 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-cream-100/80 hover:bg-cream-100 text-espresso-900 flex items-center justify-center shadow-lg transition-transform hover:scale-105"
             aria-label="Previous photo"
           >
-            <ChevronLeft className="w-6 h-6" />
+            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
 
           <button
             onClick={handleNext}
-            className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-cream-100/80 hover:bg-cream-100 text-espresso-900 flex items-center justify-center shadow-lg transition-transform hover:scale-105"
+            className="absolute right-2 sm:right-8 top-1/2 -translate-y-1/2 z-50 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-cream-100/80 hover:bg-cream-100 text-espresso-900 flex items-center justify-center shadow-lg transition-transform hover:scale-105"
             aria-label="Next photo"
           >
-            <ChevronRight className="w-6 h-6" />
+            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
 
           {/* Main Card */}
@@ -83,9 +91,9 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.3 }}
-            className="relative max-w-4xl w-full max-h-[85vh] bg-cream-50 rounded-3xl overflow-hidden shadow-2xl border border-cream-200 flex flex-col"
+            className="relative max-w-4xl w-full max-h-[90svh] bg-cream-50 rounded-3xl overflow-y-auto shadow-2xl border border-cream-200 flex flex-col"
           >
-            <div className="relative w-full h-[55vh] sm:h-[65vh] bg-espresso-950 flex items-center justify-center">
+            <div className="relative w-full h-[46svh] sm:h-[65vh] shrink-0 bg-espresso-950 flex items-center justify-center">
               {item.isVideo && item.videoUrl ? (
                 <video
                   controls
@@ -123,7 +131,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
 
               <div className="flex items-center gap-4 self-end sm:self-center">
                 <a
-                  href="https://www.instagram.com/tandurkitchenandbar?stkn=MW9hZGdheG43anVhdg=="
+                  href="https://www.instagram.com/tandurkitchenandbar"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cream-200 hover:bg-cream-300 text-espresso-800 text-xs font-medium border border-cream-300 transition-colors"

@@ -1,266 +1,500 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Calendar, Clock, Users, CheckCircle2, Sparkles, Utensils } from "lucide-react";
-import confetti from "canvas-confetti";
-import { MagneticButton } from "@/components/common/MagneticButton";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { X, CheckCircle2, AlertCircle, Phone, Mail, Wine, UtensilsCrossed } from "lucide-react";
+import { reservationSchema, ReservationInput } from "@/lib/validations/bookings";
 import { restaurantInfo } from "@/data/restaurantInfo";
+import { trackEvent } from "@/lib/analytics";
 
 interface ReservationModalProps {
   isOpen: boolean;
   onClose: () => void;
+  defaultExperience?: "kitchen" | "bar";
 }
 
-export const ReservationModal: React.FC<ReservationModalProps> = ({ isOpen, onClose }) => {
-  const [step, setStep] = useState<"form" | "confirmed">("form");
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    guests: "2 Guests",
-    date: new Date().toISOString().split("T")[0],
-    time: "18:30",
-    seating: "Main Dining Room",
-    notes: "",
+const TIME_SLOTS = [
+  { value: "12:00", label: "12:00 PM (Lunch)" },
+  { value: "13:00", label: "1:00 PM (Lunch)" },
+  { value: "14:00", label: "2:00 PM (Lunch)" },
+  { value: "17:00", label: "5:00 PM (Dinner)" },
+  { value: "18:00", label: "6:00 PM (Dinner)" },
+  { value: "18:30", label: "6:30 PM (Dinner)" },
+  { value: "19:30", label: "7:30 PM (Dinner / Bar)" },
+  { value: "20:30", label: "8:30 PM (Dinner / Bar)" },
+  { value: "21:15", label: "9:15 PM (Evening Bar)" },
+];
+
+export const ReservationModal: React.FC<ReservationModalProps> = ({
+  isOpen,
+  onClose,
+  defaultExperience = "kitchen",
+}) => {
+  const [serverError, setServerError] = useState<string | null>(null);
+  const [submittedRef, setSubmittedRef] = useState<{
+    referenceId: string;
+    emailWarning?: string;
+    snapshot: ReservationInput;
+  } | null>(null);
+
+  const today = new Date().toISOString().split("T")[0];
+
+  const {
+    register,
+    handleSubmit,
+    watch,
+    getValues,
+    setValue,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<ReservationInput>({
+    resolver: zodResolver(reservationSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      phone: "",
+      date: today,
+      time: defaultExperience === "bar" ? "19:30" : "18:30",
+      partySize: 2,
+      experience: defaultExperience,
+      seatingPreference:
+        defaultExperience === "bar" ? "Bar Counter" : "Main Dining Room",
+      specialRequests: "",
+      _gotcha: "",
+    },
   });
 
+  const experience = watch("experience");
+  const isBar = experience === "bar";
+
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (!isOpen) return;
+    if (!isOpen) return;
+    setValue("experience", defaultExperience);
+    setValue("seatingPreference", defaultExperience === "bar" ? "Bar Counter" : "Main Dining Room");
+    setValue("time", defaultExperience === "bar" ? "19:30" : "18:30");
+    trackEvent("reservation_form_start", { experience: defaultExperience });
+    const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose]);
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [isOpen, defaultExperience, onClose, setValue]);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setStep("confirmed");
+  const switchExperience = (next: "kitchen" | "bar") => {
+    setValue("experience", next);
+    setValue(
+      "seatingPreference",
+      next === "bar" ? "Bar Counter" : "Main Dining Room"
+    );
+  };
 
-    // Trigger celebration confetti
+  const onSubmit = async (values: ReservationInput) => {
+    setServerError(null);
     try {
-      confetti({
-        particleCount: 80,
-        spread: 70,
-        origin: { y: 0.6 },
-        colors: ["#9E4B2F", "#BA8F4D", "#FAF6F0", "#CA7956"],
+      const res = await fetch("/api/reservations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setServerError(json.error || "Could not submit your request.");
+        return;
+      }
+      trackEvent("reservation_submit", {
+        experience: values.experience,
+        party_size: values.partySize,
+      });
+      setSubmittedRef({
+        referenceId: json.referenceId,
+        emailWarning: json.emailWarning,
+        snapshot: values,
       });
     } catch {
-      // ignore
+      setServerError(
+        `Network error while submitting. Please call us at ${restaurantInfo.phoneFormatted}.`
+      );
     }
   };
 
-  const handleReset = () => {
-    setStep("form");
+  const handleClose = () => {
+    setSubmittedRef(null);
+    setServerError(null);
+    reset();
     onClose();
+  };
+
+  const buildMailtoHref = () => {
+    const v = getValues();
+    const area = v.experience === "bar" ? "Craft Bar & Lounge" : "Tandùr Kitchen";
+    const subject = encodeURIComponent(
+      `Reservation Request — ${area} (${v.date} ${v.time})`
+    );
+    const body = encodeURIComponent(
+      `Hello tandùr Team,\n\nI would like to request a reservation:\n\n` +
+        `Experience: ${area}\n` +
+        `Seating: ${v.seatingPreference}\n` +
+        `Date & Time: ${v.date} at ${v.time}\n` +
+        `Party Size: ${v.partySize}\n` +
+        `Name: ${v.name || "-"}\n` +
+        `Phone: ${v.phone || "-"}\n` +
+        `Email: ${v.email || "-"}\n` +
+        `Requests: ${v.specialRequests || "None"}\n`
+    );
+    return `mailto:${restaurantInfo.email}?subject=${subject}&body=${body}`;
   };
 
   if (!isOpen) return null;
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-espresso-900/80 backdrop-blur-md">
-        {/* Backdrop click */}
-        <div className="absolute inset-0" onClick={onClose} />
+      <div
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-espresso-950/80 backdrop-blur-md"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="reservation-modal-title"
+      >
+        <div className="absolute inset-0" onClick={handleClose} />
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 20 }}
+          initial={{ opacity: 0, scale: 0.96, y: 16 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          transition={{ type: "spring", stiffness: 300, damping: 25 }}
-          className="relative max-w-lg w-full bg-cream-50 rounded-3xl overflow-hidden shadow-2xl border border-cream-300 z-10 p-6 sm:p-8"
+          exit={{ opacity: 0, scale: 0.96, y: 16 }}
+          transition={{ duration: 0.25 }}
+          className={`relative max-w-lg w-full rounded-3xl overflow-hidden shadow-2xl border z-10 p-6 sm:p-8 max-h-[92vh] overflow-y-auto ${isBar
+              ? "bg-bar-espresso border-bar-brass/30 text-bar-parchment"
+              : "bg-cream-50 border-cream-300 text-espresso-900"
+            }`}
         >
-          {/* Close button */}
           <button
-            onClick={onClose}
-            className="absolute top-5 right-5 z-20 w-10 h-10 rounded-full bg-cream-200 hover:bg-cream-300 text-espresso-900 flex items-center justify-center transition-colors"
-            aria-label="Close reservation"
+            type="button"
+            onClick={handleClose}
+            className={`absolute top-5 right-5 w-9 h-9 rounded-full flex items-center justify-center transition-colors ${isBar
+                ? "bg-white/10 hover:bg-white/20 text-bar-parchment"
+                : "bg-cream-200 hover:bg-cream-300 text-espresso-900"
+              }`}
+            aria-label="Close reservation dialog"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
 
-          {step === "form" ? (
+          {!submittedRef ? (
             <div>
-              <div className="text-center mb-6">
-                <span className="text-[10px] uppercase tracking-widestPlus text-terracotta-600 font-bold block mb-1">
-                  Table Booking
+              <div className="text-center mb-5 pr-8 sm:pr-0">
+                <span
+                  className={`text-[11px] uppercase tracking-widest font-semibold block mb-1 ${isBar ? "text-bar-brass" : "text-terracotta-600"
+                    }`}
+                >
+                  Request a Table or Bar Seat
                 </span>
-                <h3 className="font-serif text-2xl sm:text-3xl text-espresso-900 font-normal">
-                  Reserve Your Table
-                </h3>
-                <p className="text-xs text-espresso-600 font-light mt-1">
-                  Oakville, Ontario • Open 7 Days for Lunch & Dinner
+                <h2
+                  id="reservation-modal-title"
+                  className="font-serif text-2xl sm:text-3xl font-normal"
+                >
+                  {isBar ? "Reserve at Craft Bar & Lounge" : "Reserve Your Dining Table"}
+                </h2>
+                <p
+                  className={`text-xs mt-1 ${isBar ? "text-bar-muted" : "text-espresso-600"
+                    }`}
+                >
+                  Open Daily 12:00 PM – 10:00 PM • Staff confirms availability shortly
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-4">
-                {/* Date & Time */}
-                <div className="grid grid-cols-2 gap-3">
+              {/* Kitchen vs Bar Experience Switcher */}
+              <div
+                className={`grid grid-cols-2 gap-1.5 p-1 rounded-full mb-5 border ${isBar
+                    ? "bg-bar-obsidian border-bar-brass/25"
+                    : "bg-cream-200/70 border-cream-300"
+                  }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => switchExperience("kitchen")}
+                  className={`flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-semibold transition-all ${!isBar
+                      ? "bg-terracotta-600 text-white shadow-sm"
+                      : "text-bar-muted hover:text-white"
+                    }`}
+                >
+                  <UtensilsCrossed className="w-3.5 h-3.5" />
+                  <span>Tandùr Kitchen</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => switchExperience("bar")}
+                  className={`flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-semibold transition-all ${isBar
+                      ? "bg-bar-brass text-bar-obsidian shadow-sm"
+                      : "text-espresso-700 hover:text-espresso-900"
+                    }`}
+                >
+                  <Wine className="w-3.5 h-3.5" />
+                  <span>Craft Bar & Lounge</span>
+                </button>
+              </div>
+
+              {serverError && (
+                <div className="mb-4 p-3.5 rounded-xl bg-red-950/15 border border-red-500/40 text-xs flex items-start gap-2.5 text-red-700 dark:text-red-300">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <div className="space-y-2">
+                    <p className="font-medium">{serverError}</p>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <a
+                        href={buildMailtoHref()}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-terracotta-600 text-white font-semibold hover:bg-terracotta-700 transition-colors"
+                      >
+                        <Mail className="w-3 h-3" /> Email {restaurantInfo.email}
+                      </a>
+                      <a
+                        href={`tel:${restaurantInfo.phone}`}
+                        className="inline-flex items-center gap-1 underline font-semibold"
+                      >
+                        <Phone className="w-3 h-3" /> Call {restaurantInfo.phoneFormatted}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit(onSubmit)} className="space-y-3.5" noValidate>
+                {/* Honeypot */}
+                <input
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  className="hidden"
+                  {...register("_gotcha")}
+                />
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] uppercase tracking-luxury text-espresso-700 font-semibold mb-1">
+                    <label className="block text-[11px] uppercase tracking-wider font-semibold mb-1">
                       Date
                     </label>
                     <input
                       type="date"
-                      required
-                      value={formData.date}
-                      onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                      className="w-full px-3 py-2.5 rounded-xl bg-white border border-cream-300 text-xs text-espresso-900 focus:outline-none focus:border-terracotta-500"
+                      min={today}
+                      {...register("date")}
+                      className={`w-full px-3 py-2.5 rounded-xl border text-xs ${isBar
+                          ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
+                          : "bg-white border-cream-300 text-espresso-900"
+                        }`}
                     />
+                    {errors.date && (
+                      <p className="text-[11px] text-red-500 mt-1">{errors.date.message}</p>
+                    )}
                   </div>
 
                   <div>
-                    <label className="block text-[11px] uppercase tracking-luxury text-espresso-700 font-semibold mb-1">
-                      Time Slot
+                    <label className="block text-[11px] uppercase tracking-wider font-semibold mb-1">
+                      Preferred Time
                     </label>
                     <select
-                      value={formData.time}
-                      onChange={(e) => setFormData({ ...formData, time: e.target.value })}
-                      className="w-full px-3 py-2.5 rounded-xl bg-white border border-cream-300 text-xs text-espresso-900 focus:outline-none focus:border-terracotta-500"
+                      {...register("time")}
+                      className={`w-full px-3 py-2.5 rounded-xl border text-xs ${isBar
+                          ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
+                          : "bg-white border-cream-300 text-espresso-900"
+                        }`}
                     >
-                      <option value="11:30">11:30 AM (Lunch)</option>
-                      <option value="12:30">12:30 PM (Lunch)</option>
-                      <option value="13:30">1:30 PM (Lunch)</option>
-                      <option value="17:00">5:00 PM (Dinner)</option>
-                      <option value="18:00">6:00 PM (Dinner)</option>
-                      <option value="18:30">6:30 PM (Dinner)</option>
-                      <option value="19:30">7:30 PM (Dinner)</option>
-                      <option value="20:30">8:30 PM (Dinner)</option>
-                      <option value="21:30">9:30 PM (Dinner / Bar)</option>
+                      {TIME_SLOTS.map((slot) => (
+                        <option key={slot.value} value={slot.value}>
+                          {slot.label}
+                        </option>
+                      ))}
                     </select>
                   </div>
                 </div>
 
-                {/* Guests & Seating */}
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] uppercase tracking-luxury text-espresso-700 font-semibold mb-1">
-                      Guests
+                    <label className="block text-[11px] uppercase tracking-wider font-semibold mb-1">
+                      Party Size
                     </label>
-                    <select
-                      value={formData.guests}
-                      onChange={(e) => setFormData({ ...formData, guests: e.target.value })}
-                      className="w-full px-3 py-2.5 rounded-xl bg-white border border-cream-300 text-xs text-espresso-900 focus:outline-none focus:border-terracotta-500"
-                    >
-                      <option value="1 Guest">1 Guest</option>
-                      <option value="2 Guests">2 Guests</option>
-                      <option value="3 Guests">3 Guests</option>
-                      <option value="4 Guests">4 Guests</option>
-                      <option value="5-6 Guests">5-6 Guests</option>
-                      <option value="7-10 Guests">7-10 Guests</option>
-                      <option value="10+ Guests">10+ Guests (Large Party)</option>
-                    </select>
+                    <input
+                      type="number"
+                      min={1}
+                      max={24}
+                      {...register("partySize")}
+                      className={`w-full px-3 py-2.5 rounded-xl border text-xs ${isBar
+                          ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
+                          : "bg-white border-cream-300 text-espresso-900"
+                        }`}
+                    />
+                    {errors.partySize && (
+                      <p className="text-[11px] text-red-500 mt-1">{errors.partySize.message}</p>
+                    )}
                   </div>
 
                   <div>
-                    <label className="block text-[11px] uppercase tracking-luxury text-espresso-700 font-semibold mb-1">
-                      Seating Area
+                    <label className="block text-[11px] uppercase tracking-wider font-semibold mb-1">
+                      Seating Preference
                     </label>
                     <select
-                      value={formData.seating}
-                      onChange={(e) => setFormData({ ...formData, seating: e.target.value })}
-                      className="w-full px-3 py-2.5 rounded-xl bg-white border border-cream-300 text-xs text-espresso-900 focus:outline-none focus:border-terracotta-500"
+                      {...register("seatingPreference")}
+                      className={`w-full px-3 py-2.5 rounded-xl border text-xs ${isBar
+                          ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
+                          : "bg-white border-cream-300 text-espresso-900"
+                        }`}
                     >
-                      <option value="Main Dining Room">Main Dining Room</option>
-                      <option value="Cocktail Bar Lounge">Cocktail Bar Lounge</option>
-                      <option value="Private Booth">Private Booth</option>
+                      {!isBar ? (
+                        <>
+                          <option value="Main Dining Room">Main Dining Room</option>
+                          <option value="Private Booth">Private Booth</option>
+                          <option value="Cocktail Lounge">Cocktail Lounge</option>
+                        </>
+                      ) : (
+                        <>
+                          <option value="Bar Counter">Bar Counter</option>
+                          <option value="Cocktail Lounge">Cocktail Lounge</option>
+                        </>
+                      )}
                     </select>
                   </div>
                 </div>
 
-                {/* Guest Contact Details */}
                 <div>
-                  <label className="block text-[11px] uppercase tracking-luxury text-espresso-700 font-semibold mb-1">
+                  <label className="block text-[11px] uppercase tracking-wider font-semibold mb-1">
                     Full Name
                   </label>
                   <input
                     type="text"
-                    required
-                    placeholder="e.g. Sarah Jenkins"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-xs text-espresso-900 focus:outline-none focus:border-terracotta-500"
+                    placeholder="Your Full Name"
+                    {...register("name")}
+                    className={`w-full px-3.5 py-2.5 rounded-xl border text-xs ${isBar
+                        ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
+                        : "bg-white border-cream-300 text-espresso-900"
+                      }`}
                   />
+                  {errors.name && (
+                    <p className="text-[11px] text-red-500 mt-1">{errors.name.message}</p>
+                  )}
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] uppercase tracking-luxury text-espresso-700 font-semibold mb-1">
+                    <label className="block text-[11px] uppercase tracking-wider font-semibold mb-1">
                       Phone Number
                     </label>
                     <input
                       type="tel"
-                      required
-                      placeholder="(905) 555-0123"
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-xs text-espresso-900 focus:outline-none focus:border-terracotta-500"
+                      placeholder="905-555-0199"
+                      {...register("phone")}
+                      className={`w-full px-3.5 py-2.5 rounded-xl border text-xs ${isBar
+                          ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
+                          : "bg-white border-cream-300 text-espresso-900"
+                        }`}
                     />
+                    {errors.phone && (
+                      <p className="text-[11px] text-red-500 mt-1">{errors.phone.message}</p>
+                    )}
                   </div>
 
                   <div>
-                    <label className="block text-[11px] uppercase tracking-luxury text-espresso-700 font-semibold mb-1">
+                    <label className="block text-[11px] uppercase tracking-wider font-semibold mb-1">
                       Email Address
                     </label>
                     <input
                       type="email"
-                      required
-                      placeholder="sarah@example.com"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-xs text-espresso-900 focus:outline-none focus:border-terracotta-500"
+                      placeholder="you@example.com"
+                      {...register("email")}
+                      className={`w-full px-3.5 py-2.5 rounded-xl border text-xs ${isBar
+                          ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
+                          : "bg-white border-cream-300 text-espresso-900"
+                        }`}
                     />
+                    {errors.email && (
+                      <p className="text-[11px] text-red-500 mt-1">{errors.email.message}</p>
+                    )}
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] uppercase tracking-luxury text-espresso-700 font-semibold mb-1">
-                    Special Requests / Dietary Notes
+                  <label className="block text-[11px] uppercase tracking-wider font-semibold mb-1">
+                    Special Requests / Allergies
                   </label>
                   <textarea
                     rows={2}
-                    placeholder="Birthday, anniversary, allergies (e.g. nut-free, gluten-free)..."
-                    value={formData.notes}
-                    onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                    className="w-full px-3.5 py-2 rounded-xl bg-white border border-cream-300 text-xs text-espresso-900 focus:outline-none focus:border-terracotta-500 resize-none"
+                    placeholder="Celebration notes, nut-free or gluten-free dietary preferences..."
+                    {...register("specialRequests")}
+                    className={`w-full px-3.5 py-2 rounded-xl border text-xs resize-none ${isBar
+                        ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
+                        : "bg-white border-cream-300 text-espresso-900"
+                      }`}
                   />
                 </div>
 
-                <div className="pt-2">
-                  <MagneticButton variant="terracotta" size="md" className="w-full">
-                    Confirm Reservation
-                  </MagneticButton>
-                </div>
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className={`w-full py-3 rounded-full text-xs uppercase tracking-luxury font-semibold transition-all disabled:opacity-60 ${isBar
+                      ? "bg-bar-brass hover:bg-bar-amber text-bar-obsidian"
+                      : "bg-terracotta-600 hover:bg-terracotta-700 text-white"
+                    }`}
+                >
+                  {isSubmitting ? "Submitting Request..." : "Submit Reservation Request"}
+                </button>
               </form>
             </div>
           ) : (
-            <div className="text-center py-6">
-              <div className="w-16 h-16 rounded-full bg-green-100 text-green-700 flex items-center justify-center mx-auto mb-4">
-                <CheckCircle2 className="w-8 h-8" />
+            <div className="text-center py-5">
+              <div className="w-14 h-14 rounded-full bg-emerald-500/15 text-emerald-500 flex items-center justify-center mx-auto mb-4">
+                <CheckCircle2 className="w-7 h-7" />
               </div>
-
-              <span className="text-[10px] uppercase tracking-widestPlus text-terracotta-600 font-bold block mb-1">
-                Booking Confirmed
+              <span
+                className={`text-[11px] uppercase tracking-widest font-semibold block mb-1 ${isBar ? "text-bar-brass" : "text-terracotta-600"
+                  }`}
+              >
+                Request Received • Pending Confirmation
               </span>
-              <h3 className="font-serif text-3xl text-espresso-900 font-normal mb-2">
-                We Look Forward to Welcoming You
+              <h3 className="font-serif text-2xl sm:text-3xl font-normal mb-2">
+                Thank You, {submittedRef.snapshot.name}
               </h3>
-              <p className="text-xs text-espresso-600 font-light max-w-sm mx-auto mb-6">
-                Your reservation for <strong className="font-medium text-espresso-900">{formData.guests}</strong> on{" "}
-                <strong className="font-medium text-espresso-900">{formData.date}</strong> at{" "}
-                <strong className="font-medium text-espresso-900">{formData.time}</strong> has been received. A confirmation has been sent to {formData.email}.
+              <p
+                className={`text-xs max-w-sm mx-auto mb-4 leading-relaxed ${isBar ? "text-bar-muted" : "text-espresso-600"
+                  }`}
+              >
+                Your request for <strong>{submittedRef.snapshot.partySize} guests</strong> on{" "}
+                <strong>{submittedRef.snapshot.date}</strong> at{" "}
+                <strong>{submittedRef.snapshot.time}</strong> has been logged. Our host team will confirm your seating shortly.
               </p>
 
-              <div className="p-4 rounded-2xl bg-cream-100 border border-cream-300 text-left text-xs text-espresso-700 space-y-1.5 mb-6 max-w-sm mx-auto">
-                <p><strong>Location:</strong> {restaurantInfo.address.formatted}</p>
-                <p><strong>Contact:</strong> {restaurantInfo.phoneFormatted}</p>
-                <p><strong>Area:</strong> {formData.seating}</p>
+              <div
+                className={`p-4 rounded-2xl border text-left text-xs space-y-1.5 mb-5 max-w-sm mx-auto ${isBar
+                    ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
+                    : "bg-cream-100 border-cream-300 text-espresso-800"
+                  }`}
+              >
+                <p>
+                  <strong>Reference ID:</strong> {submittedRef.referenceId}
+                </p>
+                <p>
+                  <strong>Status:</strong> Pending Staff Confirmation
+                </p>
+                <p>
+                  <strong>Area:</strong> {submittedRef.snapshot.seatingPreference}
+                </p>
+                <p>
+                  <strong>Address:</strong> {restaurantInfo.address.formatted}
+                </p>
               </div>
 
-              <MagneticButton variant="cream" size="sm" onClick={handleReset}>
+              {submittedRef.emailWarning && (
+                <p className="text-[11px] text-amber-600 mb-4 max-w-sm mx-auto">
+                  {submittedRef.emailWarning}
+                </p>
+              )}
+
+              <button
+                type="button"
+                onClick={handleClose}
+                className={`px-6 py-2.5 rounded-full text-xs uppercase tracking-luxury font-semibold ${isBar
+                    ? "bg-bar-brass text-bar-obsidian"
+                    : "bg-espresso-900 text-white"
+                  }`}
+              >
                 Done
-              </MagneticButton>
+              </button>
             </div>
           )}
         </motion.div>

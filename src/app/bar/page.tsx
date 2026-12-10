@@ -1,43 +1,56 @@
-"use client";
-
-import React, { useState } from "react";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import React from "react";
+import { buildPageMetadata } from "@/lib/seo";
+import { generateBarPageSchema, generateBreadcrumbSchema } from "@/lib/schema";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { CraftBarSection } from "@/components/bar/CraftBarSection";
-import { ReservationModal } from "@/components/reservations/ReservationModal";
+import { BarHero } from "@/components/bar/BarHero";
+import { BarAtmosphereSection } from "@/components/bar/BarAtmosphereSection";
+import { BarCinematicSequence } from "@/components/bar/BarCinematicSequence";
+import { BarDrinkShowcase } from "@/components/bar/BarDrinkShowcase";
+import { BarReservationCTA } from "@/components/bar/BarReservationCTA";
+
+export const metadata = buildPageMetadata({
+  title: "Craft Bar & Lounge | Botanical Cocktails, Spirits & Lounge in Oakville",
+  description:
+    "Step inside Tandùr Craft Bar & Lounge in Oakville, Ontario. Warm timber & Edison bulb atmosphere, saffron-cardamom cocktails, zero-proof botanical mocktails, spirits, wine, draught beer & bar bites.",
+  path: "/bar",
+  ogVariant: "bar",
+  keywords: [
+    "Tandur Craft Bar & Lounge",
+    "Cocktail lounge Oakville",
+    "Indian craft cocktails Oakville",
+    "Whisky bar Oakville",
+  ],
+});
 
 export default function BarPage() {
-  const [isReservationOpen, setIsReservationOpen] = useState(false);
+  const breadcrumb = generateBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Craft Bar & Lounge", path: "/bar" },
+  ]);
+  const barSchema = generateBarPageSchema();
 
   return (
-    <div className="min-h-screen bg-cream-100 text-espresso-900 flex flex-col selection:bg-terracotta-500 selection:text-white">
-      <Navbar onOpenReservation={() => setIsReservationOpen(true)} />
+    <div className="min-h-screen bg-bar-obsidian text-bar-parchment flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(barSchema) }}
+      />
+      <Navbar />
 
-      <main className="flex-1 pt-28 pb-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-luxury text-espresso-600 hover:text-terracotta-600 transition-colors font-semibold"
-          >
-            <ArrowLeft className="w-4 h-4 text-terracotta-500" />
-            Back to Homepage
-          </Link>
-        </div>
-
-        <CraftBarSection
-          onOpenReservation={() => setIsReservationOpen(true)}
-          isStandalonePage={true}
-        />
+      <main className="flex-1">
+        <BarHero />
+        <BarAtmosphereSection />
+        <BarCinematicSequence />
+        <BarDrinkShowcase />
+        <BarReservationCTA />
       </main>
 
-      <Footer onOpenReservation={() => setIsReservationOpen(true)} />
-
-      <ReservationModal
-        isOpen={isReservationOpen}
-        onClose={() => setIsReservationOpen(false)}
-      />
+      <Footer theme="bar" />
     </div>
   );
 }

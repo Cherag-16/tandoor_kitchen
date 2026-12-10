@@ -1,0 +1,15 @@
+.next-dev/
+_media_backup/
+extracted_menu_pages/
+*.html
+*.py
+raw_lite.html
+google_results.html
+ddg_dump.html
+.gsd/
+.agent/
+.agents/
+.gemini/
+adapters/
+scripts/
+

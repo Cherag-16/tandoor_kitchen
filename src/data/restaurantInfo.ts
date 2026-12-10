@@ -6,13 +6,35 @@ export interface OpeningHours {
   display: string;
 }
 
+export interface PrivateSpaceInfo {
+  id: "private-booths" | "cocktail-lounge" | "full-buyout";
+  name: string;
+  capacityLabel: string;
+  minGuests: number;
+  maxGuests: number;
+  tagline: string;
+  description: string;
+  suitableFor: string[];
+  image: string;
+  features: string[];
+}
+
 export interface RestaurantInfo {
   name: string;
   legalName: string;
+  barName: string;
   tagline: string;
   subTagline: string;
   description: string;
   shortDescription: string;
+  barDescription: string;
+  allergenNotice: string;
+  responsibleDrinkingNotice: string;
+  rating: {
+    score: number;
+    reviewCount: number;
+    source: string;
+  };
   story: {
     heading: string;
     quote: string;
@@ -48,24 +70,44 @@ export interface RestaurantInfo {
     tiktok: string;
     googleMaps: string;
     googleDirections: string;
-    openTable?: string;
+    googleReview: string;
   };
   highlights: {
     icon: string;
     title: string;
     description: string;
   }[];
+  cateringServices: {
+    id: "drop-off" | "chafing-setup" | "full-service" | "live-tandoor";
+    name: string;
+    summary: string;
+    recommendedFor: string;
+    highlights: string[];
+  }[];
+  privateSpaces: PrivateSpaceInfo[];
 }
 
 export const restaurantInfo: RestaurantInfo = {
   name: "tandùr",
   legalName: "tandùr Kitchen & Bar",
+  barName: "tandùr Craft Bar & Lounge",
   tagline: "Kulcha • Tikka • Naan • Bar",
   subTagline: "Flavours Rooted in Heritage",
   description:
     "An elevated Indian dining and cocktail experience celebrating the ancient craft of the live tandoor clay oven, slow-cooked heritage spices, and warm Canadian hospitality.",
   shortDescription:
     "Artisanal stuffed kulchas, smoky live charcoal tikkas, slow-dum biryanis, and botanical craft cocktails in Oakville, Ontario.",
+  barDescription:
+    "An intimate, candlelit Oakville cocktail lounge serving saffron and cardamom infusions, smoked Old Fashioneds, zero-proof botanical mocktails, spirits, wine, and bar small bites.",
+  allergenNotice:
+    "Please inform your server of any allergies. All food items may contain or come in contact with wheat, eggs, nuts or dairy.",
+  responsibleDrinkingNotice:
+    "Keep the spirits high and the decisions wise. Drink responsibly.",
+  rating: {
+    score: 4.8,
+    reviewCount: 363,
+    source: "Google Reviews",
+  },
   story: {
     heading: "Flavours Rooted in Heritage",
     quote:
@@ -92,13 +134,13 @@ export const restaurantInfo: RestaurantInfo = {
   },
   geo: {
     latitude: 43.4357,
-    longitude: -79.7420,
+    longitude: -79.742,
   },
   phone: "+19055821253",
-  phoneFormatted: "+1 (905) 582-1253",
-  email: "reservations@tandurkitchenandbar.ca",
-  cateringEmail: "events@tandurkitchenandbar.ca",
-  baseUrl: "https://tandurkitchen.ca",
+  phoneFormatted: "905-582-1253",
+  email: "tanduroakville@gmail.com",
+  cateringEmail: "tanduroakville@gmail.com",
+  baseUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://tandurkitchen.ca",
   hours: [
     {
       label: "Monday – Sunday",
@@ -126,29 +168,139 @@ export const restaurantInfo: RestaurantInfo = {
     instagram: "https://www.instagram.com/tandurkitchenandbar",
     facebook: "https://www.facebook.com/tandurkitchenandbar",
     tiktok: "https://www.tiktok.com/@tandurkitchenandbar",
-    googleMaps: "https://maps.google.com/?q=Tandur+Kitchen+and+Bar+2501+Third+Line+Unit+D4+Oakville+ON+L6M+5A9",
-    googleDirections: "https://www.google.com/maps/dir/?api=1&destination=Tandur+Kitchen+and+Bar+2501+Third+Line+Unit+D4+Oakville+ON+L6M+5A9",
+    googleMaps:
+      "https://maps.google.com/?q=Tandur+Kitchen+and+Bar+2501+Third+Line+Unit+D4+Oakville+ON+L6M+5A9",
+    googleDirections:
+      "https://www.google.com/maps/dir/?api=1&destination=Tandur+Kitchen+and+Bar+2501+Third+Line+Unit+D4+Oakville+ON+L6M+5A9",
+    googleReview: "https://g.page/r/CT8xARep2NPHEAE/review",
   },
   highlights: [
     {
       icon: "Flame",
       title: "Live Charcoal Tandoor",
-      description: "Authentic clay ovens fired to 900°F producing unmatched smokiness and crisp blistered breads.",
+      description:
+        "Authentic clay ovens fired to 900°F producing unmatched smokiness and crisp blistered breads.",
     },
     {
       icon: "Sparkles",
       title: "Handcrafted Kulchas",
-      description: "Signature Amritsari stuffed kulchas served with rich chole, tamarind chutney, and lachha onions.",
+      description:
+        "Signature Amritsari stuffed kulchas served with rich chole, tamarind chutney, and lachha onions.",
     },
     {
       icon: "Wine",
       title: "Botanical Cocktail Bar",
-      description: "Bespoke mixology fusing Indian spices, saffron infusions, and premium spirits.",
+      description:
+        "Bespoke mixology fusing Indian spices, saffron infusions, and premium spirits.",
     },
     {
       icon: "HeartHandshake",
       title: "Warm Canadian Hospitality",
-      description: "Gracious, attentive dining service designed for memorable gatherings and celebrations.",
+      description:
+        "Gracious, attentive dining service designed for memorable gatherings and celebrations.",
+    },
+  ],
+  cateringServices: [
+    {
+      id: "drop-off",
+      name: "Drop-Off Catering",
+      summary:
+        "Freshly prepared tandoor platters, heritage mains, biryanis, and breads delivered warm and ready to serve.",
+      recommendedFor: "Family dinners, office lunches, and intimate home celebrations.",
+      highlights: [
+        "Freshly cooked in our Oakville kitchen shortly before delivery",
+        "Packed in insulated thermal containers with labelled dietary tags",
+        "Includes mint chutney, tamarind chutney & sirka onions",
+      ],
+    },
+    {
+      id: "chafing-setup",
+      name: "Chafing Dish Setup",
+      summary:
+        "Complete buffet arrangement with chafing dishes, warmers, and serving utensils arranged cleanly at your venue.",
+      recommendedFor: "Milestone birthdays, corporate receptions, and community gatherings.",
+      highlights: [
+        "Full buffet warming setup and serving utensils arranged by our team",
+        "Custom veg, non-veg, vegan, gluten-free & nut-free menu curation",
+        "Optional zero-proof artisanal mocktail dispensers",
+      ],
+    },
+    {
+      id: "full-service",
+      name: "Full-Service Catering",
+      summary:
+        "Dedicated service staff managing hospitality, buffet replenishment, plating, and post-event cleanup.",
+      recommendedFor: "Weddings, engagement dinners, and executive corporate galas.",
+      highlights: [
+        "On-site hospitality servers overseeing pacing and guest dietary needs",
+        "Coordinated multi-course appetizer, main, bread & dessert service",
+        "Tailored tasting consultation with our culinary coordinators",
+      ],
+    },
+    {
+      id: "live-tandoor",
+      name: "Live Tandoor Station",
+      summary:
+        "Our tandoor craftsmen prepare blistered naans, kulchas, and sizzling skewers fresh on-site for your guests.",
+      recommendedFor: "Outdoor estate celebrations, sangeets, and signature culinary showcases.",
+      highlights: [
+        "Dedicated tandoor chef cooking fresh breads and skewers on-site",
+        "Piping-hot stuffed kulchas, garlic naan & charcoal tikkas served to order",
+        "Custom quote confirmed upon venue inspection & guest count",
+      ],
+    },
+  ],
+  privateSpaces: [
+    {
+      id: "private-booths",
+      name: "Private Booths",
+      capacityLabel: "Up to 12 Guests",
+      minGuests: 4,
+      maxGuests: 12,
+      tagline: "Intimate table-side hospitality for milestone dinners & executive meetings",
+      description:
+        "Ideal for intimate birthday celebrations, family reunions, and executive business dinners seeking a warm, relaxed dining atmosphere.",
+      suitableFor: ["Intimate Birthdays", "Anniversary Dinners", "Executive Lunches", "Family Gatherings"],
+      image: "/assets/gallery/01_copy.webp",
+      features: [
+        "Curated family-style or plated tasting selections",
+        "Dietary customization (Vegetarian, Vegan, Gluten-Free, Nut-Free)",
+        "Dedicated server attention throughout your meal",
+      ],
+    },
+    {
+      id: "cocktail-lounge",
+      name: "Cocktail Lounge",
+      capacityLabel: "20 – 35 Guests",
+      minGuests: 20,
+      maxGuests: 35,
+      tagline: "Atmospheric evening lounge for craft cocktails & passed tandoori canapés",
+      description:
+        "Lounge seating paired with passed tandoori appetizers, bar small bites, and curated botanical cocktail & mocktail service.",
+      suitableFor: ["Cocktail Receptions", "Corporate Mixers", "Engagement Toasts", "Milestone Evenings"],
+      image: "/assets/gallery/mocktail_1.webp",
+      features: [
+        "Signature saffron, cardamom & smoked craft cocktail selections",
+        "Zero-proof botanical mocktail flights & beer/wine pairings",
+        "Passed skewers & crisp small bites straight from the kitchen",
+      ],
+    },
+    {
+      id: "full-buyout",
+      name: "Full Buyout",
+      capacityLabel: "Up to 80+ Guests",
+      minGuests: 45,
+      maxGuests: 90,
+      tagline: "Exclusive private access to the entire Oakville dining room and Craft Bar",
+      description:
+        "Complete private access to our entire Oakville restaurant and cocktail bar for weddings, sangeets, and major corporate galas.",
+      suitableFor: ["Wedding Receptions", "Sangeet Nights", "Corporate Galas", "Diwali Celebrations"],
+      image: "/assets/gallery/PMJ072548.webp",
+      features: [
+        "Private access to both the Main Dining Room and Craft Bar & Lounge",
+        "Bespoke multi-course menus crafted with our culinary team",
+        "Dedicated event coordinator & private service staff",
+      ],
     },
   ],
 };

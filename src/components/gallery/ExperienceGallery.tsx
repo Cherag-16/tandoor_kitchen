@@ -2,11 +2,16 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import dynamic from "next/dynamic";
 import { Eye, Play, Instagram, ArrowUpRight } from "lucide-react";
 import { galleryItems, GalleryItem } from "@/data/galleryData";
-import { LightboxModal } from "@/components/common/LightboxModal";
+import { imageBlurData } from "@/data/imageBlurData";
 import { SectionHeading } from "@/components/common/SectionHeading";
+
+const LightboxModal = dynamic(
+  () => import("@/components/common/LightboxModal").then((m) => m.LightboxModal),
+  { ssr: false }
+);
 
 type CategoryFilter =
   | "All"
@@ -41,126 +46,122 @@ export const ExperienceGallery: React.FC = () => {
   };
 
   return (
-    <section id="gallery" className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-cream-100 rattan-pattern relative overflow-hidden">
+    <section
+      id="gallery"
+      className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-cream-100 rattan-pattern relative overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto">
         <SectionHeading
-          subtitle="Visual Feast & Social Reels"
+          subtitle="Visual Feast & Atmosphere"
           title="The Tandùr Experience in Oakville"
-          description="Live moments from our open charcoal tandoor station, craft mixology, hand-stretched stuffed kulchas, and Instagram reels."
+          description="Live clay-oven skewers, blistered Amritsari kulchas, copper-pot biryanis, and botanical pours."
         />
 
-        {/* Instagram Follow Strip */}
-        <div className="mt-8 max-w-2xl mx-auto bg-cream-50/90 rounded-2xl p-4 border border-cream-300 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        {/* Instagram Strip */}
+        <div className="max-w-2xl mx-auto bg-cream-50/90 rounded-2xl p-3.5 border border-cream-300 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left mb-6">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-              <Instagram className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-full bg-terracotta-600 text-white flex items-center justify-center shrink-0">
+              <Instagram className="w-4 h-4" />
             </div>
             <div>
-              <h5 className="font-serif text-base text-espresso-900 font-medium">
+              <p className="font-serif text-base text-espresso-900 font-medium leading-none">
                 @tandurkitchenandbar
-              </h5>
-              <p className="text-xs text-espresso-500 font-light">
-                Follow for weekly chef specials, live tandoor reels & private event stories
+              </p>
+              <p className="text-xs text-espresso-500 font-light mt-1">
+                Follow for weekly tandoor specials &amp; dining moments
               </p>
             </div>
           </div>
 
           <a
-            href="https://www.instagram.com/tandurkitchenandbar?stkn=MW9hZGdheG43anVhdg=="
+            href="https://www.instagram.com/tandurkitchenandbar"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-espresso-900 hover:bg-terracotta-600 text-white text-xs font-semibold uppercase tracking-luxury shadow-sm transition-all shrink-0 hover:scale-105"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-espresso-900 hover:bg-terracotta-600 text-white text-xs font-semibold uppercase tracking-luxury transition-colors shrink-0"
           >
-            <span>Follow on Instagram</span>
+            <span>Instagram</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>
 
-        {/* Category Filters */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+        {/* Filter Pills */}
+        <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar px-1 pb-2 mb-8">
           {categories.map((cat) => (
             <button
+              type="button"
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-300 ${
-                activeCategory === cat
-                  ? "bg-terracotta-600 text-white shadow-md shadow-terracotta-600/20 scale-105"
-                  : "bg-cream-50 text-espresso-700 hover:bg-cream-200 border border-cream-300"
-              }`}
+              className={`px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-all ${activeCategory === cat
+                ? "bg-terracotta-600 text-white shadow-sm"
+                : "bg-cream-50 text-espresso-700 hover:bg-cream-200 border border-cream-300"
+                }`}
             >
               {cat}
             </button>
           ))}
         </div>
 
-        {/* Dynamic Gallery Grid */}
-        <motion.div layout className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <AnimatePresence>
-            {filteredItems.map((item, index) => {
-              const isLarge = index === 0 || index === 5;
-              return (
-                <motion.div
-                  layout
-                  key={item.id}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.4 }}
-                  className={`relative group rounded-3xl overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-all duration-500 bg-cream-200 border border-cream-300 ${
-                    isLarge ? "sm:col-span-2 aspect-[16/10]" : "aspect-[4/3] sm:aspect-square"
+        {/* Gallery Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {filteredItems.map((item, index) => {
+            const isLarge = index === 0 || index === 5;
+            const blur = imageBlurData[item.image];
+            return (
+              <button
+                type="button"
+                key={item.id}
+                onClick={() => handleOpenLightbox(item)}
+                className={`text-left relative group rounded-3xl overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-all duration-300 bg-cream-200 border border-cream-300 ${isLarge ? "sm:col-span-2 aspect-[16/10]" : "aspect-[4/3] sm:aspect-square"
                   }`}
-                  onClick={() => handleOpenLightbox(item)}
-                >
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
+              >
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  placeholder={blur ? "blur" : "empty"}
+                  blurDataURL={blur}
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
 
-                  {/* Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-espresso-950/85 via-espresso-950/20 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-t from-espresso-950/85 via-espresso-950/20 to-transparent opacity-65 group-hover:opacity-90 transition-opacity duration-300" />
 
-                  {/* Top Badge: Category or Video Tag */}
-                  <div className="absolute top-4 left-4 flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-full text-[10px] uppercase tracking-luxury font-bold bg-cream-50/95 text-terracotta-700 backdrop-blur-sm border border-cream-300/50 flex items-center gap-1 shadow-sm">
-                      {item.isVideo && <Play className="w-3 h-3 fill-current text-terracotta-600" />}
-                      <span>{item.category}</span>
-                    </span>
+                <div className="absolute top-3.5 left-3.5">
+                  <span className="px-2.5 py-1 rounded-full text-[10px] uppercase tracking-luxury font-bold bg-cream-50/95 text-terracotta-700 border border-cream-300/60 inline-flex items-center gap-1 shadow-sm">
+                    {item.isVideo && <Play className="w-3 h-3 fill-current text-terracotta-600" />}
+                    <span>{item.category}</span>
+                  </span>
+                </div>
+
+                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="w-12 h-12 rounded-full bg-terracotta-600/95 text-white flex items-center justify-center shadow-lg">
+                    {item.isVideo ? <Play className="w-5 h-5 fill-current ml-0.5" /> : <Eye className="w-5 h-5" />}
                   </div>
+                </div>
 
-                  {/* Center Play or Eye Icon on Hover */}
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="w-14 h-14 rounded-full bg-terracotta-600/90 text-white flex items-center justify-center shadow-lg transform scale-75 group-hover:scale-100 transition-transform duration-300">
-                      {item.isVideo ? <Play className="w-6 h-6 fill-current ml-0.5" /> : <Eye className="w-6 h-6" />}
-                    </div>
-                  </div>
-
-                  {/* Bottom Text */}
-                  <div className="absolute bottom-4 left-4 right-4 text-white transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-                    <h3 className="font-serif text-lg sm:text-xl font-normal leading-snug drop-shadow-sm">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-cream-200 font-light line-clamp-1 mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      {item.description}
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </AnimatePresence>
-        </motion.div>
+                <div className="absolute bottom-3.5 left-4 right-4 text-white">
+                  <h3 className="font-serif text-lg sm:text-xl font-normal leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-cream-200 font-light line-clamp-1 mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                    {item.description}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Lightbox Modal */}
-      <LightboxModal
-        item={selectedItem}
-        items={filteredItems}
-        isOpen={isLightboxOpen}
-        onClose={() => setIsLightboxOpen(false)}
-        onSelect={(item) => setSelectedItem(item)}
-      />
+      {isLightboxOpen && (
+        <LightboxModal
+          item={selectedItem}
+          items={filteredItems}
+          isOpen={isLightboxOpen}
+          onClose={() => setIsLightboxOpen(false)}
+          onSelect={(item) => setSelectedItem(item)}
+        />
+      )}
     </section>
   );
 };

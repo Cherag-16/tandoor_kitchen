@@ -3,166 +3,212 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { MapPin, Phone, Mail, Clock, Calendar, Instagram, Facebook } from "lucide-react";
 import { restaurantInfo } from "@/data/restaurantInfo";
-import { MagneticButton } from "@/components/common/MagneticButton";
+import { useBooking } from "@/components/providers/BookingProvider";
+import { trackEvent } from "@/lib/analytics";
 
 interface FooterProps {
   onOpenReservation?: () => void;
+  theme?: "kitchen" | "bar";
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenReservation }) => {
-  return (
-    <footer className="bg-cream-100 border-t border-cream-300 relative overflow-hidden text-espresso-800">
-      {/* Subtle rattan texture */}
-      <div className="absolute inset-0 rattan-pattern opacity-40 pointer-events-none" />
+export const Footer: React.FC<FooterProps> = ({ onOpenReservation, theme }) => {
+  const pathname = usePathname() || "/";
+  const isBar = theme ? theme === "bar" : pathname.startsWith("/bar");
+  const { openReservation } = useBooking();
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 pb-16 border-b border-cream-300">
-          {/* Brand Identity & Mission */}
+  const handleReserve = () => {
+    if (onOpenReservation) onOpenReservation();
+    else openReservation(isBar ? "bar" : "kitchen");
+  };
+
+  return (
+    <footer
+      className={`border-t relative overflow-hidden ${
+        isBar
+          ? "bg-bar-obsidian border-bar-brass/20 text-bar-muted"
+          : "bg-cream-100 border-cream-300 text-espresso-700"
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10 relative z-10">
+        <div
+          className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-10 border-b ${
+            isBar ? "border-bar-brass/15" : "border-cream-300"
+          }`}
+        >
+          {/* Brand */}
           <div className="lg:col-span-4 space-y-4">
-            <Link href="/" className="flex items-center gap-3 group inline-block">
-              <div className="relative w-12 h-14 shrink-0">
+            <Link href={isBar ? "/bar" : "/"} className="inline-flex items-center gap-3">
+              <div className="relative w-11 h-13 h-12 shrink-0">
                 <Image
                   src="/assets/branding/tandur_logo_badge.png"
                   alt="tandùr logo"
                   fill
+                  sizes="48px"
                   className="object-contain"
                 />
               </div>
               <div>
-                <span className="font-serif text-3xl font-normal text-espresso-900 block leading-none">
+                <span
+                  className={`font-serif text-3xl font-normal block leading-none ${
+                    isBar ? "text-bar-parchment" : "text-espresso-900"
+                  }`}
+                >
                   tandùr
                 </span>
-                <span className="text-xs uppercase tracking-widest text-terracotta-600 font-semibold block mt-0.5">
-                  Kitchen & Bar
+                <span
+                  className={`text-[11px] uppercase tracking-widest font-semibold block mt-0.5 ${
+                    isBar ? "text-bar-brass" : "text-terracotta-600"
+                  }`}
+                >
+                  {isBar ? "Craft Bar & Lounge" : "Kitchen & Bar"}
                 </span>
               </div>
             </Link>
 
-            <p className="text-xs sm:text-sm text-espresso-600 font-light leading-relaxed max-w-sm">
-              Celebrating the ancient art of live-charcoal tandoor clay cooking, artisanal stuffed kulchas, and botanical cocktail mixology in Oakville, Ontario.
+            <p className="text-xs sm:text-sm font-light leading-relaxed max-w-sm">
+              {isBar ? restaurantInfo.barDescription : restaurantInfo.description}
             </p>
 
-            <p className="text-xs font-serif italic text-terracotta-700">
-              &ldquo;Flavours Rooted in Heritage.&rdquo;
-            </p>
-
-            {onOpenReservation && (
-              <div className="pt-2">
-                <MagneticButton variant="terracotta" size="sm" onClick={onOpenReservation}>
-                  <Calendar className="w-3.5 h-3.5 mr-1" />
-                  Reserve a Table
-                </MagneticButton>
-              </div>
-            )}
+            <button
+              type="button"
+              onClick={handleReserve}
+              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs uppercase tracking-luxury font-semibold transition-all ${
+                isBar
+                  ? "bg-bar-brass hover:bg-bar-amber text-bar-obsidian"
+                  : "bg-terracotta-600 hover:bg-terracotta-700 text-white"
+              }`}
+            >
+              <Calendar className="w-3.5 h-3.5" />
+              <span>{isBar ? "Reserve Bar Seat" : "Reserve a Table"}</span>
+            </button>
           </div>
 
-          {/* Quick Navigation Links */}
-          <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-xs uppercase tracking-luxury text-espresso-900 font-bold mb-4">
-              Explore
+          {/* Kitchen & Bar Links */}
+          <div className="lg:col-span-2 space-y-2.5">
+            <h4
+              className={`text-xs uppercase tracking-luxury font-bold mb-3 ${
+                isBar ? "text-bar-parchment" : "text-espresso-900"
+              }`}
+            >
+              Kitchen
             </h4>
-            <ul className="space-y-2 text-xs uppercase tracking-wider font-medium text-espresso-600">
+            <ul className="space-y-2 text-xs font-medium">
               <li>
-                <Link href="/#menu" className="hover:text-terracotta-600 transition-colors">
-                  Our Menu
+                <Link href="/" className="hover:underline">
+                  Kitchen Homepage
                 </Link>
               </li>
               <li>
-                <Link href="/#signatures" className="hover:text-terracotta-600 transition-colors">
-                  Chef's Signatures
+                <Link href="/menu" className="hover:underline">
+                  Dining Menu
                 </Link>
               </li>
               <li>
-                <Link href="/bar" className="hover:text-terracotta-600 transition-colors">
-                  Evening Cocktail Bar
+                <Link href="/catering" className="hover:underline">
+                  Catering & Live Tandoor
                 </Link>
               </li>
               <li>
-                <Link href="/catering" className="hover:text-terracotta-600 transition-colors text-terracotta-700 font-semibold">
-                  Catering & Events
-                </Link>
-              </li>
-              <li>
-                <Link href="/#story" className="hover:text-terracotta-600 transition-colors">
-                  Heritage & Flame
-                </Link>
-              </li>
-              <li>
-                <Link href="/#gallery" className="hover:text-terracotta-600 transition-colors">
-                  Photo Gallery
-                </Link>
-              </li>
-              <li>
-                <Link href="/private-dining" className="hover:text-terracotta-600 transition-colors">
+                <Link href="/private-dining" className="hover:underline">
                   Private Dining
-                </Link>
-              </li>
-              <li>
-                <Link href="/#location" className="hover:text-terracotta-600 transition-colors">
-                  Location & Directions
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Hours of Operation */}
-          <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs uppercase tracking-luxury text-espresso-900 font-bold mb-4 flex items-center gap-2">
-              <Clock className="w-4 h-4 text-terracotta-600" />
-              Hours of Service
+          <div className="lg:col-span-2 space-y-2.5">
+            <h4
+              className={`text-xs uppercase tracking-luxury font-bold mb-3 ${
+                isBar ? "text-bar-parchment" : "text-espresso-900"
+              }`}
+            >
+              Craft Bar
             </h4>
-            <div className="space-y-2.5 text-xs text-espresso-700 font-light">
-              <div>
-                <span className="font-semibold text-espresso-900 block">Dine-In & Takeout</span>
-                <span>Daily (Mon – Sun): 12:00 PM – 10:00 PM</span>
-              </div>
-              <div>
-                <span className="font-semibold text-espresso-900 block">Evening Cocktail Bar</span>
-                <span>Open Daily: 12:00 PM – 10:00 PM</span>
-              </div>
-              <div className="pt-1 text-[11px] text-emerald-700 font-medium">
-                <span>✓ Open 7 Days a Week in Oakville</span>
-              </div>
-            </div>
+            <ul className="space-y-2 text-xs font-medium">
+              <li>
+                <Link href="/bar" className="hover:underline">
+                  Bar & Lounge Experience
+                </Link>
+              </li>
+              <li>
+                <Link href="/bar/menu" className="hover:underline">
+                  Cocktails, Mocktails & Spirits
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:underline">
+                  Location &amp; Contact
+                </Link>
+              </li>
+              <li>
+                <a
+                  href={restaurantInfo.socials.googleReview}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:underline"
+                >
+                  Write a Google Review
+                </a>
+              </li>
+              <li>
+                <Link href="/admin" className="hover:underline opacity-70">
+                  Staff Portal
+                </Link>
+              </li>
+            </ul>
           </div>
 
-          {/* Location & Contact Info */}
-          <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs uppercase tracking-luxury text-espresso-900 font-bold mb-4 flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-terracotta-600" />
-              Oakville Dining Room
+          {/* Hours & Contact */}
+          <div className="lg:col-span-4 space-y-3">
+            <h4
+              className={`text-xs uppercase tracking-luxury font-bold mb-3 flex items-center gap-2 ${
+                isBar ? "text-bar-parchment" : "text-espresso-900"
+              }`}
+            >
+              <Clock className="w-3.5 h-3.5" />
+              <span>Oakville Location & Hours</span>
             </h4>
-            <address className="not-italic text-xs text-espresso-600 font-light leading-relaxed space-y-2">
-              <p>{restaurantInfo.address.formatted}</p>
-              <p className="flex items-center gap-2 pt-1">
-                <Phone className="w-3.5 h-3.5 text-terracotta-600" />
+            <div className="text-xs space-y-1.5 font-light">
+              <p className="flex items-start gap-2">
+                <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                <span>{restaurantInfo.address.formatted}</span>
+              </p>
+              <p className="flex items-center gap-2">
+                <Clock className="w-3.5 h-3.5 shrink-0" />
+                <span>Monday – Sunday: 12:00 PM – 10:00 PM</span>
+              </p>
+              <p className="flex items-center gap-2">
+                <Phone className="w-3.5 h-3.5 shrink-0" />
                 <a
                   href={`tel:${restaurantInfo.phone}`}
-                  className="font-medium text-espresso-900 hover:text-terracotta-600 transition-colors"
+                  onClick={() => trackEvent("phone_click", { location: "footer" })}
+                  className="font-medium hover:underline"
                 >
                   {restaurantInfo.phoneFormatted}
                 </a>
               </p>
               <p className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-terracotta-600" />
-                <a
-                  href={`mailto:${restaurantInfo.email}`}
-                  className="hover:text-terracotta-600 transition-colors"
-                >
+                <Mail className="w-3.5 h-3.5 shrink-0" />
+                <a href={`mailto:${restaurantInfo.email}`} className="hover:underline">
                   {restaurantInfo.email}
                 </a>
               </p>
-            </address>
+            </div>
 
-            <div className="pt-2 flex items-center gap-3">
+            <div className="pt-2 flex items-center gap-2.5">
               <a
                 href={restaurantInfo.socials.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-cream-50 border border-cream-300 text-espresso-800 hover:text-terracotta-600 flex items-center justify-center transition-colors"
                 aria-label="Instagram"
+                className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors ${
+                  isBar
+                    ? "border-bar-brass/30 text-bar-parchment hover:border-bar-brass"
+                    : "border-cream-300 bg-cream-50 text-espresso-900 hover:border-terracotta-500"
+                }`}
               >
                 <Instagram className="w-4 h-4" />
               </a>
@@ -170,30 +216,34 @@ export const Footer: React.FC<FooterProps> = ({ onOpenReservation }) => {
                 href={restaurantInfo.socials.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-cream-50 border border-cream-300 text-espresso-800 hover:text-terracotta-600 flex items-center justify-center transition-colors"
                 aria-label="Facebook"
+                className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors ${
+                  isBar
+                    ? "border-bar-brass/30 text-bar-parchment hover:border-bar-brass"
+                    : "border-cream-300 bg-cream-50 text-espresso-900 hover:border-terracotta-500"
+                }`}
               >
                 <Facebook className="w-4 h-4" />
               </a>
-              <span className="text-xs text-espresso-500 font-medium">@tandurkitchenandbar</span>
+              <span className="text-xs">@tandurkitchenandbar</span>
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar: Copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-espresso-500 font-light">
+        {/* Legal & Bottom Bar */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px]">
           <p>
-            © {new Date().getFullYear()} tandùr Kitchen & Bar. All rights reserved. Oakville, Ontario, Canada.
+            © {new Date().getFullYear()} {restaurantInfo.legalName}. Oakville, Ontario, Canada.
           </p>
-          <div className="flex items-center gap-6">
-            <Link href="/#menu" className="hover:text-terracotta-600 transition-colors">
-              Menu
+          <p className="opacity-80 text-center">
+            {isBar ? restaurantInfo.responsibleDrinkingNotice : restaurantInfo.allergenNotice}
+          </p>
+          <div className="flex items-center gap-5 shrink-0">
+            <Link href="/privacy-policy" className="hover:underline">
+              Privacy Policy
             </Link>
-            <Link href="/private-dining" className="hover:text-terracotta-600 transition-colors">
-              Catering
-            </Link>
-            <Link href="/#location" className="hover:text-terracotta-600 transition-colors">
-              Directions
+            <Link href="/terms" className="hover:underline">
+              Terms
             </Link>
           </div>
         </div>

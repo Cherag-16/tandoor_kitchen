@@ -1,68 +1,41 @@
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
+import { buildPageMetadata } from "@/lib/seo";
 import { Navbar } from "@/components/layout/Navbar";
+import { CinematicIntro } from "@/components/hero/CinematicIntro";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { SignatureDishes } from "@/components/signatures/SignatureDishes";
-import { MenuBook } from "@/components/menu/MenuBook";
-import { TandurCraftBar } from "@/components/bar/TandurCraftBar";
-import { HeritageStory } from "@/components/about/HeritageStory";
 import { ExperienceGallery } from "@/components/gallery/ExperienceGallery";
+import { HeritageStory } from "@/components/about/HeritageStory";
+import { HospitalityPreviews } from "@/components/about/HospitalityPreviews";
 import { TestimonialsSection } from "@/components/testimonials/TestimonialsSection";
 import { LocationHours } from "@/components/location/LocationHours";
 import { Footer } from "@/components/layout/Footer";
-import { ReservationModal } from "@/components/reservations/ReservationModal";
-import { PrivateEventModal } from "@/components/reservations/PrivateEventModal";
 
-export default function Home() {
-  const [isReservationOpen, setIsReservationOpen] = useState(false);
-  const [isPrivateEventOpen, setIsPrivateEventOpen] = useState(false);
+export const metadata = buildPageMetadata({
+  title: "tandùr Kitchen & Bar | Clay-Oven Indian Dining & Craft Bar in Oakville, ON",
+  description:
+    "Authentic 900°F charcoal tandoor dining in Oakville, Ontario. Enjoy Amritsari stuffed kulchas, smoky tikkas, dum biryanis, craft cocktails, catering & private dining.",
+  path: "/",
+  ogVariant: "kitchen",
+});
 
+export default function HomePage() {
   return (
-    <div className="min-h-screen bg-cream-100 text-espresso-900 flex flex-col relative selection:bg-terracotta-500 selection:text-white">
-      {/* Navigation */}
-      <Navbar onOpenReservation={() => setIsReservationOpen(true)} />
+    <div className="min-h-screen bg-cream-100 text-espresso-900 flex flex-col relative">
+      <CinematicIntro />
+      <Navbar />
 
       <main className="flex-1">
-        {/* Hero Section */}
-        <HeroSection onOpenReservation={() => setIsReservationOpen(true)} />
-
-        {/* 3D Chef Signatures */}
+        <HeroSection />
         <SignatureDishes />
-
-        {/* Our Dining Menu with 3D Page Turn Transitions */}
-        <MenuBook onOpenReservation={() => setIsReservationOpen(true)} />
-
-        {/* The Tandùr Craft Bar & Botanical Mixology */}
-        <TandurCraftBar onOpenReservation={() => setIsReservationOpen(true)} />
-
-        {/* Authentic Heritage Story */}
-        <HeritageStory />
-
-        {/* Atmosphere, Social Photos & Instagram Reels Gallery */}
         <ExperienceGallery />
-
-        {/* Canadian Diner Testimonials */}
+        <HeritageStory />
+        <HospitalityPreviews />
         <TestimonialsSection />
-
-        {/* Oakville Location & Hours with Map */}
-        <LocationHours onOpenReservation={() => setIsReservationOpen(true)} />
+        <LocationHours />
       </main>
 
-      {/* Footer */}
-      <Footer onOpenReservation={() => setIsReservationOpen(true)} />
-
-      {/* Reservation Modal */}
-      <ReservationModal
-        isOpen={isReservationOpen}
-        onClose={() => setIsReservationOpen(false)}
-      />
-
-      {/* Private Events Modal */}
-      <PrivateEventModal
-        isOpen={isPrivateEventOpen}
-        onClose={() => setIsPrivateEventOpen(false)}
-      />
+      <Footer theme="kitchen" />
     </div>
   );
 }
