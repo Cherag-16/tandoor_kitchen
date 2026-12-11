@@ -271,7 +271,7 @@ export const BarMenuExperience: React.FC = () => {
                                   className="text-left group rounded-2xl bg-bar-espresso/95 border border-bar-brass/25 hover:border-bar-amber/65 transition-all flex flex-col justify-between shadow-lg overflow-hidden"
                                 >
                                   {item.image ? (
-                                    <div className="relative w-full aspect-[16/9] bg-bar-obsidian overflow-hidden">
+                                    <div className="relative w-full aspect-[4/3] bg-bar-obsidian overflow-hidden">
                                       <Image
                                         src={item.image}
                                         alt={item.name}
@@ -279,7 +279,7 @@ export const BarMenuExperience: React.FC = () => {
                                         sizes="(max-width: 768px) 100vw, 400px"
                                         placeholder={blur ? "blur" : "empty"}
                                         blurDataURL={blur}
-                                        className="object-cover transition-transform duration-500 group-hover:scale-105 opacity-95"
+                                        className="object-cover object-center transition-transform duration-500 group-hover:scale-105 opacity-95"
                                       />
                                       <div className="absolute inset-0 bg-gradient-to-t from-bar-espresso via-transparent to-transparent" />
                                     </div>
@@ -329,26 +329,44 @@ export const BarMenuExperience: React.FC = () => {
                           </div>
                         ) : (
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 rounded-2xl bg-bar-espresso/90 border border-bar-brass/25 p-5">
-                            {subItems.map((item) => (
-                              <button
-                                type="button"
-                                key={item.id}
-                                onClick={() => setSelectedItem(item)}
-                                className="text-left group py-2.5 border-b border-bar-brass/15 last:border-b-0 flex items-center justify-between gap-3 hover:bg-white/[0.04] px-2 -mx-2 rounded-xl transition-colors"
-                              >
-                                <div className="min-w-0">
-                                  <span className="font-serif text-base sm:text-lg text-bar-parchment group-hover:text-bar-amber transition-colors block truncate">
-                                    {item.name}
-                                  </span>
-                                  {item.description && (
-                                    <span className="text-xs text-bar-muted font-light block truncate">
-                                      {item.description}
-                                    </span>
-                                  )}
-                                </div>
-                                {renderPriceDisplay(item)}
-                              </button>
-                            ))}
+                            {subItems.map((item) => {
+                              const thumbBlur = item.image ? imageBlurData[item.image] : undefined;
+                              return (
+                                <button
+                                  type="button"
+                                  key={item.id}
+                                  onClick={() => setSelectedItem(item)}
+                                  className="text-left group py-2.5 border-b border-bar-brass/15 last:border-b-0 flex items-center justify-between gap-3 hover:bg-white/[0.04] px-2 -mx-2 rounded-xl transition-colors"
+                                >
+                                  <div className="flex items-center gap-3 min-w-0">
+                                    {item.image && (
+                                      <div className="relative w-12 h-12 rounded-xl overflow-hidden border border-bar-brass/30 bg-bar-obsidian shrink-0">
+                                        <Image
+                                          src={item.image}
+                                          alt={item.name}
+                                          fill
+                                          sizes="48px"
+                                          placeholder={thumbBlur ? "blur" : "empty"}
+                                          blurDataURL={thumbBlur}
+                                          className="object-cover"
+                                        />
+                                      </div>
+                                    )}
+                                    <div className="min-w-0">
+                                      <span className="font-serif text-base sm:text-lg text-bar-parchment group-hover:text-bar-amber transition-colors block truncate">
+                                        {item.name}
+                                      </span>
+                                      {item.description && (
+                                        <span className="text-xs text-bar-muted font-light block truncate">
+                                          {item.description}
+                                        </span>
+                                      )}
+                                    </div>
+                                  </div>
+                                  {renderPriceDisplay(item)}
+                                </button>
+                              );
+                            })}
                           </div>
                         )}
                       </div>

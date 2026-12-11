@@ -135,6 +135,9 @@ export function generateBarPageSchema() {
     image: [
       `${baseUrl}/assets/branding/og-bar.jpg`,
       `${baseUrl}/assets/bar/tandur-bar-interior.webp`,
+      `${baseUrl}/assets/bar/tandur-bartender.webp`,
+      `${baseUrl}/assets/bar/royal-smoke-old-fashioned.webp`,
+      `${baseUrl}/assets/bar/bombay-mango-margarita.webp`,
       `${baseUrl}/assets/bar/tandur-bar-counter.webp`,
       `${baseUrl}/assets/gallery/mocktail_1.webp`,
     ],

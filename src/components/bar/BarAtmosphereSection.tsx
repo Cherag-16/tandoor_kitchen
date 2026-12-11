@@ -28,13 +28,13 @@ const ATMOSPHERE_FRAMES: AtmosphereFrame[] = [
   },
   {
     id: "illuminated-shelves",
-    scene: "02 • The Back Bar",
-    title: "Illuminated Spirits & Chef Crest",
+    scene: "02 • Behind the Bar",
+    title: "Handcrafted Beneath Glowing Shelves",
     caption:
-      "Golden backlit liquor shelves flank the illuminated tandùr chef arch emblem along the dark wood back wall.",
-    image: "/assets/bar/tandur-bar-crest-shelves.webp",
-    alt: "Illuminated bottle shelves flanking the glowing tandùr chef arch sign in the Craft Bar",
-    aspectClass: "aspect-[5/4]",
+      "Our bartender crafts cocktails and classic spirit pours beneath illuminated timber shelves stocked with single malts, botanicals, and the warm -BAR- neon glow.",
+    image: "/assets/bar/tandur-bartender.webp",
+    alt: "Tandùr Craft Bar bartender preparing a cocktail in front of illuminated liquor shelves and the -BAR- glow",
+    aspectClass: "aspect-[4/5]",
   },
   {
     id: "counter-seating",

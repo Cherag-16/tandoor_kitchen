@@ -94,17 +94,17 @@ export const CraftBarSection: React.FC<CraftBarSectionProps> = ({
 
               <div className="rounded-2xl overflow-hidden relative aspect-[4/5] border border-bar-brass/25">
                 <Image
-                  src="/assets/gallery/menu_social.webp"
-                  alt="Signature cocktail and printed menu at Tandùr Oakville"
+                  src="/assets/bar/royal-smoke-old-fashioned.webp"
+                  alt="Royal Smoke Old Fashioned cocktail prepared tableside at Tandùr Oakville"
                   fill
                   sizes="(max-width: 1024px) 50vw, 320px"
-                  placeholder={imageBlurData["/assets/gallery/menu_social.webp"] ? "blur" : "empty"}
-                  blurDataURL={imageBlurData["/assets/gallery/menu_social.webp"]}
+                  placeholder={imageBlurData["/assets/bar/royal-smoke-old-fashioned.webp"] ? "blur" : "empty"}
+                  blurDataURL={imageBlurData["/assets/bar/royal-smoke-old-fashioned.webp"]}
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-bar-obsidian/80 via-transparent to-transparent" />
                 <span className="absolute bottom-3 left-3 text-xs font-serif text-bar-parchment">
-                  Aperitifs &amp; Infusions
+                  Smoked Craft Cocktails
                 </span>
               </div>
             </div>

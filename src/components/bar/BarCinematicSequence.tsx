@@ -5,10 +5,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Sparkles, Wine } from "lucide-react";
+import { barMenuItems } from "@/data/menuData";
 import { imageBlurData } from "@/data/imageBlurData";
 
 export const BarCinematicSequence: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
+  const cocktailCount = barMenuItems.filter((i) => i.category === "cocktails").length;
+  const mocktailCount = barMenuItems.filter((i) => i.category === "mocktails").length;
+  const spiritCount = barMenuItems.filter((i) => i.category === "spirits").length;
+  const beerWineCount = barMenuItems.filter((i) => i.category === "beer-wine").length;
 
   return (
     <section className="relative py-16 sm:py-24 bg-bar-obsidian text-bar-parchment border-t border-bar-brass/20 overflow-hidden">
@@ -39,25 +44,25 @@ export const BarCinematicSequence: React.FC = () => {
 
             <div className="grid grid-cols-2 gap-4 pt-2 border-t border-bar-brass/20">
               <div>
-                <p className="font-serif text-2xl text-bar-amber">8</p>
+                <p className="font-serif text-2xl text-bar-amber">{cocktailCount}</p>
                 <p className="text-xs text-bar-muted uppercase tracking-wider mt-0.5">
                   Signature Cocktails
                 </p>
               </div>
               <div>
-                <p className="font-serif text-2xl text-bar-amber">9</p>
+                <p className="font-serif text-2xl text-bar-amber">{mocktailCount}</p>
                 <p className="text-xs text-bar-muted uppercase tracking-wider mt-0.5">
                   Zero-Proof Mocktails
                 </p>
               </div>
               <div>
-                <p className="font-serif text-2xl text-bar-amber">25</p>
+                <p className="font-serif text-2xl text-bar-amber">{spiritCount}</p>
                 <p className="text-xs text-bar-muted uppercase tracking-wider mt-0.5">
                   Spirits &amp; Single Malts
                 </p>
               </div>
               <div>
-                <p className="font-serif text-2xl text-bar-amber">16</p>
+                <p className="font-serif text-2xl text-bar-amber">{beerWineCount}</p>
                 <p className="text-xs text-bar-muted uppercase tracking-wider mt-0.5">
                   Beers &amp; Wines
                 </p>
@@ -87,22 +92,22 @@ export const BarCinematicSequence: React.FC = () => {
             >
               <div className="relative aspect-[3/4] w-full overflow-hidden">
                 <Image
-                  src="/assets/gallery/mocktail_1.webp"
-                  alt="Chilled botanical highball drink over crystal ice with lime garnish at Tandùr"
+                  src="/assets/bar/tandur-bartender-pour.webp"
+                  alt="Tandùr bartender finishing a chili-rimmed mango margarita in front of the glowing bar shelves"
                   fill
                   sizes="(max-width: 640px) 100vw, 350px"
-                  placeholder={imageBlurData["/assets/gallery/mocktail_1.webp"] ? "blur" : "empty"}
-                  blurDataURL={imageBlurData["/assets/gallery/mocktail_1.webp"]}
+                  placeholder={imageBlurData["/assets/bar/tandur-bartender-pour.webp"] ? "blur" : "empty"}
+                  blurDataURL={imageBlurData["/assets/bar/tandur-bartender-pour.webp"]}
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-bar-obsidian/85 via-transparent to-transparent" />
               </div>
               <div className="p-5 border-t border-bar-brass/15">
                 <p className="text-[10px] uppercase tracking-widest text-bar-amber font-semibold">
-                  In-House Mixology
+                  Poured to Order
                 </p>
                 <h3 className="font-serif text-xl text-bar-parchment mt-1">
-                  Botanical Highballs &amp; Spritzes
+                  Handcrafted Cocktails &amp; Infusions
                 </h3>
               </div>
             </motion.div>
@@ -116,22 +121,22 @@ export const BarCinematicSequence: React.FC = () => {
             >
               <div className="relative aspect-[3/4] w-full overflow-hidden">
                 <Image
-                  src="/assets/gallery/menu_social.webp"
-                  alt="Tandùr drink served over crystal ice with fresh rosemary next to printed menu"
+                  src="/assets/bar/mocktails-collection.webp"
+                  alt="Quartet of house-spiced zero-proof mocktails with lime, Tajin, and pineapple garnishes at Tandùr"
                   fill
                   sizes="(max-width: 640px) 100vw, 350px"
-                  placeholder={imageBlurData["/assets/gallery/menu_social.webp"] ? "blur" : "empty"}
-                  blurDataURL={imageBlurData["/assets/gallery/menu_social.webp"]}
+                  placeholder={imageBlurData["/assets/bar/mocktails-collection.webp"] ? "blur" : "empty"}
+                  blurDataURL={imageBlurData["/assets/bar/mocktails-collection.webp"]}
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-bar-obsidian/85 via-transparent to-transparent" />
               </div>
               <div className="p-5 border-t border-bar-brass/15">
                 <p className="text-[10px] uppercase tracking-widest text-bar-amber font-semibold">
-                  Served to Order
+                  Zero-Proof Botanical
                 </p>
                 <h3 className="font-serif text-xl text-bar-parchment mt-1">
-                  Signature Aperitifs &amp; Table Pours
+                  House-Spiced Mocktails &amp; Refreshers
                 </h3>
               </div>
             </motion.div>

@@ -24,27 +24,17 @@ const SPOTLIGHT_CONFIG: Array<{
   {
     id: "cocktail-royal-smoke",
     moodBg: "radial-gradient(ellipse 70% 60% at 62% 48%, rgba(217, 154, 67, 0.22), transparent 70%)",
-    accentLabel: "Spiced Amber Pour",
+    accentLabel: "Spiced Amber Smoke Pour",
   },
   {
-    id: "cocktail-kesari-royale",
-    moodBg: "radial-gradient(ellipse 70% 60% at 62% 48%, rgba(235, 178, 72, 0.20), transparent 70%)",
-    accentLabel: "Saffron & Botanical",
+    id: "cocktail-bombay-mango",
+    moodBg: "radial-gradient(ellipse 70% 60% at 62% 48%, rgba(235, 178, 72, 0.22), transparent 70%)",
+    accentLabel: "Mango & Chili Tajin Rim",
   },
   {
     id: "mocktail-masala-guava",
     moodBg: "radial-gradient(ellipse 70% 60% at 62% 48%, rgba(190, 92, 58, 0.24), transparent 70%)",
-    accentLabel: "Zero-Proof Spritz",
-  },
-  {
-    id: "cocktail-velvet-pistachio",
-    moodBg: "radial-gradient(ellipse 70% 60% at 62% 48%, rgba(184, 138, 70, 0.20), transparent 70%)",
-    accentLabel: "Espresso Velvet Martini",
-  },
-  {
-    id: "mocktail-noor-mahal",
-    moodBg: "radial-gradient(ellipse 70% 60% at 62% 48%, rgba(217, 154, 67, 0.16), transparent 70%)",
-    accentLabel: "Floral Zero-Proof Cooler",
+    accentLabel: "Zero-Proof Spiced Spritz",
   },
 ];
 
@@ -276,7 +266,7 @@ function DesktopScrollShowcase({
   };
 
   return (
-    <div ref={containerRef} className="relative h-[340vh] bg-bar-obsidian">
+    <div ref={containerRef} className="relative h-[260vh] bg-bar-obsidian">
       <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pt-24 pb-8">
         {/* Top bar indicator */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-20 flex items-center justify-between">
