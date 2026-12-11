@@ -18,7 +18,7 @@ export const galleryItems: GalleryItem[] = [
     image: "/assets/gallery/01_copy.webp",
     aspect: "landscape",
     description:
-      "An authentic spread of copper-pot Murg Dum Biryani, charred tandoori chicken, hand-minced seekh kebabs, and Hariyali paneer tikka.",
+      "An authentic spread of copper-pot Murg Dum Biryani, charred tandoori chicken legs, Hariyali paneer tikka, and house-made Paan Ice Cream.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
@@ -35,12 +35,12 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "gal-3",
-    title: "Paneer Tikka on Slate",
+    title: "Chicken Tikka on Slate",
     category: "Tandoor Flame",
     image: "/assets/gallery/PMJ06253.webp",
     aspect: "landscape",
     description:
-      "Charcoal-kissed cottage cheese cubes marinated in spiced curd with fire-blistered bell peppers and mint chutney.",
+      "Charcoal-kissed boneless chicken tikka skewers finished with smoky char and garden mint chutney.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
@@ -105,12 +105,12 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "gal-10",
-    title: "Chicken Tikka at the Table",
+    title: "Amritsari Fried Fish",
     category: "Atmosphere",
     image: "/assets/gallery/PMJ06247.webp",
     aspect: "portrait",
     description:
-      "Overnight-marinated boneless chicken tikka served with lachha onions and herb chutney in our rattan-accented dining room.",
+      "Crispy Punjabi-spiced fried fish fillets served with masala lachha onions and herb chutney in our dining room.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
@@ -130,7 +130,7 @@ export const galleryItems: GalleryItem[] = [
     image: "/assets/gallery/PMJ06319.webp",
     aspect: "portrait",
     description:
-      "Crisp spiced chicken tossed with curry leaves and garlic, finished tableside with fresh coriander.",
+      "Crisp spiced chicken tossed with curry leaves and garlic, finished tableside with a fresh squeeze of lime.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
 ];

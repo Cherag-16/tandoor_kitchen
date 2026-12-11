@@ -264,6 +264,8 @@ export const KitchenMenuExperience: React.FC = () => {
               const nonVegDishes = dishes.filter((d) => d.subcategory === "NON VEG.");
               const kulchaDishes = dishes.filter((d) => d.subcategory === "KULCHA");
               const naanDishes = dishes.filter((d) => d.subcategory === "NAAN/ROTI");
+              const mocktailDrinks = dishes.filter((d) => d.subcategory === "MOCKTAILS");
+              const softDrinks = dishes.filter((d) => d.subcategory === "SOFT DRINKS");
               const hasSubgroups =
                 vegDishes.length > 0 && nonVegDishes.length > 0
                   ? [
@@ -279,7 +281,16 @@ export const KitchenMenuExperience: React.FC = () => {
                         ? [{ label: "Naan, Roti & Paratha", items: naanDishes }]
                         : []),
                     ]
-                    : [{ label: "", items: dishes }];
+                    : mocktailDrinks.length > 0 || softDrinks.length > 0
+                      ? [
+                        ...(mocktailDrinks.length
+                          ? [{ label: "Mocktails & Shakes", items: mocktailDrinks }]
+                          : []),
+                        ...(softDrinks.length
+                          ? [{ label: "Pop & Water", items: softDrinks }]
+                          : []),
+                      ]
+                      : [{ label: "", items: dishes }];
 
               return (
                 <section

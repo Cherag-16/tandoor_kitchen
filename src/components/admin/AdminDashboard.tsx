@@ -30,6 +30,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { AdminDashboardSkeleton } from "@/components/common/EditorialSkeletons";
+import { allMenuItems } from "@/data/menuData";
 
 type AdminTab = "overview" | "reservations" | "catering" | "private" | "menu" | "settings";
 
@@ -741,7 +742,7 @@ export const AdminDashboard: React.FC = () => {
                 onClick={handleSeedMenu}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-espresso-900 text-white text-xs uppercase tracking-luxury font-semibold"
               >
-                <Database className="w-3.5 h-3.5" /> Seed All 118 Verified Items to Firestore
+                <Database className="w-3.5 h-3.5" /> Seed All {allMenuItems.length} Verified Items to Firestore
               </button>
             </div>
 
@@ -780,6 +781,7 @@ export const AdminDashboard: React.FC = () => {
                   <option value="breads">Breads</option>
                   <option value="sides">Sides</option>
                   <option value="desserts">Desserts</option>
+                  <option value="drinks">Drinks &amp; Shakes</option>
                   <option value="cocktails">Cocktails</option>
                   <option value="mocktails">Mocktails</option>
                   <option value="small-bites">Small Bites</option>

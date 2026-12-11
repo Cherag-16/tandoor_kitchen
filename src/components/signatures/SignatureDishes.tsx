@@ -61,7 +61,7 @@ export const SignatureDishes: React.FC = () => {
           href="/menu"
           className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-cream-50 hover:bg-cream-200 border border-terracotta-400/40 text-terracotta-700 text-xs uppercase tracking-luxury font-semibold transition-all"
         >
-          <span>View Full 53-Item Kitchen Menu</span>
+          <span>View Full {kitchenMenuItems.length}-Item Kitchen Menu</span>
           <ArrowRight className="w-4 h-4" />
         </Link>
       </div>

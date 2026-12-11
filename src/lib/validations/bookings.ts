@@ -86,6 +86,7 @@ export const menuItemWriteSchema = z.object({
     "breads",
     "sides",
     "desserts",
+    "drinks",
     "cocktails",
     "mocktails",
     "small-bites",

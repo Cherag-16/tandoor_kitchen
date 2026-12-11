@@ -147,10 +147,21 @@ export async function PUT(req: NextRequest) {
     const batch = db.batch();
 
     for (const cat of [...kitchenCategories, ...barCategories]) {
-      batch.set(db.collection("menu_categories").doc(cat.id), { ...cat, active: true }, { merge: true });
+      batch.set(db.collection("menu_categories").doc(cat.id), { ...cat, active: true });
+    }
+    const deprecatedStaticIds = [
+      "bite-majestic-wings",
+      "bite-jalapeno-poppers",
+      "bite-fried-pickle",
+    ];
+    for (const oldId of deprecatedStaticIds) {
+      batch.delete(db.collection("menu_items").doc(oldId));
     }
     for (const item of allMenuItems) {
-      batch.set(db.collection("menu_items").doc(item.id), item, { merge: true });
+      const cleanItem = Object.fromEntries(
+        Object.entries(item).filter(([, value]) => value !== undefined)
+      );
+      batch.set(db.collection("menu_items").doc(item.id), cleanItem);
     }
     await batch.commit();
 
