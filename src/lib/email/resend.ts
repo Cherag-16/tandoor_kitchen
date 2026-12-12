@@ -304,30 +304,37 @@ export async function sendPrivateDiningEmails(data: {
   menuPreference?: string;
   additionalNotes?: string;
 }): Promise<{ customer: EmailSendResult; staff: EmailSendResult }> {
+  const spaceLabelMap: Record<string, string> = {
+    "private-booths": "Reserved Dining Room Tables",
+    "cocktail-lounge": "Cocktail Lounge Groups",
+    "full-buyout": "Full Restaurant Buyout",
+  };
+  const spaceDisplay = spaceLabelMap[data.preferredSpace] || data.preferredSpace;
+
   const customerHtml = wrapEmailLayout({
     theme: "kitchen",
-    eyebrow: "Private Dining Enquiry Received",
+    eyebrow: "Group Dining Enquiry Received",
     heading: `Thank You, ${data.name}`,
     bodyHtml: `
-      <p>Your private dining request (<strong>${escapeHtml(data.referenceId)}</strong>) has been received and is pending confirmation by our Private Events Coordinator.</p>
+      <p>Your group dining request (<strong>${escapeHtml(data.referenceId)}</strong>) has been received and is pending confirmation by our Oakville Hospitality Coordinator.</p>
       <ul>
-        <li><strong>Space Requested:</strong> ${escapeHtml(data.preferredSpace)}</li>
+        <li><strong>Seating Option Requested:</strong> ${escapeHtml(spaceDisplay)}</li>
         <li><strong>Date &amp; Time:</strong> ${escapeHtml(data.eventDate)} at ${escapeHtml(data.eventTime)}</li>
         <li><strong>Guest Count:</strong> ${data.guestCount} Guests</li>
         <li><strong>Occasion:</strong> ${escapeHtml(data.eventType)}</li>
       </ul>
-      <p>We will confirm space availability and tailor menu options with you shortly.</p>
+      <p>We will confirm group table availability and tailor menu options with you shortly.</p>
     `,
   });
 
   const staffHtml = wrapEmailLayout({
     theme: "kitchen",
-    eyebrow: "New Private Dining Request",
-    heading: `${data.referenceId} • ${data.preferredSpace}`,
+    eyebrow: "New Group Dining Request",
+    heading: `${data.referenceId} • ${spaceDisplay}`,
     bodyHtml: `
       <ul>
         <li><strong>Contact:</strong> ${escapeHtml(data.name)} (${escapeHtml(data.company || "Individual")}) — ${escapeHtml(data.phone)} / ${escapeHtml(data.email)}</li>
-        <li><strong>Space:</strong> ${escapeHtml(data.preferredSpace)} (${data.guestCount} guests)</li>
+        <li><strong>Seating Option:</strong> ${escapeHtml(spaceDisplay)} (${data.guestCount} guests)</li>
         <li><strong>Date &amp; Time:</strong> ${escapeHtml(data.eventDate)} at ${escapeHtml(data.eventTime)}</li>
         <li><strong>Occasion:</strong> ${escapeHtml(data.eventType)}</li>
         <li><strong>Menu Preference:</strong> ${escapeHtml(data.menuPreference || "Not specified")}</li>
@@ -339,13 +346,13 @@ export async function sendPrivateDiningEmails(data: {
   const [customer, staff] = await Promise.all([
     safeSend({
       to: data.email,
-      subject: `${data.referenceId} — Private Dining Request Received`,
+      subject: `${data.referenceId} — Group Dining Request Received`,
       html: customerHtml,
       replyTo: restaurantInfo.email,
     }),
     safeSend({
       to: getStaffInbox(),
-      subject: `[Private Event] ${data.referenceId} • ${data.preferredSpace} (${data.eventDate})`,
+      subject: `[Group Event] ${data.referenceId} • ${spaceDisplay} (${data.eventDate})`,
       html: staffHtml,
       replyTo: data.email,
     }),

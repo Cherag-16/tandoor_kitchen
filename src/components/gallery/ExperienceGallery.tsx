@@ -14,31 +14,26 @@ const LightboxModal = dynamic(
 );
 
 type CategoryFilter =
-  | "All"
   | "Dishes"
-  | "Tandoor Flame"
   | "Bar & Cocktails"
   | "Reels & Videos"
   | "Atmosphere";
 
 export const ExperienceGallery: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState<CategoryFilter>("All");
+  const [activeCategory, setActiveCategory] = useState<CategoryFilter>("Dishes");
   const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
   const categories: CategoryFilter[] = [
-    "All",
     "Dishes",
-    "Tandoor Flame",
     "Bar & Cocktails",
     "Reels & Videos",
     "Atmosphere",
   ];
 
-  const filteredItems =
-    activeCategory === "All"
-      ? galleryItems
-      : galleryItems.filter((item) => item.category === activeCategory);
+  const filteredItems = galleryItems.filter(
+    (item) => item.category === activeCategory
+  );
 
   const handleOpenLightbox = (item: GalleryItem) => {
     setSelectedItem(item);
@@ -48,13 +43,13 @@ export const ExperienceGallery: React.FC = () => {
   return (
     <section
       id="gallery"
-      className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-cream-100 rattan-pattern relative overflow-hidden"
+      className="py-8 sm:py-11 px-4 sm:px-6 lg:px-8 bg-cream-100 rattan-pattern relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
         <SectionHeading
           subtitle="Visual Feast & Atmosphere"
           title="The Tandùr Experience in Oakville"
-          description="Live clay-oven skewers, blistered Amritsari kulchas, copper-pot biryanis, and botanical pours."
+          description="Authentic photography and culinary reels from our Oakville dining room, 900°F clay tandoor, and Craft Bar."
         />
 
         {/* Instagram Strip */}
@@ -84,21 +79,30 @@ export const ExperienceGallery: React.FC = () => {
           </a>
         </div>
 
-        {/* Filter Pills */}
-        <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar px-1 pb-2 mb-8">
-          {categories.map((cat) => (
-            <button
-              type="button"
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-all ${activeCategory === cat
-                ? "bg-terracotta-600 text-white shadow-sm"
-                : "bg-cream-50 text-espresso-700 hover:bg-cream-200 border border-cream-300"
-                }`}
-            >
-              {cat}
-            </button>
-          ))}
+        {/* Category Filter Tabs */}
+        <div
+          role="tablist"
+          aria-label="Gallery media categories"
+          className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar px-1 pb-2 mb-8"
+        >
+          {categories.map((cat) => {
+            const active = activeCategory === cat;
+            return (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={active}
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`relative shrink-0 px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-all ${active
+                  ? "bg-terracotta-600 text-white shadow-sm border border-terracotta-700"
+                  : "bg-cream-50 text-espresso-700 hover:bg-cream-200 border border-cream-300"
+                  }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
         </div>
 
         {/* Gallery Grid */}
@@ -135,7 +139,11 @@ export const ExperienceGallery: React.FC = () => {
 
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <div className="w-12 h-12 rounded-full bg-terracotta-600/95 text-white flex items-center justify-center shadow-lg">
-                    {item.isVideo ? <Play className="w-5 h-5 fill-current ml-0.5" /> : <Eye className="w-5 h-5" />}
+                    {item.isVideo ? (
+                      <Play className="w-5 h-5 fill-current ml-0.5" />
+                    ) : (
+                      <Eye className="w-5 h-5" />
+                    )}
                   </div>
                 </div>
 

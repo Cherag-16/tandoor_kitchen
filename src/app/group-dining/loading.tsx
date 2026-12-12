@@ -1,7 +1,5 @@
-import React from "react";
 import { KitchenPageSkeleton } from "@/components/common/EditorialSkeletons";
 
-export default function Loading() {
+export default function GroupDiningLoading() {
   return <KitchenPageSkeleton variant="kitchen" />;
 }
-

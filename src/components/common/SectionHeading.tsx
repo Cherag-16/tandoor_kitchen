@@ -23,7 +23,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   return (
     <div
       className={cn(
-        "max-w-3xl mb-8 sm:mb-10",
+        "max-w-3xl mb-6 sm:mb-8",
         centered && "mx-auto text-center",
         className
       )}

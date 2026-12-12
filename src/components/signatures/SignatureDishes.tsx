@@ -24,10 +24,10 @@ export const SignatureDishes: React.FC = () => {
   return (
     <section
       id="signatures"
-      className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full"
+      className="py-8 sm:py-11 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full"
     >
       {/* Culinary Philosophy Intro Strip */}
-      <div className="max-w-3xl mx-auto text-center mb-10 pb-8 border-b border-cream-300/80">
+      <div className="max-w-3xl mx-auto text-center mb-7 pb-5 border-b border-cream-300/80">
         <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-widestPlus text-terracotta-600 font-semibold mb-2">
           <Flame className="w-3.5 h-3.5" />
           Culinary Philosophy

@@ -10,9 +10,9 @@ export const TestimonialsSection: React.FC = () => {
   return (
     <section
       id="reviews"
-      className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full"
+      className="py-8 sm:py-11 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full"
     >
-      <div className="bg-cream-50/90 rounded-[2rem] p-6 sm:p-10 border border-cream-300 shadow-luxury">
+      <div className="bg-cream-50/90 rounded-[2rem] p-5 sm:p-8 border border-cream-300 shadow-luxury">
         <SectionHeading
           subtitle="Verified Guest Voices"
           title="Reviews From Our Table"

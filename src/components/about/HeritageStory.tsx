@@ -14,7 +14,7 @@ export const HeritageStory: React.FC = () => {
   return (
     <section
       id="story"
-      className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-cream-50 overflow-hidden"
+      className="relative py-8 sm:py-11 px-4 sm:px-6 lg:px-8 bg-cream-50 overflow-hidden"
     >
       <div className="absolute top-8 -right-12 w-48 h-48 opacity-10 pointer-events-none">
         <Image src="/assets/branding/leaf1.png" alt="" fill sizes="192px" className="object-contain" />
@@ -30,7 +30,7 @@ export const HeritageStory: React.FC = () => {
           description="At tandùr, hardwood charcoal glows at 900°F, preserving the art of clay-oven baking, slow dum cooking, and aromatic spice craft."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}

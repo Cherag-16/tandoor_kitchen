@@ -64,13 +64,13 @@ export const BarAtmosphereSection: React.FC = () => {
     <section
       id="inside-the-bar"
       ref={sectionRef}
-      className="relative py-16 sm:py-24 bg-bar-espresso text-bar-parchment border-t border-bar-brass/20 overflow-hidden"
+      className="relative py-10 sm:py-14 bg-bar-espresso text-bar-parchment border-t border-bar-brass/20 overflow-hidden"
     >
       <div className="absolute inset-0 bar-ambiance-pattern opacity-80 pointer-events-none" aria-hidden="true" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="max-w-2xl mb-12 sm:mb-16">
+        <div className="max-w-2xl mb-8 sm:mb-10">
           <span className="inline-block text-[11px] uppercase tracking-widestPlus text-bar-amber font-semibold mb-3">
             Scene 02 • Inside the Atmosphere
           </span>

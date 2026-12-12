@@ -44,7 +44,7 @@ export default function BarMenuPage() {
       <Navbar />
 
       {/* Atmospheric Bar Header anchored in real illuminated shelving */}
-      <div className="relative pt-24 pb-10 border-b border-bar-brass/20 overflow-hidden">
+      <div className="relative pt-24 sm:pt-28 pb-8 border-b border-bar-brass/20 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
           <Image
             src="/assets/bar/tandur-bar-crest-shelves.webp"
@@ -84,7 +84,7 @@ export default function BarMenuPage() {
         </div>
       </div>
 
-      <main className="flex-1 pt-8 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+      <main className="flex-1 pt-6 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <BarMenuExperience />
       </main>
 

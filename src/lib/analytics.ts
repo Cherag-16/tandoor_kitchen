@@ -12,6 +12,7 @@ export type TandurAnalyticsEvent =
   | "reservation_submit"
   | "catering_submit"
   | "private_dining_submit"
+  | "promotion_click"
   | "phone_click"
   | "directions_click";
 

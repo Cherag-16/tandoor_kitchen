@@ -85,7 +85,7 @@ export const BarHero: React.FC = () => {
   return (
     <section
       ref={heroRef}
-      className="relative min-h-[88svh] lg:min-h-screen w-full overflow-hidden bg-bar-obsidian text-bar-parchment pt-24 pb-12 lg:pb-16 flex items-center"
+      className="relative min-h-[620px] lg:min-h-[82svh] w-full overflow-hidden bg-bar-obsidian text-bar-parchment pt-24 pb-10 lg:pb-12 flex items-center"
       aria-label="Tandùr Craft Bar & Lounge Entrance"
     >
       {/* Ambient lighting radial base */}

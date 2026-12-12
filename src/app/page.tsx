@@ -14,7 +14,7 @@ import { Footer } from "@/components/layout/Footer";
 export const metadata = buildPageMetadata({
   title: "tandùr Kitchen & Bar | Clay-Oven Indian Dining & Craft Bar in Oakville, ON",
   description:
-    "Authentic 900°F charcoal tandoor dining in Oakville, Ontario. Enjoy Amritsari stuffed kulchas, smoky tikkas, dum biryanis, craft cocktails, catering & private dining.",
+    "Authentic 900°F charcoal tandoor dining in Oakville, Ontario. Enjoy Amritsari stuffed kulchas, smoky tikkas, dum biryanis, craft cocktails, catering & group dining.",
   path: "/",
   ogVariant: "kitchen",
 });

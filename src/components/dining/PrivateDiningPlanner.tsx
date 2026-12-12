@@ -115,34 +115,37 @@ export const PrivateDiningPlanner: React.FC = () => {
       restaurantInfo.privateSpaces.find((s) => s.id === v.preferredSpace)?.name ||
       v.preferredSpace;
     const subject = encodeURIComponent(
-      `Private Dining Request — ${spaceName} (${v.eventDate})`
+      `Group Dining Request — ${spaceName} (${v.eventDate})`
     );
     const body = encodeURIComponent(
-      `Hello tandùr Kitchen & Bar Team,\n\nI would like to inquire about Private Dining:\n\n` +
-        `Name: ${v.name || "-"}\n` +
-        `Phone: ${v.phone || "-"}\n` +
-        `Email: ${v.email || "-"}\n` +
-        `Preferred Space: ${spaceName}\n` +
-        `Event Type: ${v.eventType}\n` +
-        `Date & Time: ${v.eventDate} at ${v.eventTime}\n` +
-        `Guest Count: ${v.guestCount}\n` +
-        `Menu Preference: ${v.menuPreference || "-"}\n` +
-        `Additional Notes: ${v.additionalNotes || "None"}\n`
+      `Hello tandùr Kitchen & Bar Team,\n\nI would like to inquire about Group Dining & Celebrations:\n\n` +
+      `Name: ${v.name || "-"}\n` +
+      `Phone: ${v.phone || "-"}\n` +
+      `Email: ${v.email || "-"}\n` +
+      `Preferred Space: ${spaceName}\n` +
+      `Event Type: ${v.eventType}\n` +
+      `Date & Time: ${v.eventDate} at ${v.eventTime}\n` +
+      `Guest Count: ${v.guestCount}\n` +
+      `Menu Preference: ${v.menuPreference || "-"}\n` +
+      `Additional Notes: ${v.additionalNotes || "None"}\n`
     );
     return `mailto:${restaurantInfo.email}?subject=${subject}&body=${body}`;
   };
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8 sm:space-y-10">
       {/* Interactive Space Explorer */}
       <section>
         <div className="mb-6">
           <span className="text-[11px] uppercase tracking-widestPlus text-terracotta-600 font-semibold block mb-1">
-            Step 1 • Space Explorer
+            Step 1 • Seating &amp; Buyout Explorer
           </span>
           <h2 className="font-serif text-2xl sm:text-3xl text-espresso-900 font-normal">
-            Explore Our Private Dining Environments
+            Explore Group Dining &amp; Celebration Seating
           </h2>
+          <p className="text-xs sm:text-sm text-espresso-600 font-light mt-1">
+            tandùr Kitchen &amp; Bar features an open dining room and Craft Bar lounge (no enclosed private rooms). Reserve connected group tables, lounge seating, or a full buyout.
+          </p>
         </div>
 
         <div className="flex flex-wrap gap-2 mb-6">
@@ -153,11 +156,10 @@ export const PrivateDiningPlanner: React.FC = () => {
                 type="button"
                 key={sp.id}
                 onClick={() => chooseSpace(sp.id, sp.minGuests)}
-                className={`px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-luxury font-semibold transition-all ${
-                  active
-                    ? "bg-terracotta-600 text-white shadow-sm"
-                    : "bg-cream-50 text-espresso-700 border border-cream-300 hover:border-terracotta-400"
-                }`}
+                className={`px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-luxury font-semibold transition-all ${active
+                  ? "bg-terracotta-600 text-white shadow-sm"
+                  : "bg-cream-50 text-espresso-700 border border-cream-300 hover:border-terracotta-400"
+                  }`}
               >
                 {sp.name} ({sp.capacityLabel})
               </button>
@@ -286,13 +288,13 @@ export const PrivateDiningPlanner: React.FC = () => {
 
             <div className="text-center mb-4">
               <span className="text-[11px] uppercase tracking-widestPlus text-terracotta-600 font-semibold block mb-1">
-                Step 2 • Request-to-Book Event Planner
+                Step 2 • Group Booking Enquiry
               </span>
               <h2 className="font-serif text-2xl sm:text-3xl text-espresso-900 font-normal">
-                Inquire About Private Dining
+                Inquire About Group Dining
               </h2>
               <p className="text-xs text-espresso-600 font-light mt-1">
-                All private dining bookings are sent directly to {restaurantInfo.email} and confirmed by our events team.
+                All group dining &amp; buyout inquiries are sent directly to {restaurantInfo.email} and confirmed by our Oakville hospitality team.
               </p>
             </div>
 
@@ -333,9 +335,9 @@ export const PrivateDiningPlanner: React.FC = () => {
                   })}
                   className="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 text-sm"
                 >
-                  <option value="private-booths">Private Booths (Up to 12 Guests)</option>
-                  <option value="cocktail-lounge">Cocktail Lounge (20–35 Guests)</option>
-                  <option value="full-buyout">Full Buyout (Up to 80+ Guests)</option>
+                  <option value="private-booths">Reserved Dining Room Tables (6–14 Guests)</option>
+                  <option value="cocktail-lounge">Cocktail Lounge Groups (15–35 Guests)</option>
+                  <option value="full-buyout">Full Restaurant Buyout (Up to 80+ Guests)</option>
                 </select>
                 {errors.preferredSpace && (
                   <p className="text-[11px] text-red-600 mt-1">{errors.preferredSpace.message}</p>
@@ -486,7 +488,7 @@ export const PrivateDiningPlanner: React.FC = () => {
               disabled={isSubmitting}
               className="w-full py-3.5 rounded-full bg-terracotta-600 hover:bg-terracotta-700 text-white text-xs uppercase tracking-luxury font-semibold shadow-luxury transition-colors disabled:opacity-60"
             >
-              {isSubmitting ? "Submitting Request..." : "Submit Private Dining Request"}
+              {isSubmitting ? "Submitting Request..." : "Submit Group Dining Request"}
             </button>
 
             <div className="flex flex-wrap items-center justify-center gap-5 pt-2 text-xs text-espresso-600">

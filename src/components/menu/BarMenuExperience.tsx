@@ -220,13 +220,13 @@ export const BarMenuExperience: React.FC = () => {
           </button>
         </div>
       ) : (
-        <div className="space-y-12">
+        <div className="space-y-8 sm:space-y-10">
           {groupedSections.map(({ meta, items: secItems }) => {
             const subNames = Array.from(new Set(secItems.map((i) => i.subcategory || "")));
             const isCardRich = meta.id === "cocktails" || meta.id === "mocktails";
 
             return (
-              <section key={meta.id} id={`bar-course-${meta.id}`} className="scroll-mt-44">
+              <section key={meta.id} id={`bar-course-${meta.id}`} className="scroll-mt-36">
                 <div className="border-b border-bar-brass/30 pb-3 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                   <div>
                     <span className="text-[11px] uppercase tracking-widestPlus text-bar-amber font-semibold block">

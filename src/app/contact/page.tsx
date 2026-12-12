@@ -30,7 +30,7 @@ export default function ContactPage() {
       />
       <Navbar />
 
-      <main className="flex-1 pt-24 pb-12">
+      <main className="flex-1 pt-24 sm:pt-28 pb-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-5">
             <Link
@@ -51,7 +51,7 @@ export default function ContactPage() {
               Contact &amp; Directions
             </h1>
             <p className="text-sm sm:text-base text-espresso-600 font-light leading-relaxed">
-              Reach our Oakville dining room, Craft Bar, or catering team directly by phone or email for reservations, catering quotes, and private dining.
+              Reach our Oakville dining room, Craft Bar, or catering team directly by phone or email for reservations, catering quotes, and group dining.
             </p>
           </div>
 

@@ -141,7 +141,7 @@ export const CateringPlanner: React.FC = () => {
   };
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8 sm:space-y-10">
       {/* Visual Event Showcase */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-cream-50 rounded-3xl p-6 sm:p-8 border border-cream-300 shadow-luxury">
         <div className="lg:col-span-6 relative aspect-[16/10] rounded-2xl overflow-hidden bg-cream-200">

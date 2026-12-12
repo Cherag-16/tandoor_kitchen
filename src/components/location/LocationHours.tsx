@@ -23,7 +23,7 @@ export const LocationHours: React.FC<LocationHoursProps> = ({ onOpenReservation 
   return (
     <section
       id="location"
-      className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full relative"
+      className="py-8 sm:py-11 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full relative"
     >
       <SectionHeading
         subtitle="Visit Tandùr"

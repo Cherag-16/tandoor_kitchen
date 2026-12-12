@@ -29,7 +29,7 @@ export default function CateringPage() {
       />
       <Navbar />
 
-      <main className="flex-1 pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+      <main className="flex-1 pt-24 sm:pt-28 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div className="mb-5">
           <Link
             href="/"
@@ -40,7 +40,7 @@ export default function CateringPage() {
           </Link>
         </div>
 
-        <div className="max-w-3xl mb-10">
+        <div className="max-w-3xl mb-7">
           <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-widestPlus text-terracotta-600 font-semibold mb-2">
             <Flame className="w-3.5 h-3.5" />
             Events &amp; Celebrations

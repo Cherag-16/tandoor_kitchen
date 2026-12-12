@@ -30,7 +30,7 @@ export async function GET(req: NextRequest) {
     if (msg === "FIREBASE_NOT_CONFIGURED") {
       return NextResponse.json({ error: "Firebase not configured" }, { status: 503 });
     }
-    return NextResponse.json({ error: "Failed to load private dining requests" }, { status: 500 });
+    return NextResponse.json({ error: "Failed to load group dining requests" }, { status: 500 });
   }
 }
 
@@ -73,7 +73,7 @@ export async function PATCH(req: NextRequest) {
     const msg = err instanceof Error ? err.message : "ERROR";
     if (msg === "UNAUTHORIZED") return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     if (msg === "FORBIDDEN") return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-    return NextResponse.json({ error: "Failed to update private dining enquiry" }, { status: 500 });
+    return NextResponse.json({ error: "Failed to update group dining enquiry" }, { status: 500 });
   }
 }
 

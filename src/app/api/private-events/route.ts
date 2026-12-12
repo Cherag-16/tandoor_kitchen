@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
         if (!emailResult.staff.sent) {
           return NextResponse.json(
             {
-              error: `Could not deliver private dining email (${emailResult.staff.error || "email provider error"}). Please call 905-582-1253 or email tanduroakville@gmail.com.`,
+              error: `Could not deliver group dining email (${emailResult.staff.error || "email provider error"}). Please call 905-582-1253 or email tanduroakville@gmail.com.`,
               code: "EMAIL_DELIVERY_FAILED",
             },
             { status: 503 }
@@ -87,7 +87,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           error:
-            "Online private dining enquiry storage is not configured yet. Please call 905-582-1253 or email tanduroakville@gmail.com.",
+            "Online group dining enquiry storage is not configured yet. Please call 905-582-1253 or email tanduroakville@gmail.com.",
           code: "BACKEND_UNCONFIGURED",
         },
         { status: 503 }
@@ -107,7 +107,7 @@ export async function POST(req: NextRequest) {
           duplicate: true,
           referenceId: existingRef,
           status: "pending",
-          message: "Your private dining request was already received.",
+          message: "Your group dining request was already received.",
         },
         { status: 200 }
       );
@@ -172,7 +172,7 @@ export async function POST(req: NextRequest) {
     }
     console.error("POST /api/private-events error:", err);
     return NextResponse.json(
-      { error: "Unable to save private dining request right now." },
+      { error: "Unable to save group dining request right now." },
       { status: 500 }
     );
   }

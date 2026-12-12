@@ -7,16 +7,18 @@ export async function GET(req: NextRequest) {
     await requireAdmin(req);
     const db = getAdminDb();
 
-    const [resSnap, catSnap, pvtSnap, menuSnap] = await Promise.all([
+    const [resSnap, catSnap, pvtSnap, menuSnap, promoSnap] = await Promise.all([
       db.collection("reservations").orderBy("createdAt", "desc").limit(50).get(),
       db.collection("catering_inquiries").orderBy("createdAt", "desc").limit(30).get(),
       db.collection("private_dining_inquiries").orderBy("createdAt", "desc").limit(30).get(),
       db.collection("menu_items").get(),
+      db.collection("promotions").get(),
     ]);
 
     const reservations = resSnap.docs.map((d) => d.data());
     const catering = catSnap.docs.map((d) => d.data());
     const privateEvents = pvtSnap.docs.map((d) => d.data());
+    const activePromotions = promoSnap.docs.filter((d) => d.data().active !== false).length;
 
     const pendingReservations = reservations.filter((r) => r.status === "pending").length;
     const confirmedReservations = reservations.filter((r) => r.status === "confirmed").length;
@@ -39,7 +41,7 @@ export async function GET(req: NextRequest) {
         createdAt: c.createdAt,
       })),
       ...privateEvents.slice(0, 5).map((p) => ({
-        type: "private_dining",
+        type: "group_dining",
         referenceId: p.referenceId,
         title: `${p.name} • ${p.preferredSpace}`,
         status: p.status,
@@ -59,6 +61,7 @@ export async function GET(req: NextRequest) {
         privateDiningCount: privateEvents.length,
         pendingPrivate,
         firestoreMenuItems: menuSnap.size,
+        activePromotions,
       },
       activity,
     });

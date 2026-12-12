@@ -142,13 +142,13 @@ export const PrivateEventModal: React.FC<PrivateEventModalProps> = ({
             <div>
               <div className="text-center mb-5 pr-8 sm:pr-0">
                 <span className="text-[11px] uppercase tracking-widest text-terracotta-600 font-semibold block mb-1">
-                  Request-to-Book Event Planner
+                  Group Dining &amp; Celebrations
                 </span>
                 <h2 id="private-event-modal-title" className="font-serif text-2xl sm:text-3xl font-normal">
-                  Private Dining Inquiry
+                  Group Dining Inquiry
                 </h2>
                 <p className="text-xs text-espresso-600 mt-1">
-                  Private Booths, Cocktail Lounge, and Full Buyouts in Oakville
+                  Reserved Group Tables, Cocktail Lounge Groups &amp; Full Restaurant Buyouts in Oakville
                 </p>
               </div>
 
@@ -184,8 +184,8 @@ export const PrivateEventModal: React.FC<PrivateEventModalProps> = ({
                       {...register("preferredSpace")}
                       className="w-full px-3 py-2.5 rounded-xl bg-white border border-cream-300 text-xs"
                     >
-                      <option value="private-booths">Private Booths (Up to 12 Guests)</option>
-                      <option value="cocktail-lounge">Cocktail Lounge (20–35 Guests)</option>
+                      <option value="private-booths">Reserved Group Tables (6–14 Guests)</option>
+                      <option value="cocktail-lounge">Cocktail Lounge Groups (15–35 Guests)</option>
                       <option value="full-buyout">Full Buyout (Up to 80+ Guests)</option>
                     </select>
                   </div>
@@ -312,7 +312,7 @@ export const PrivateEventModal: React.FC<PrivateEventModalProps> = ({
                   disabled={isSubmitting}
                   className="w-full py-3 rounded-full bg-terracotta-600 hover:bg-terracotta-700 text-white text-xs uppercase tracking-luxury font-semibold disabled:opacity-60"
                 >
-                  {isSubmitting ? "Submitting Inquiry..." : "Submit Private Dining Request"}
+                  {isSubmitting ? "Submitting Inquiry..." : "Submit Group Dining Request"}
                 </button>
               </form>
             </div>

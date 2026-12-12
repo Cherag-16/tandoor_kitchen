@@ -9,7 +9,7 @@ import { imageBlurData } from "@/data/imageBlurData";
 
 export const HospitalityPreviews: React.FC = () => {
   return (
-    <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+    <section className="py-8 sm:py-11 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
         {/* Section 8: Catering Preview */}
         <article className="rounded-3xl bg-cream-50 border border-cream-300 shadow-luxury overflow-hidden flex flex-col">
@@ -60,12 +60,12 @@ export const HospitalityPreviews: React.FC = () => {
           </div>
         </article>
 
-        {/* Section 9: Private Dining Preview */}
+        {/* Section 9: Group Dining & Celebrations Preview */}
         <article className="rounded-3xl bg-cream-50 border border-cream-300 shadow-luxury overflow-hidden flex flex-col">
           <div className="relative h-56 sm:h-64 bg-cream-200">
             <Image
               src="/assets/gallery/PMJ072548.webp"
-              alt="Mixed grill spread for private group dining at Tandùr Oakville"
+              alt="Mixed grill feast prepared for group dining celebrations at Tandùr Oakville"
               fill
               sizes="(max-width: 1024px) 100vw, 580px"
               placeholder={imageBlurData["/assets/gallery/PMJ072548.webp"] ? "blur" : "empty"}
@@ -75,19 +75,19 @@ export const HospitalityPreviews: React.FC = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-espresso-950/75 via-transparent to-transparent" />
             <div className="absolute bottom-4 left-4 right-4 sm:left-5 sm:right-5 flex flex-wrap items-center justify-between gap-2 text-white">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-espresso-900/90 text-spice-300 text-[10px] uppercase tracking-luxury font-semibold border border-spice-400/40">
-                <Users className="w-3 h-3" /> Private Dining &amp; Buyouts
+                <Users className="w-3 h-3" /> Group Dining &amp; Buyouts
               </span>
-              <span className="text-xs font-light">4 – 80+ Guests</span>
+              <span className="text-xs font-light">6 – 80+ Guests</span>
             </div>
           </div>
 
           <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-5">
             <div>
               <h2 className="font-serif text-2xl sm:text-3xl text-espresso-900 font-normal mb-2">
-                Private Dining &amp; Celebrations
+                Group Dining &amp; Celebrations
               </h2>
               <p className="text-sm text-espresso-600 font-light leading-relaxed mb-4">
-                Host milestone anniversaries, executive dinners, or cocktail receptions in our Oakville dining room and Craft Bar with curated menus.
+                Celebrate milestone birthdays, family dinners, or cocktail socials with reserved group seating in our dining room and Craft Bar (open dining layout; no enclosed private rooms).
               </p>
               <div className="space-y-1.5 text-xs text-espresso-700">
                 {restaurantInfo.privateSpaces.map((sp) => (
@@ -100,10 +100,10 @@ export const HospitalityPreviews: React.FC = () => {
             </div>
 
             <Link
-              href="/private-dining"
+              href="/group-dining"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-espresso-900 hover:bg-terracotta-600 text-white text-xs uppercase tracking-luxury font-semibold transition-colors self-start"
             >
-              <span>Explore Spaces &amp; Plan Event</span>
+              <span>Plan Group Dining</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

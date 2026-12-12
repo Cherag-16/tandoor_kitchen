@@ -340,7 +340,7 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                       {!isBar ? (
                         <>
                           <option value="Main Dining Room">Main Dining Room</option>
-                          <option value="Private Booth">Private Booth</option>
+                          <option value="Group Table">Reserved Group Table</option>
                           <option value="Cocktail Lounge">Cocktail Lounge</option>
                         </>
                       ) : (

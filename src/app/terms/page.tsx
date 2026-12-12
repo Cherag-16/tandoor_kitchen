@@ -9,7 +9,7 @@ import { Footer } from "@/components/layout/Footer";
 export const metadata = buildPageMetadata({
   title: "Terms & Conditions",
   description:
-    "Reservation request policy, catering and private dining terms, allergy notice, and responsible beverage service for tandùr Kitchen & Bar in Oakville.",
+    "Reservation request policy, catering and group dining terms, allergy notice, and responsible beverage service for tandùr Kitchen & Bar in Oakville.",
   path: "/terms",
 });
 
@@ -18,7 +18,7 @@ export default function TermsPage() {
     <div className="min-h-screen bg-cream-100 text-espresso-900 flex flex-col">
       <Navbar />
 
-      <main className="flex-1 pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto w-full">
+      <main className="flex-1 pt-24 sm:pt-28 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto w-full">
         <div className="mb-6">
           <Link
             href="/"
@@ -36,7 +36,7 @@ export default function TermsPage() {
           <section>
             <h2 className="font-serif text-xl text-espresso-900 mb-2">1. Reservation &amp; Event Requests</h2>
             <p>
-              Online table reservations, Craft Bar seat requests, catering enquiries, and private dining requests submitted through this website are logged as <strong>Pending Staff Confirmation</strong>. A booking is finalized only once confirmed by our host or events coordinator.
+              Online table reservations, Craft Bar seat requests, catering enquiries, and group dining requests submitted through this website are logged as <strong>Pending Staff Confirmation</strong>. A booking is finalized only once confirmed by our host or events coordinator.
             </p>
           </section>
 

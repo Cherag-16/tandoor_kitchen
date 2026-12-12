@@ -16,9 +16,9 @@ export const BarCinematicSequence: React.FC = () => {
   const beerWineCount = barMenuItems.filter((i) => i.category === "beer-wine").length;
 
   return (
-    <section className="relative py-16 sm:py-24 bg-bar-obsidian text-bar-parchment border-t border-bar-brass/20 overflow-hidden">
+    <section className="relative py-10 sm:py-14 bg-bar-obsidian text-bar-parchment border-t border-bar-brass/20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Editorial Copy Column */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}

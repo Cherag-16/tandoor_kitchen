@@ -10,8 +10,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/menu", changeFrequency: "weekly" as const, priority: 0.9 },
     { path: "/bar", changeFrequency: "weekly" as const, priority: 0.9 },
     { path: "/bar/menu", changeFrequency: "weekly" as const, priority: 0.85 },
+    { path: "/promotions", changeFrequency: "weekly" as const, priority: 0.85 },
     { path: "/catering", changeFrequency: "monthly" as const, priority: 0.85 },
-    { path: "/private-dining", changeFrequency: "monthly" as const, priority: 0.8 },
+    { path: "/group-dining", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/contact", changeFrequency: "monthly" as const, priority: 0.75 },
     { path: "/privacy-policy", changeFrequency: "yearly" as const, priority: 0.3 },
     { path: "/terms", changeFrequency: "yearly" as const, priority: 0.3 },
@@ -24,4 +25,3 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route.priority,
   }));
 }
-

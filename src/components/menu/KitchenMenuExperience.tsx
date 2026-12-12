@@ -258,7 +258,7 @@ export const KitchenMenuExperience: React.FC = () => {
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Main Menu Editorial Column */}
-          <div className={viewMode === "visual" ? "lg:col-span-8 space-y-12" : "lg:col-span-12 space-y-10"}>
+          <div className={viewMode === "visual" ? "lg:col-span-8 space-y-8 sm:space-y-10" : "lg:col-span-12 space-y-8"}>
             {groupedSections.map(({ meta, dishes }) => {
               const vegDishes = dishes.filter((d) => d.subcategory === "VEG.");
               const nonVegDishes = dishes.filter((d) => d.subcategory === "NON VEG.");

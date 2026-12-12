@@ -14,12 +14,12 @@ export const BarReservationCTA: React.FC = () => {
   return (
     <section
       id="lounge-experience"
-      className="relative py-16 sm:py-24 bg-bar-obsidian text-bar-parchment border-t border-bar-brass/20 overflow-hidden"
+      className="relative py-10 sm:py-14 bg-bar-obsidian text-bar-parchment border-t border-bar-brass/20 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="rounded-3xl overflow-hidden bg-bar-espresso border border-bar-brass/30 shadow-2xl grid grid-cols-1 lg:grid-cols-12 items-stretch">
           {/* Authentic Lounge & Counter Photograph */}
-          <div className="lg:col-span-7 relative min-h-[340px] sm:min-h-[420px] overflow-hidden">
+          <div className="lg:col-span-7 relative min-h-[280px] sm:min-h-[360px] overflow-hidden">
             <Image
               src="/assets/bar/tandur-bar-counter.webp"
               alt="Tandùr Craft Bar illuminated counter and warm evening lounge seating"
@@ -77,7 +77,7 @@ export const BarReservationCTA: React.FC = () => {
               </button>
 
               <Link
-                href="/private-dining"
+                href="/group-dining"
                 className="inline-flex items-center gap-1.5 px-5 py-3.5 rounded-full glass-bar hover:border-bar-amber text-xs uppercase tracking-luxury font-semibold text-bar-parchment transition-colors"
               >
                 <span>Cocktail Lounge Groups</span>

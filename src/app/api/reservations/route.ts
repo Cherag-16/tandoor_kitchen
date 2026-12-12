@@ -121,7 +121,7 @@ export async function POST(req: NextRequest) {
       if (typeof s?.maxOnlinePartySize === "number" && data.partySize > s.maxOnlinePartySize) {
         return NextResponse.json(
           {
-            error: `Parties above ${s.maxOnlinePartySize} guests must submit a Private Dining enquiry or call 905-582-1253.`,
+            error: `Parties above ${s.maxOnlinePartySize} guests must submit a Group Dining enquiry or call 905-582-1253.`,
           },
           { status: 400 }
         );

@@ -30,7 +30,7 @@ export const MenuBook: React.FC<MenuBookProps> = ({ onOpenReservation }) => {
   return (
     <section
       id="menu"
-      className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full relative"
+      className="py-8 sm:py-11 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full relative"
     >
       <div id="menu-book" className="absolute -top-20 left-0" />
 
@@ -41,17 +41,16 @@ export const MenuBook: React.FC<MenuBookProps> = ({ onOpenReservation }) => {
       />
 
       {/* Category Tabs */}
-      <div className="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8">
+      <div className="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6">
         {kitchenCategories.map((cat) => (
           <button
             type="button"
             key={cat.id}
             onClick={() => setActiveCat(cat.id)}
-            className={`px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-all ${
-              activeCat === cat.id
-                ? "bg-terracotta-600 text-white shadow-sm"
-                : "bg-cream-50 text-espresso-700 border border-cream-300 hover:border-terracotta-400"
-            }`}
+            className={`px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-all ${activeCat === cat.id
+              ? "bg-terracotta-600 text-white shadow-sm"
+              : "bg-cream-50 text-espresso-700 border border-cream-300 hover:border-terracotta-400"
+              }`}
           >
             {cat.label}
           </button>

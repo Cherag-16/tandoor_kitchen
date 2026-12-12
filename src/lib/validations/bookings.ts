@@ -19,6 +19,7 @@ export const reservationSchema = z.object({
     "Main Dining Room",
     "Bar Counter",
     "Cocktail Lounge",
+    "Group Table",
     "Private Booth",
   ]),
   specialRequests: z.string().trim().max(500).optional().default(""),
@@ -118,6 +119,47 @@ export const restaurantSettingsSchema = z.object({
   noticeBanner: z.string().trim().max(240).optional().default(""),
 });
 
+export const promoScheduleConfigSchema = z
+  .object({
+    startDate: z.string().trim().max(20).optional().default(""),
+    endDate: z.string().trim().max(20).optional().default(""),
+    days: z.array(z.string().trim().max(10)).max(7).optional().default([]),
+    startTime: z.string().trim().max(10).optional().default(""),
+    endTime: z.string().trim().max(10).optional().default(""),
+  })
+  .optional();
+
+export const promotionWriteSchema = z.object({
+  id: z.string().trim().min(2).max(80).optional(),
+  title: z.string().trim().min(2, "Title is required").max(120),
+  subtitle: z.string().trim().max(160).optional().default(""),
+  description: z.string().trim().min(4, "Description is required").max(600),
+  badge: z.string().trim().max(60).optional().default(""),
+  domain: z.enum(["kitchen", "bar", "both"]).default("kitchen"),
+  offerPrice: z.string().trim().max(80).optional().default(""),
+  scheduleText: z.string().trim().max(160).optional().default(""),
+  scheduleConfig: promoScheduleConfigSchema,
+  image: z
+    .string()
+    .trim()
+    .min(1, "Please upload a promotion photo")
+    .max(450_000, "Uploaded photo is too large; please pick a smaller image")
+    .refine(
+      (val) =>
+        val.startsWith("/assets/") ||
+        val.startsWith("https://") ||
+        /^data:image\/(webp|jpeg|jpg|png);base64,/i.test(val),
+      "Photo must be a valid uploaded JPG, PNG, or WebP image"
+    ),
+  ctaLabel: z.string().trim().max(50).optional().default("Reserve a Table"),
+  ctaHref: z.string().trim().max(120).optional().default("#reserve"),
+  terms: z.string().trim().max(280).optional().default(""),
+  active: z.boolean().optional().default(true),
+  featured: z.boolean().optional().default(false),
+  displayOrder: z.coerce.number().int().min(0).max(999).optional().default(10),
+});
+
+export type PromotionWriteInput = z.infer<typeof promotionWriteSchema>;
 export type ReservationInput = z.infer<typeof reservationSchema>;
 export type CateringInquiryInput = z.infer<typeof cateringInquirySchema>;
 export type PrivateDiningInput = z.infer<typeof privateDiningSchema>;

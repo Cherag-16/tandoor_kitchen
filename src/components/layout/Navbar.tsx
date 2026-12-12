@@ -200,38 +200,38 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
 
   const navLinks = isBarRoute
     ? [
-        { href: "/bar", label: "Home" },
-        { href: "/bar/menu", label: "Drinks" },
-        { href: "/bar#inside-the-bar", label: "Our Bar" },
-        { href: "/catering", label: "Catering" },
-        { href: "/private-dining", label: "Private Dining" },
-        { href: "/contact", label: "Contact" },
-      ]
+      { href: "/bar/menu", label: "Drinks" },
+      { href: "/bar#inside-the-bar", label: "Our Bar" },
+      { href: "/promotions", label: "Promotions" },
+      { href: "/catering", label: "Catering" },
+      { href: "/contact", label: "Contact" },
+    ]
     : [
-        { href: "/menu", label: "Menu" },
-        { href: "/catering", label: "Catering" },
-        { href: "/private-dining", label: "Private Dining" },
-        { href: "/contact", label: "Contact" },
-      ];
+      { href: "/menu", label: "Menu" },
+      { href: "/promotions", label: "Promotions" },
+      { href: "/catering", label: "Catering" },
+      { href: "/contact", label: "Contact" },
+    ];
 
   const drawerLinks = isBarRoute
     ? [
-        { href: "/bar", label: "Craft Bar Home" },
-        { href: "/bar/menu", label: "Drinks & Spirits Menu" },
-        { href: "/bar#inside-the-bar", label: "Our Bar Interior" },
-        { href: "/catering", label: "Catering Services" },
-        { href: "/private-dining", label: "Private Dining & Lounge" },
-        { href: "/contact", label: "Contact & Hours" },
-      ]
+      { href: "/bar/menu", label: "Drinks & Spirits Menu" },
+      { href: "/bar#inside-the-bar", label: "Our Bar Interior" },
+      { href: "/promotions", label: "Promotions & Happy Hour" },
+      { href: "/catering", label: "Catering Services" },
+      { href: "/group-dining", label: "Group Dining & Lounge" },
+      { href: "/contact", label: "Contact & Hours" },
+    ]
     : [
-        { href: "/", label: "Kitchen Homepage" },
-        { href: "/menu", label: "Kitchen Menu" },
-        { href: "/bar", label: "Craft Bar & Lounge" },
-        { href: "/bar/menu", label: "Bar Spirits & Cocktail Menu" },
-        { href: "/catering", label: "Catering Services" },
-        { href: "/private-dining", label: "Private Dining & Events" },
-        { href: "/contact", label: "Contact & Hours" },
-      ];
+      { href: "/", label: "Kitchen Homepage" },
+      { href: "/menu", label: "Kitchen Menu" },
+      { href: "/promotions", label: "Promotions & Offers" },
+      { href: "/bar", label: "Craft Bar & Lounge" },
+      { href: "/bar/menu", label: "Bar Spirits & Cocktail Menu" },
+      { href: "/catering", label: "Catering Services" },
+      { href: "/group-dining", label: "Group Dining & Celebrations" },
+      { href: "/contact", label: "Contact & Hours" },
+    ];
 
   const isLinkActive = (href: string) => {
     if (href === "/bar") return pathname === "/bar";
@@ -243,15 +243,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-b ${
-          isBarRoute
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-b ${isBarRoute
             ? isScrolled
-              ? "bg-bar-obsidian/95 backdrop-blur-xl border-bar-brass/25 py-2.5 shadow-xl"
-              : "bg-bar-obsidian/90 backdrop-blur-md border-bar-brass/15 py-3"
+              ? "bg-bar-obsidian/95 backdrop-blur-xl border-bar-brass/25 py-1 shadow-xl"
+              : "bg-bar-obsidian/90 backdrop-blur-md border-bar-brass/15 py-1.5"
             : isScrolled
-            ? "bg-cream-50/95 backdrop-blur-xl border-cream-300 py-2.5 shadow-md"
-            : "bg-cream-50/95 backdrop-blur-md border-cream-300/80 py-3"
-        }`}
+              ? "bg-cream-50/95 backdrop-blur-xl border-cream-300 py-1 shadow-md"
+              : "bg-cream-50/95 backdrop-blur-md border-cream-300/80 py-1.5"
+          }`}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-5 xl:px-8 flex items-center justify-between gap-2 lg:gap-2.5 xl:gap-4">
           {/* Brand Mark */}
@@ -259,27 +258,26 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
             href={isBarRoute ? "/bar" : "/"}
             className="flex items-center gap-2 sm:gap-3 group shrink-0 min-w-0"
           >
-            <div className="relative w-8 h-9 sm:w-9 sm:h-11 shrink-0">
+            <div className="relative w-12 h-14 sm:w-14 sm:h-16 xl:w-[60px] xl:h-[68px] shrink-0">
               <Image
                 src="/assets/branding/tandur_logo_badge.png"
                 alt="tandùr Kitchen & Bar emblem"
                 fill
-                sizes="40px"
+                sizes="72px"
+                priority
                 className="object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </div>
             <div className="min-w-0">
               <span
-                className={`font-serif text-xl sm:text-2xl font-normal tracking-wide block leading-none ${
-                  isBarRoute ? "text-bar-parchment" : "text-espresso-900"
-                }`}
+                className={`font-serif text-2xl sm:text-3xl xl:text-[34px] font-normal tracking-wide block leading-none ${isBarRoute ? "text-bar-parchment" : "text-espresso-900"
+                  }`}
               >
                 tandùr
               </span>
               <span
-                className={`text-[9px] sm:text-[10px] uppercase tracking-widest font-semibold block mt-0.5 truncate ${
-                  isBarRoute ? "text-bar-brass" : "text-terracotta-600"
-                }`}
+                className={`text-[10px] sm:text-xs uppercase tracking-widest font-semibold block mt-1 truncate ${isBarRoute ? "text-bar-brass" : "text-terracotta-600"
+                  }`}
               >
                 {isBarRoute ? "Craft Bar & Lounge" : "Kitchen & Bar"}
               </span>
@@ -288,22 +286,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
 
           {/* Distinctive Kitchen | Bar Environment Switcher */}
           <div
-            className={`hidden md:flex items-center p-1 rounded-full border shrink-0 ${
-              isBarRoute
+            className={`hidden md:flex items-center p-1 rounded-full border shrink-0 ${isBarRoute
                 ? "bg-bar-espresso border-bar-brass/30"
                 : "bg-cream-200/75 border-cream-300"
-            }`}
+              }`}
             role="navigation"
             aria-label="Experience switcher"
           >
             <Link
               href="/"
               aria-current={!isBarRoute ? "true" : undefined}
-              className={`inline-flex items-center gap-1 xl:gap-1.5 px-2 xl:px-3.5 py-1 xl:py-1.5 rounded-full text-[10px] xl:text-[11px] uppercase tracking-wide xl:tracking-wider font-semibold transition-all whitespace-nowrap ${
-                !isBarRoute
+              className={`inline-flex items-center gap-1 xl:gap-1.5 px-2 xl:px-3.5 py-1 xl:py-1.5 rounded-full text-[10px] xl:text-[11px] uppercase tracking-wide xl:tracking-wider font-semibold transition-all whitespace-nowrap ${!isBarRoute
                   ? "bg-terracotta-600 text-white shadow-sm"
                   : "text-bar-muted hover:text-bar-parchment"
-              }`}
+                }`}
             >
               <UtensilsCrossed className="w-3 h-3 shrink-0" />
               <span>Kitchen</span>
@@ -311,11 +307,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
             <Link
               href="/bar"
               aria-current={isBarRoute ? "true" : undefined}
-              className={`inline-flex items-center gap-1 xl:gap-1.5 px-2 xl:px-3.5 py-1 xl:py-1.5 rounded-full text-[10px] xl:text-[11px] uppercase tracking-wide xl:tracking-wider font-semibold transition-all whitespace-nowrap ${
-                isBarRoute
+              className={`inline-flex items-center gap-1 xl:gap-1.5 px-2 xl:px-3.5 py-1 xl:py-1.5 rounded-full text-[10px] xl:text-[11px] uppercase tracking-wide xl:tracking-wider font-semibold transition-all whitespace-nowrap ${isBarRoute
                   ? "bg-bar-brass text-bar-obsidian shadow-sm"
                   : "text-espresso-700 hover:text-terracotta-700"
-              }`}
+                }`}
             >
               <Wine className="w-3 h-3 shrink-0" />
               <span>Bar &amp; Lounge</span>
@@ -332,23 +327,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
                     <Link
                       href={link.href}
                       aria-current={active ? "page" : undefined}
-                      className={`tandur-nav-link relative py-1 text-[11px] xl:text-xs uppercase tracking-[0.07em] xl:tracking-luxury font-semibold transition-colors whitespace-nowrap ${
-                        isBarRoute
+                      className={`tandur-nav-link relative py-1 text-[11px] xl:text-xs uppercase tracking-[0.07em] xl:tracking-luxury font-semibold transition-colors whitespace-nowrap ${isBarRoute
                           ? active
                             ? "text-bar-amber"
                             : "text-bar-parchment/85 hover:text-bar-amber"
                           : active
-                          ? "text-terracotta-600"
-                          : "text-espresso-700 hover:text-terracotta-600"
-                      }`}
+                            ? "text-terracotta-600"
+                            : "text-espresso-700 hover:text-terracotta-600"
+                        }`}
                     >
                       <span>{link.label}</span>
                       {active && (
                         <span
                           aria-hidden="true"
-                          className={`absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full ${
-                            isBarRoute ? "bg-bar-amber" : "bg-terracotta-600"
-                          }`}
+                          className={`absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full ${isBarRoute ? "bg-bar-amber" : "bg-terracotta-600"
+                            }`}
                         />
                       )}
                     </Link>
@@ -363,11 +356,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
             <a
               href={`tel:${restaurantInfo.phone}`}
               onClick={() => trackEvent("phone_click", { location: "navbar" })}
-              className={`hidden xl:inline-flex items-center gap-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
-                isBarRoute
+              className={`hidden xl:inline-flex items-center gap-1.5 text-xs font-medium transition-colors whitespace-nowrap ${isBarRoute
                   ? "text-bar-muted hover:text-bar-brass"
                   : "text-espresso-700 hover:text-terracotta-600"
-              }`}
+                }`}
             >
               <Phone className="w-3.5 h-3.5 shrink-0" />
               <span>{restaurantInfo.phoneFormatted}</span>
@@ -376,11 +368,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
             <button
               type="button"
               onClick={handleReserve}
-              className={`inline-flex items-center gap-1.5 px-3 sm:px-3.5 xl:px-4 py-1.5 sm:py-2 rounded-full text-[11px] xl:text-xs uppercase tracking-wider xl:tracking-luxury font-semibold transition-all shadow-sm whitespace-nowrap ${
-                isBarRoute
+              className={`inline-flex items-center gap-1.5 px-3 sm:px-3.5 xl:px-4 py-1.5 sm:py-2 rounded-full text-[11px] xl:text-xs uppercase tracking-wider xl:tracking-luxury font-semibold transition-all shadow-sm whitespace-nowrap ${isBarRoute
                   ? "bg-bar-brass hover:bg-bar-amber text-bar-obsidian"
                   : "bg-terracotta-600 hover:bg-terracotta-700 text-white"
-              }`}
+                }`}
             >
               <Calendar className="w-3.5 h-3.5 shrink-0" />
               <span className="sm:hidden">Reserve</span>
@@ -391,11 +382,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
               ref={openBtnRef}
               type="button"
               onClick={openDrawer}
-              className={`lg:hidden p-2 rounded-xl border transition-colors ${
-                isBarRoute
+              className={`lg:hidden p-2 rounded-xl border transition-colors ${isBarRoute
                   ? "bg-bar-espresso border-bar-brass/30 text-bar-parchment hover:border-bar-amber"
                   : "bg-cream-100 border-cream-300 text-espresso-900 hover:border-terracotta-400"
-              }`}
+                }`}
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileMenuOpen}
               aria-controls={drawerId}
@@ -432,38 +422,35 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
           <nav
             ref={sheetRef}
             aria-label="Mobile navigation"
-            className={`tandur-drawer-sheet border-r shadow-2xl p-5 sm:p-6 ${
-              isBarRoute
+            className={`tandur-drawer-sheet border-r shadow-2xl p-5 sm:p-6 ${isBarRoute
                 ? "bg-bar-obsidian text-bar-parchment border-bar-brass/25"
                 : "bg-cream-50 text-espresso-900 border-cream-300"
-            }`}
+              }`}
           >
             {/* Sheet Header + Close Button */}
             <div
-              className={`flex items-center justify-between pb-4 mb-5 border-b ${
-                isBarRoute ? "border-bar-brass/20" : "border-cream-200"
-              }`}
+              className={`flex items-center justify-between pb-4 mb-5 border-b ${isBarRoute ? "border-bar-brass/20" : "border-cream-200"
+                }`}
             >
               <Link
                 href={isBarRoute ? "/bar" : "/"}
                 onClick={() => finishClose()}
-                className="flex items-center gap-2.5"
+                className="flex items-center gap-3.5"
               >
-                <div className="relative w-8 h-9 shrink-0">
+                <div className="relative w-14 h-16 shrink-0">
                   <Image
                     src="/assets/branding/tandur_logo_badge.png"
                     alt="tandùr emblem"
                     fill
-                    sizes="36px"
+                    sizes="64px"
                     className="object-contain"
                   />
                 </div>
                 <div>
-                  <span className="font-serif text-xl block leading-none">tandùr</span>
+                  <span className="font-serif text-2xl sm:text-3xl block leading-none">tandùr</span>
                   <span
-                    className={`text-[9px] uppercase tracking-widest font-semibold block mt-0.5 ${
-                      isBarRoute ? "text-bar-brass" : "text-terracotta-600"
-                    }`}
+                    className={`text-[10px] uppercase tracking-widest font-semibold block mt-1 ${isBarRoute ? "text-bar-brass" : "text-terracotta-600"
+                      }`}
                   >
                     {isBarRoute ? "Craft Bar & Lounge" : "Kitchen & Bar"}
                   </span>
@@ -476,33 +463,29 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
                 autoFocus
                 onClick={() => closeDrawer()}
                 aria-label="Close navigation menu"
-                className={`p-2 rounded-xl border transition-colors ${
-                  isBarRoute
+                className={`p-2 rounded-xl border transition-colors ${isBarRoute
                     ? "bg-bar-espresso border-bar-brass/30 text-bar-parchment hover:border-bar-amber"
                     : "bg-cream-100 border-cream-300 text-espresso-900 hover:border-terracotta-400"
-                }`}
+                  }`}
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-
             {/* Mobile Experience Switcher + Nav Links */}
             <div className="overflow-y-auto pr-1">
               <div
-                className={`grid grid-cols-2 gap-2 p-1.5 rounded-2xl mb-5 border ${
-                  isBarRoute
+                className={`grid grid-cols-2 gap-2 p-1.5 rounded-2xl mb-5 border ${isBarRoute
                     ? "bg-bar-espresso border-bar-brass/25"
                     : "bg-cream-200/75 border-cream-300"
-                }`}
+                  }`}
               >
                 <Link
                   href="/"
                   onClick={() => finishClose()}
-                  className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-[11px] font-semibold uppercase tracking-wider ${
-                    !isBarRoute
+                  className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-[11px] font-semibold uppercase tracking-wider ${!isBarRoute
                       ? "bg-terracotta-600 text-white shadow-sm"
                       : "text-bar-muted hover:text-bar-parchment"
-                  }`}
+                    }`}
                 >
                   <UtensilsCrossed className="w-3.5 h-3.5 shrink-0" />
                   <span>Kitchen</span>
@@ -510,11 +493,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
                 <Link
                   href="/bar"
                   onClick={() => finishClose()}
-                  className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-[11px] font-semibold uppercase tracking-wider ${
-                    isBarRoute
+                  className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-[11px] font-semibold uppercase tracking-wider ${isBarRoute
                       ? "bg-bar-brass text-bar-obsidian shadow-sm"
                       : "text-espresso-700 hover:text-terracotta-700"
-                  }`}
+                    }`}
                 >
                   <Wine className="w-3.5 h-3.5 shrink-0" />
                   <span>Bar &amp; Lounge</span>
@@ -530,23 +512,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
                         href={item.href}
                         aria-current={active ? "page" : undefined}
                         onClick={() => finishClose()}
-                        className={`tandur-nav-link flex items-center justify-between py-3 px-2.5 rounded-xl border-b text-lg font-serif transition-colors ${
-                          isBarRoute
+                        className={`tandur-nav-link flex items-center justify-between py-3 px-2.5 rounded-xl border-b text-lg font-serif transition-colors ${isBarRoute
                             ? active
                               ? "border-bar-amber/40 bg-bar-espresso/90 text-bar-amber font-medium"
                               : "border-bar-brass/15 text-bar-parchment hover:text-bar-brass"
                             : active
-                            ? "border-terracotta-400/40 bg-terracotta-50 text-terracotta-700 font-medium"
-                            : "border-cream-200 text-espresso-900 hover:text-terracotta-600"
-                        }`}
+                              ? "border-terracotta-400/40 bg-terracotta-50 text-terracotta-700 font-medium"
+                              : "border-cream-200 text-espresso-900 hover:text-terracotta-600"
+                          }`}
                       >
                         <span className="flex items-center gap-2.5">
                           {active && (
                             <span
                               aria-hidden="true"
-                              className={`w-1.5 h-1.5 rounded-full ${
-                                isBarRoute ? "bg-bar-amber" : "bg-terracotta-600"
-                              }`}
+                              className={`w-1.5 h-1.5 rounded-full ${isBarRoute ? "bg-bar-amber" : "bg-terracotta-600"
+                                }`}
                             />
                           )}
                           <span>{item.label}</span>
@@ -567,11 +547,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
                   finishClose();
                   handleReserve();
                 }}
-                className={`w-full py-3 rounded-full text-xs uppercase tracking-luxury font-semibold flex items-center justify-center gap-2 ${
-                  isBarRoute
+                className={`w-full py-3 rounded-full text-xs uppercase tracking-luxury font-semibold flex items-center justify-center gap-2 ${isBarRoute
                     ? "bg-bar-brass text-bar-obsidian"
                     : "bg-terracotta-600 text-white"
-                }`}
+                  }`}
               >
                 <Calendar className="w-4 h-4" />
                 <span>{isBarRoute ? "Reserve a Bar Seat" : "Reserve a Table"}</span>
@@ -580,11 +559,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
               <a
                 href={`tel:${restaurantInfo.phone}`}
                 onClick={() => trackEvent("phone_click", { location: "mobile_menu" })}
-                className={`w-full py-2.5 rounded-full text-xs uppercase tracking-luxury font-semibold flex items-center justify-center gap-2 border ${
-                  isBarRoute
+                className={`w-full py-2.5 rounded-full text-xs uppercase tracking-luxury font-semibold flex items-center justify-center gap-2 border ${isBarRoute
                     ? "border-bar-brass/30 text-bar-parchment"
                     : "border-cream-300 bg-cream-100 text-espresso-900"
-                }`}
+                  }`}
               >
                 <Phone className="w-4 h-4" />
                 <span>Call {restaurantInfo.phoneFormatted}</span>

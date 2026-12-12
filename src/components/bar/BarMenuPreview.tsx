@@ -37,10 +37,10 @@ export const BarMenuPreview: React.FC = () => {
   return (
     <section
       id="bar-menu-preview"
-      className="relative py-16 sm:py-24 bg-bar-espresso text-bar-parchment border-t border-bar-brass/20"
+      className="relative py-10 sm:py-14 bg-bar-espresso text-bar-parchment border-t border-bar-brass/20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-widestPlus text-bar-amber font-semibold mb-2">
               <Wine className="w-3.5 h-3.5" />

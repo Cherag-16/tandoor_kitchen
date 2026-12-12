@@ -9,7 +9,7 @@ import { Footer } from "@/components/layout/Footer";
 export const metadata = buildPageMetadata({
   title: "Privacy Policy",
   description:
-    "How tandùr Kitchen & Bar in Oakville collects, uses, retains, and deletes reservation, catering, and private dining inquiry information.",
+    "How tandùr Kitchen & Bar in Oakville collects, uses, retains, and deletes reservation, catering, and group dining inquiry information.",
   path: "/privacy-policy",
 });
 
@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
     <div className="min-h-screen bg-cream-100 text-espresso-900 flex flex-col">
       <Navbar />
 
-      <main className="flex-1 pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto w-full">
+      <main className="flex-1 pt-24 sm:pt-28 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto w-full">
         <div className="mb-6">
           <Link
             href="/"
@@ -36,14 +36,14 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2 className="font-serif text-xl text-espresso-900 mb-2">1. Information We Collect</h2>
             <p>
-              When you submit a table reservation request, Craft Bar seat request, catering enquiry, or private dining request at {restaurantInfo.legalName}, we collect only the contact and booking details you provide: your name, email address, phone number, preferred date/time, party size, seating or space preference, venue address (for catering), and any dietary or special requests.
+              When you submit a table reservation request, Craft Bar seat request, catering enquiry, or group dining request at {restaurantInfo.legalName}, we collect only the contact and booking details you provide: your name, email address, phone number, preferred date/time, party size, seating or space preference, venue address (for catering), and any dietary or special requests.
             </p>
           </section>
 
           <section>
             <h2 className="font-serif text-xl text-espresso-900 mb-2">2. How Information Is Used</h2>
             <p>
-              Your details are stored securely in our hospitality database and used strictly to review availability, send booking status notifications, prepare custom catering or private dining proposals, and accommodate allergies or dietary notes during your visit. We do not sell or rent guest data to third parties.
+              Your details are stored securely in our hospitality database and used strictly to review availability, send booking status notifications, prepare custom catering or group dining proposals, and accommodate allergies or dietary notes during your visit. We do not sell or rent guest data to third parties.
             </p>
           </section>
 

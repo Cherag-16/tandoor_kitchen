@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     template: "%s | tandùr Kitchen & Bar Oakville",
   },
   description:
-    "Experience tandùr Kitchen & Bar in Oakville, ON. Live charcoal tandoor specialties, stuffed Amritsari kulchas, slow-dum biryanis, craft cocktails, catering & private dining.",
+    "Experience tandùr Kitchen & Bar in Oakville, ON. Live charcoal tandoor specialties, stuffed Amritsari kulchas, slow-dum biryanis, craft cocktails, catering & group dining.",
   keywords: [
     "Tandur Kitchen & Bar",
     "Indian restaurant Oakville",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     "Amritsari kulcha Oakville",
     "Cocktail bar Oakville",
     "Indian catering Halton Region",
-    "Private dining Oakville",
+    "Group dining Oakville",
   ],
   authors: [{ name: restaurantInfo.legalName }],
   creator: restaurantInfo.legalName,

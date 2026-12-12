@@ -32,34 +32,34 @@ export const Footer: React.FC<FooterProps> = ({ onOpenReservation, theme }) => {
           : "bg-cream-100 border-cream-300 text-espresso-700"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 relative z-10">
         <div
-          className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-10 border-b ${
+          className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-7 lg:gap-8 pb-8 border-b ${
             isBar ? "border-bar-brass/15" : "border-cream-300"
           }`}
         >
           {/* Brand */}
           <div className="lg:col-span-4 space-y-4">
-            <Link href={isBar ? "/bar" : "/"} className="inline-flex items-center gap-3">
-              <div className="relative w-11 h-13 h-12 shrink-0">
+            <Link href={isBar ? "/bar" : "/"} className="inline-flex items-center gap-3.5">
+              <div className="relative w-14 h-16 shrink-0">
                 <Image
                   src="/assets/branding/tandur_logo_badge.png"
                   alt="tandùr logo"
                   fill
-                  sizes="48px"
+                  sizes="64px"
                   className="object-contain"
                 />
               </div>
               <div>
                 <span
-                  className={`font-serif text-3xl font-normal block leading-none ${
+                  className={`font-serif text-3xl sm:text-4xl font-normal block leading-none ${
                     isBar ? "text-bar-parchment" : "text-espresso-900"
                   }`}
                 >
                   tandùr
                 </span>
                 <span
-                  className={`text-[11px] uppercase tracking-widest font-semibold block mt-0.5 ${
+                  className={`text-[11px] uppercase tracking-widest font-semibold block mt-1 ${
                     isBar ? "text-bar-brass" : "text-terracotta-600"
                   }`}
                 >
@@ -107,13 +107,18 @@ export const Footer: React.FC<FooterProps> = ({ onOpenReservation, theme }) => {
                 </Link>
               </li>
               <li>
-                <Link href="/catering" className="hover:underline">
-                  Catering & Live Tandoor
+                <Link href="/promotions" className="hover:underline">
+                  Promotions &amp; Offers
                 </Link>
               </li>
               <li>
-                <Link href="/private-dining" className="hover:underline">
-                  Private Dining
+                <Link href="/catering" className="hover:underline">
+                  Catering &amp; Live Tandoor
+                </Link>
+              </li>
+              <li>
+                <Link href="/group-dining" className="hover:underline">
+                  Group Dining
                 </Link>
               </li>
             </ul>

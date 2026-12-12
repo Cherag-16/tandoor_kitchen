@@ -28,11 +28,21 @@ import {
   ShieldAlert,
   ArrowLeft,
   AlertCircle,
+  Tag,
+  Pencil,
+  Trash2,
 } from "lucide-react";
 import { AdminDashboardSkeleton } from "@/components/common/EditorialSkeletons";
 import { allMenuItems } from "@/data/menuData";
+import {
+  defaultPromotions,
+  formatPromoSchedule,
+  getSectionDisplayName,
+  PromotionItem,
+} from "@/data/promotionsData";
+import { PromoFormState, PromotionForm } from "@/components/admin/PromotionForm";
 
-type AdminTab = "overview" | "reservations" | "catering" | "private" | "menu" | "settings";
+type AdminTab = "overview" | "reservations" | "catering" | "private" | "menu" | "promotions" | "settings";
 
 export const AdminDashboard: React.FC = () => {
   const clientReady = isFirebaseClientConfigured();
@@ -67,6 +77,32 @@ export const AdminDashboard: React.FC = () => {
   const [privateList, setPrivateList] = useState<Array<Record<string, any>>>([]);
   const [menuList, setMenuList] = useState<Array<Record<string, any>>>([]);
   const [menuSource, setMenuSource] = useState<string>("");
+  const [promoList, setPromoList] = useState<PromotionItem[]>([]);
+  const [promoSource, setPromoSource] = useState<string>("");
+  const [editingPromoId, setEditingPromoId] = useState<string | null>(null);
+  const [confirmDeletePromoId, setConfirmDeletePromoId] = useState<string | null>(null);
+  const [promoForm, setPromoForm] = useState<PromoFormState>({
+    title: "",
+    subtitle: "",
+    description: "",
+    badge: "Limited Feature",
+    domain: "kitchen",
+    offerPrice: "",
+    scheduleConfig: {
+      startDate: "",
+      endDate: "",
+      days: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+      startTime: "",
+      endTime: "",
+    },
+    image: "",
+    ctaLabel: "Reserve Dining Table",
+    ctaHref: "#reserve",
+    terms: "",
+    active: true,
+    featured: false,
+    displayOrder: 5,
+  });
 
   const [newItem, setNewItem] = useState({
     name: "",
@@ -157,6 +193,10 @@ export const AdminDashboard: React.FC = () => {
         const data = await authFetch("/api/admin/menu");
         setMenuList(data.items || []);
         setMenuSource(data.source || "");
+      } else if (tab === "promotions") {
+        const data = await authFetch("/api/admin/promotions");
+        setPromoList(data.items || []);
+        setPromoSource(data.source || "");
       } else if (tab === "settings") {
         const data = await authFetch("/api/admin/settings");
         if (data.settings) setSettingsForm(data.settings);
@@ -286,6 +326,135 @@ export const AdminDashboard: React.FC = () => {
       showToast("Restaurant settings saved");
     } catch (err) {
       setApiError(err instanceof Error ? err.message : "Failed to save settings");
+    }
+  };
+
+  const resetPromoForm = () => {
+    setEditingPromoId(null);
+    setPromoForm({
+      title: "",
+      subtitle: "",
+      description: "",
+      badge: "Limited Feature",
+      domain: "kitchen",
+      offerPrice: "",
+      scheduleConfig: {
+        startDate: "",
+        endDate: "",
+        days: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+        startTime: "",
+        endTime: "",
+      },
+      image: "",
+      ctaLabel: "Reserve Dining Table",
+      ctaHref: "#reserve",
+      terms: "",
+      active: true,
+      featured: false,
+      displayOrder: promoList.length + 1,
+    });
+  };
+
+  const handleSeedPromotions = async () => {
+    try {
+      const res = await authFetch("/api/admin/promotions", { method: "PUT" });
+      showToast(`Seeded ${res.seeded} verified promotions to Firestore`);
+      loadActiveTab();
+    } catch (err) {
+      setApiError(err instanceof Error ? err.message : "Seed promotions failed");
+    }
+  };
+
+  const handleSavePromotion = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const computedSchedule = formatPromoSchedule(promoForm.scheduleConfig);
+    const payload = {
+      ...promoForm,
+      scheduleText: computedSchedule,
+      displayOrder: Number(promoForm.displayOrder),
+    };
+    try {
+      if (editingPromoId) {
+        await authFetch("/api/admin/promotions", {
+          method: "PATCH",
+          body: JSON.stringify({
+            id: editingPromoId,
+            ...payload,
+          }),
+        });
+        showToast("Promotion updated");
+      } else {
+        await authFetch("/api/admin/promotions", {
+          method: "POST",
+          body: JSON.stringify(payload),
+        });
+        showToast("Promotion published");
+      }
+      resetPromoForm();
+      loadActiveTab();
+    } catch (err) {
+      setApiError(err instanceof Error ? err.message : "Failed to save promotion");
+    }
+  };
+
+  const handleStartEditPromo = (promo: PromotionItem) => {
+    setEditingPromoId(promo.id);
+    setPromoForm({
+      title: promo.title || "",
+      subtitle: promo.subtitle || "",
+      description: promo.description || "",
+      badge: promo.badge ?? "",
+      domain: promo.domain === "bar" ? "bar" : "kitchen",
+      offerPrice: promo.offerPrice || "",
+      scheduleConfig: promo.scheduleConfig || {
+        startDate: "",
+        endDate: "",
+        days: [],
+        startTime: "",
+        endTime: "",
+      },
+      image: promo.image || "",
+      ctaLabel: promo.ctaLabel || "Reserve Dining Table",
+      ctaHref: promo.ctaHref || "#reserve",
+      terms: promo.terms || "",
+      active: promo.active !== false,
+      featured: Boolean(promo.featured),
+      displayOrder: promo.displayOrder ?? 1,
+    });
+  };
+
+  const handleTogglePromoField = async (
+    promoId: string,
+    field: "active" | "featured",
+    value: boolean
+  ) => {
+    try {
+      await authFetch("/api/admin/promotions", {
+        method: "PATCH",
+        body: JSON.stringify({ id: promoId, [field]: value }),
+      });
+      showToast(`Promotion ${field} updated`);
+      loadActiveTab();
+    } catch (err) {
+      setApiError(err instanceof Error ? err.message : "Failed to toggle promotion");
+    }
+  };
+
+  const handleDeletePromo = async (promoId: string) => {
+    if (confirmDeletePromoId !== promoId) {
+      setConfirmDeletePromoId(promoId);
+      return;
+    }
+    try {
+      await authFetch(`/api/admin/promotions?id=${encodeURIComponent(promoId)}`, {
+        method: "DELETE",
+      });
+      setConfirmDeletePromoId(null);
+      if (editingPromoId === promoId) resetPromoForm();
+      showToast("Promotion deleted");
+      loadActiveTab();
+    } catch (err) {
+      setApiError(err instanceof Error ? err.message : "Failed to delete promotion");
     }
   };
 
@@ -445,8 +614,9 @@ export const AdminDashboard: React.FC = () => {
             { id: "overview", label: "Overview", icon: LayoutDashboard },
             { id: "reservations", label: "Reservations", icon: Calendar },
             { id: "catering", label: "Catering", icon: Flame },
-            { id: "private", label: "Private Dining", icon: Users },
+            { id: "private", label: "Group Dining", icon: Users },
             { id: "menu", label: "Menu Catalog", icon: UtensilsCrossed },
+            { id: "promotions", label: "Promotions", icon: Tag },
             { id: "settings", label: "Settings", icon: Settings },
           ].map((item) => {
             const Icon = item.icon;
@@ -517,20 +687,22 @@ export const AdminDashboard: React.FC = () => {
             (tab === "reservations" && reservations.length === 0) ||
             (tab === "catering" && cateringList.length === 0) ||
             (tab === "private" && privateList.length === 0) ||
-            (tab === "menu" && menuList.length === 0)) && (
-            <AdminDashboardSkeleton mode="tab" tab={tab} />
+            (tab === "menu" && menuList.length === 0) ||
+            (tab === "promotions" && promoList.length === 0)) && (
+            <AdminDashboardSkeleton mode="tab" tab={tab === "promotions" ? "menu" : tab} />
           )}
 
         {/* OVERVIEW */}
         {tab === "overview" && overview && (
           <div className="space-y-8">
-            <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+            <div className="grid grid-cols-2 lg:grid-cols-6 gap-4">
               {[
                 { label: "Total Enquiries", val: overview.stats.totalEnquiries },
                 { label: "Pending Tables", val: overview.stats.pendingReservations },
                 { label: "Confirmed Tables", val: overview.stats.confirmedReservations },
                 { label: "Catering Leads", val: overview.stats.cateringCount },
-                { label: "Private Events", val: overview.stats.privateDiningCount },
+                { label: "Group Events", val: overview.stats.privateDiningCount },
+                { label: "Active Promos", val: overview.stats.activePromotions ?? defaultPromotions.length },
               ].map((s) => (
                 <div key={s.label} className="p-5 rounded-2xl bg-cream-50 border border-cream-300 shadow-sm">
                   <span className="text-[11px] uppercase tracking-wider text-espresso-500 block mb-1">
@@ -691,7 +863,7 @@ export const AdminDashboard: React.FC = () => {
           </div>
         )}
 
-        {/* PRIVATE DINING */}
+        {/* GROUP DINING */}
         {tab === "private" && (
           <div className="space-y-4">
             {privateList.map((p) => (
@@ -842,6 +1014,135 @@ export const AdminDashboard: React.FC = () => {
                       }`}
                     >
                       {item.featured ? "Featured" : "Standard"}
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* PROMOTIONS CMS */}
+        {tab === "promotions" && (
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 p-5 rounded-2xl bg-cream-50 border border-cream-300">
+              <div>
+                <h2 className="font-serif text-2xl">Promotions &amp; Offers ({promoList.length})</h2>
+                <p className="text-xs text-espresso-600">
+                  Current source: <strong>{promoSource || "verified-defaults"}</strong> • Managed publicly at{" "}
+                  <Link href="/promotions" className="underline text-terracotta-700 font-semibold">
+                    /promotions
+                  </Link>
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleSeedPromotions}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-espresso-900 text-white text-xs uppercase tracking-luxury font-semibold"
+              >
+                <Database className="w-3.5 h-3.5" /> Seed {defaultPromotions.length} Default Promotions to Firestore
+              </button>
+            </div>
+
+            <PromotionForm
+              form={promoForm}
+              editingPromoId={editingPromoId}
+              onChange={setPromoForm}
+              onSubmit={handleSavePromotion}
+              onCancelEdit={resetPromoForm}
+            />
+
+            <div className="space-y-3">
+              {promoList.map((promo) => (
+                <div
+                  key={promo.id}
+                  className="p-4 sm:p-5 rounded-2xl bg-cream-50 border border-cream-300 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs"
+                >
+                  <div className="flex items-start gap-3.5 min-w-0 flex-1">
+                    {promo.image && (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={promo.image}
+                        alt=""
+                        className="w-16 h-12 rounded-xl object-cover border border-cream-300 shrink-0 bg-cream-200"
+                      />
+                    )}
+                    <div className="space-y-1 min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-serif text-lg text-espresso-900 font-medium">
+                          {promo.title}
+                        </span>
+                        {promo.badge && (
+                          <span className="px-2 py-0.5 rounded-full bg-cream-200 text-terracotta-700 font-semibold text-[10px]">
+                            {promo.badge}
+                          </span>
+                        )}
+                        {promo.offerPrice && (
+                          <span className="px-2.5 py-0.5 rounded-full bg-spice-200 text-espresso-900 font-semibold text-[10px]">
+                            {promo.offerPrice}
+                          </span>
+                        )}
+                        <span className="px-2 py-0.5 rounded-full bg-espresso-900/10 text-espresso-800 uppercase text-[10px] font-semibold">
+                          {getSectionDisplayName(promo.domain)}
+                        </span>
+                        <span className="text-[10px] text-espresso-500">Order #{promo.displayOrder}</span>
+                      </div>
+                      {promo.scheduleText && (
+                        <p className="text-[11px] font-semibold text-terracotta-700">
+                          {promo.scheduleText}
+                        </p>
+                      )}
+                      <p className="text-espresso-600 line-clamp-2">{promo.description}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleTogglePromoField(promo.id, "active", promo.active === false)
+                      }
+                      className={`px-3 py-1.5 rounded-full text-[10px] font-semibold ${
+                        promo.active !== false
+                          ? "bg-emerald-100 text-emerald-800"
+                          : "bg-red-100 text-red-700"
+                      }`}
+                    >
+                      {promo.active !== false ? "Active" : "Hidden"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleTogglePromoField(promo.id, "featured", !promo.featured)
+                      }
+                      className={`px-3 py-1.5 rounded-full text-[10px] font-semibold ${
+                        promo.featured
+                          ? "bg-spice-300 text-espresso-900"
+                          : "bg-cream-200 text-espresso-600"
+                      }`}
+                    >
+                      {promo.featured ? "Featured" : "Standard"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleStartEditPromo(promo)}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-cream-300 hover:border-espresso-500 text-espresso-800 text-[10px] font-semibold"
+                    >
+                      <Pencil className="w-3 h-3" /> Edit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeletePromo(promo.id)}
+                      className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[10px] font-semibold transition-colors ${
+                        confirmDeletePromoId === promo.id
+                          ? "bg-red-600 text-white"
+                          : "bg-red-50 text-red-700 hover:bg-red-100"
+                      }`}
+                    >
+                      <Trash2 className="w-3 h-3" />
+                      <span>
+                        {confirmDeletePromoId === promo.id ? "Confirm Delete" : "Delete"}
+                      </span>
                     </button>
                   </div>
                 </div>

@@ -39,7 +39,7 @@ export const CraftBarSection: React.FC<CraftBarSectionProps> = ({
     <section
       id="craft-bar"
       className={`relative w-full overflow-hidden bg-bar-obsidian text-bar-parchment bar-ambiance-pattern ${
-        isStandalonePage ? "py-14 sm:py-16" : "py-14 sm:py-20"
+        isStandalonePage ? "py-10 sm:py-12" : "py-10 sm:py-14"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -50,7 +50,7 @@ export const CraftBarSection: React.FC<CraftBarSectionProps> = ({
           description="Saffron-cardamom cocktails, house-smoked classics, zero-proof spice refreshers, single malts, wine, and crisp bar bites in Oakville."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center mb-8">
           <div className="lg:col-span-6 rounded-3xl overflow-hidden bg-bar-espresso border border-bar-brass/25 shadow-2xl relative aspect-[4/3]">
             <Image
               src="/assets/bar/tandur-bar-interior.webp"

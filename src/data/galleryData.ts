@@ -1,7 +1,7 @@
 export interface GalleryItem {
   id: string;
   title: string;
-  category: "Dishes" | "Tandoor Flame" | "Bar & Cocktails" | "Reels & Videos" | "Atmosphere";
+  category: "Dishes" | "Bar & Cocktails" | "Reels & Videos" | "Atmosphere";
   image: string;
   videoUrl?: string;
   isVideo?: boolean;
@@ -11,40 +11,41 @@ export interface GalleryItem {
 }
 
 export const galleryItems: GalleryItem[] = [
+  // ========================
+  // DISHES (6 curated dishes -> clean 2+1+1 / 1+1+2 grid)
+  // ========================
   {
-    id: "gal-1",
+    id: "gal-dish-1",
     title: "The Grand Royal Feast",
     category: "Dishes",
     image: "/assets/gallery/01_copy.webp",
     aspect: "landscape",
     description:
-      "An authentic spread of copper-pot Murg Dum Biryani, charred tandoori chicken legs, Hariyali paneer tikka, and house-made Paan Ice Cream.",
+      "An authentic Oakville table of copper-pot Murg Dum Biryani, charred tandoori chicken legs, Hariyali paneer tikka, and house-made Paan Ice Cream.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
-    id: "gal-2",
-    title: "Tandùr Culinary Showcase (Reel)",
-    category: "Reels & Videos",
-    image: "/assets/gallery/chicken_biryani_2.webp",
-    videoUrl: "/assets/videos/tandur_tv_optimized.mp4",
-    isVideo: true,
+    id: "gal-dish-2",
+    title: "Sizzling Paneer Tikka Skillet",
+    category: "Dishes",
+    image: "/assets/gallery/paneer-tikka-sizzler.webp",
     aspect: "portrait",
     description:
-      "Inside our Oakville kitchen: live clay-oven skewers, blistered breads, and cocktail table pours.",
+      "Golden tandoor-roasted cottage cheese cubes served smoking on cast iron with spiced red onions and fresh lime.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
-    id: "gal-3",
-    title: "Chicken Tikka on Slate",
-    category: "Tandoor Flame",
-    image: "/assets/gallery/PMJ06253.webp",
-    aspect: "landscape",
+    id: "gal-dish-3",
+    title: "Charcoal Chicken Tikka Platter",
+    category: "Dishes",
+    image: "/assets/gallery/chicken-tikka-sizzler.webp",
+    aspect: "portrait",
     description:
-      "Charcoal-kissed boneless chicken tikka skewers finished with smoky char and garden mint chutney.",
+      "Boneless chicken overnight-marinated in strained yogurt and Kashmiri spices, flame-seared on cast iron.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
-    id: "gal-4",
+    id: "gal-dish-4",
     title: "Amritsari Stuffed Kulcha & Chole",
     category: "Dishes",
     image: "/assets/gallery/kulcha_offer_2.webp",
@@ -54,83 +55,191 @@ export const galleryItems: GalleryItem[] = [
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
-    id: "gal-5",
-    title: "Botanical Highball Pour",
-    category: "Bar & Cocktails",
-    image: "/assets/gallery/mocktail_1.webp",
+    id: "gal-dish-5",
+    title: "Copper-Handi Subz Dum Biryani",
+    category: "Dishes",
+    image: "/assets/gallery/veg-biryani-handi.webp",
     aspect: "portrait",
     description:
-      "Handcrafted mocktails and botanical cocktails built over crystal ice with fresh lime and aromatic house spices.",
+      "Fragrant long-grain basmati slow-cooked with saffron and seasonal vegetables, served with house raita and salan.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
-    id: "gal-6",
-    title: "Signature Cocktail & Dining Menu",
+    id: "gal-dish-6",
+    title: "Chef's Finishing Touch: Chicken 65",
+    category: "Dishes",
+    image: "/assets/gallery/PMJ06319.webp",
+    aspect: "landscape",
+    description:
+      "Crisp spiced chicken tossed with curry leaves and garlic, finished tableside with a fresh squeeze of lime.",
+    instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
+  },
+
+  // ========================
+  // BAR & COCKTAILS (6 Craft Bar visuals)
+  // ========================
+  {
+    id: "gal-bar-1",
+    title: "Tandùr Craft Bar & Illuminated Shelves",
     category: "Bar & Cocktails",
+    image: "/assets/bar/tandur-bar-interior.webp",
+    aspect: "landscape",
+    description:
+      "Inside the Oakville lounge: warm Edison canopy, illuminated liquor shelves, glowing chef crest, and lit marble counter.",
+    instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
+  },
+  {
+    id: "gal-bar-2",
+    title: "Royal Smoke Old Fashioned",
+    category: "Bar & Cocktails",
+    image: "/assets/bar/royal-smoke-table.webp",
+    aspect: "portrait",
+    description:
+      "Aged bourbon stirred with aromatic bitters and cold smoke over hand-cut crystal ice at our Craft Bar.",
+    instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
+  },
+  {
+    id: "gal-bar-3",
+    title: "Precision Pour Behind the Counter",
+    category: "Bar & Cocktails",
+    image: "/assets/bar/tandur-bartender-pour.webp",
+    aspect: "portrait",
+    description:
+      "Our Craft Bar team preparing bespoke saffron, masala, and spiced citrus cocktails to order.",
+    instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
+  },
+  {
+    id: "gal-bar-4",
+    title: "Zero-Proof Mocktail Collection",
+    category: "Bar & Cocktails",
+    image: "/assets/bar/mocktails-collection.webp",
+    aspect: "portrait",
+    description:
+      "Aam Panna, Masala Guava, Kala Khatta, and sparkling botanical mocktails poured fresh over chilled ice.",
+    instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
+  },
+  {
+    id: "gal-bar-5",
+    title: "Draught Pints & Crisp Small Bites",
+    category: "Bar & Cocktails",
+    image: "/assets/bar/draught-beer-pint.webp",
+    aspect: "portrait",
+    description:
+      "Chilled draught pints poured alongside Masala Peanuts, Crispy Corn, and Masala Papad in the lounge.",
+    instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
+  },
+  {
+    id: "gal-bar-6",
+    title: "Botanical Highball & Signature Menu",
+    category: "Bar & Cocktails",
+    image: "/assets/gallery/mocktail_1.webp",
+    aspect: "landscape",
+    description:
+      "Handcrafted highballs and aperitif pairings beside the printed beverage menu in our Oakville dining room.",
+    instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
+  },
+
+  // ========================
+  // REELS & VIDEOS (3 optimized compressed reels)
+  // ========================
+  {
+    id: "gal-reel-1",
+    title: "Tandùr Culinary & Bar Showcase (Reel)",
+    category: "Reels & Videos",
+    image: "/assets/gallery/chicken_biryani_2.webp",
+    videoUrl: "/assets/videos/tandur_tv_optimized.mp4",
+    isVideo: true,
+    aspect: "landscape",
+    description:
+      "Inside our Oakville kitchen & bar: live clay-oven skewers, blistered breads, and evening table pours.",
+    instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
+  },
+  {
+    id: "gal-reel-2",
+    title: "900°F Charcoal Clay-Oven Skewers (Reel)",
+    category: "Reels & Videos",
+    image: "/assets/gallery/tandur_tv_2_poster.webp",
+    videoUrl: "/assets/videos/tandur_tv_2_optimized.mp4",
+    isVideo: true,
+    aspect: "portrait",
+    description:
+      "Live pulls straight from our glowing charcoal tandoor as marinated skewers emerge blistered and juicy.",
+    instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
+  },
+  {
+    id: "gal-reel-3",
+    title: "Steaming Dum Handi Biryani (Reel)",
+    category: "Reels & Videos",
+    image: "/assets/gallery/biryani_reel_poster.webp",
+    videoUrl: "/assets/videos/biryani_reel_optimized.mp4",
+    isVideo: true,
+    aspect: "portrait",
+    description:
+      "Unsealing fragrant saffron Subz & Murg Dum Biryani cauldrons for dine-in service in Oakville.",
+    instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
+  },
+
+  // ========================
+  // ATMOSPHERE (6 Oakville interior & hospitality moments)
+  // ========================
+  {
+    id: "gal-atm-1",
+    title: "Oakville Dining Tables & Cane Seating",
+    category: "Atmosphere",
+    image: "/assets/gallery/dining-curries-spread.webp",
+    aspect: "landscape",
+    description:
+      "Warm rattan chairs, marble tabletops, and brass-handled copper handis welcoming Oakville families & groups.",
+    instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
+  },
+  {
+    id: "gal-atm-2",
+    title: "Warm Edison Glow & Bar Seating",
+    category: "Atmosphere",
+    image: "/assets/bar/tandur-bar-counter.webp",
+    aspect: "portrait",
+    description:
+      "Intimate amber LED counter lighting and cozy evening seating inside Tandùr Craft Bar & Lounge.",
+    instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
+  },
+  {
+    id: "gal-atm-3",
+    title: "Hospitality Beneath the Neon Arch",
+    category: "Atmosphere",
+    image: "/assets/bar/tandur-bartender.webp",
+    aspect: "portrait",
+    description:
+      "Evening cocktail service set beneath warm hanging lights and our illuminated tandùr crest.",
+    instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
+  },
+  {
+    id: "gal-atm-4",
+    title: "Printed Broadsheet & Aperitif",
+    category: "Atmosphere",
     image: "/assets/gallery/menu_social.webp",
     aspect: "portrait",
     description:
-      "Sunlit aperitif pairings beside our printed culinary guide at Tandùr Kitchen & Bar in Oakville.",
+      "Sunlit table styling featuring our embossed tandùr menu book, brass cutlery, and rosemary citrus glass.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
-    id: "gal-7",
-    title: "Charcoal Skewer & Mint Chutney",
-    category: "Tandoor Flame",
-    image: "/assets/gallery/PMJ06261.webp",
-    aspect: "portrait",
-    description:
-      "Succulent spiced skewers finished over glowing hardwood charcoal and plated with fresh garden mint emulsion.",
-    instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
-  },
-  {
-    id: "gal-8",
-    title: "Mixed Grill Trio Spread",
-    category: "Tandoor Flame",
-    image: "/assets/gallery/PMJ072548.webp",
-    aspect: "portrait",
-    description:
-      "Char-grilled tandoori chicken legs, hand-minced mutton seekh kebabs, and malai paneer tikka skewers.",
-    instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
-  },
-  {
-    id: "gal-9",
-    title: "Steaming Copper-Pot Dum Biryani",
+    id: "gal-atm-5",
+    title: "Steaming Copper-Pot Service",
     category: "Atmosphere",
     image: "/assets/gallery/PMJ07225.webp",
     aspect: "portrait",
     description:
-      "Slow-cooked saffron basmati rice and tender spiced chicken served steaming from the copper handi.",
+      "Aromatic saffron rice brought tableside piping hot in traditional hammered metalwork.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
-    id: "gal-10",
-    title: "Amritsari Fried Fish",
+    id: "gal-atm-6",
+    title: "Charcoal Mixed Grill Presentation",
     category: "Atmosphere",
-    image: "/assets/gallery/PMJ06247.webp",
-    aspect: "portrait",
+    image: "/assets/gallery/PMJ072548.webp",
+    aspect: "landscape",
     description:
-      "Crispy Punjabi-spiced fried fish fillets served with masala lachha onions and herb chutney in our dining room.",
-    instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
-  },
-  {
-    id: "gal-11",
-    title: "Hariyali Paneer Skewer",
-    category: "Dishes",
-    image: "/assets/gallery/PMJ06286.webp",
-    aspect: "portrait",
-    description:
-      "Cottage cheese marinated with crushed garden mint and coriander, served with spiced masala onion rings.",
-    instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
-  },
-  {
-    id: "gal-12",
-    title: "Chef's Finishing Touch: Chicken 65",
-    category: "Dishes",
-    image: "/assets/gallery/PMJ06319.webp",
-    aspect: "portrait",
-    description:
-      "Crisp spiced chicken tossed with curry leaves and garlic, finished tableside with a fresh squeeze of lime.",
+      "Tabletop presentation of tandoori legs, seekh kebabs, and fresh house chutneys for group dining.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
 ];
