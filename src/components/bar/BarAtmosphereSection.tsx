@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useRef } from "react";
+import React from "react";
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { imageBlurData } from "@/data/imageBlurData";
 
 interface AtmosphereFrame {
@@ -12,58 +11,51 @@ interface AtmosphereFrame {
   caption: string;
   image: string;
   alt: string;
-  aspectClass: string;
 }
 
 const ATMOSPHERE_FRAMES: AtmosphereFrame[] = [
   {
     id: "edison-canopy",
     scene: "01 • Overhead Glow",
-    title: "Slatted Timber & Hanging Edison Bulbs",
+    title: "Warm Canopy & Shelves",
     caption:
-      "Rows of warm suspended filament bulbs cast an intimate amber glow beneath the dark wood-slat ceiling.",
+      "Suspended filament bulbs reflect across backlit liquor shelving and the glowing -BAR- sign.",
     image: "/assets/bar/tandur-bar-lights.webp",
-    alt: "Warm Edison filament bulbs suspended beneath the dark slatted wood ceiling at Tandùr Craft Bar",
-    aspectClass: "aspect-[16/10]",
+    alt: "Warm amber lighting, suspended glassware rack, backlit shelves, and -BAR- glow inside Tandùr Craft Bar",
   },
   {
     id: "illuminated-shelves",
     scene: "02 • Behind the Bar",
-    title: "Handcrafted Beneath Glowing Shelves",
+    title: "Crafted Beneath the Shelves",
     caption:
-      "Our bartender crafts cocktails and classic spirit pours beneath illuminated timber shelves stocked with single malts, botanicals, and the warm -BAR- neon glow.",
+      "Cocktails and classic pours built beneath illuminated shelving stocked with single malts and botanicals.",
     image: "/assets/bar/tandur-bartender.webp",
     alt: "Tandùr Craft Bar bartender preparing a cocktail in front of illuminated liquor shelves and the -BAR- glow",
-    aspectClass: "aspect-[4/5]",
   },
   {
     id: "counter-seating",
     scene: "03 • Counter & Seating",
     title: "The Illuminated Counter & Lounge",
     caption:
-      "A sleek L-shaped counter outlined in warm LED light anchors draught pours and woven-cane lounge tables.",
+      "A sleek L-shaped counter outlined in golden LED light frames the bar and evening lounge seating.",
     image: "/assets/bar/tandur-bar-counter.webp",
-    alt: "Illuminated Tandùr Bar counter with neon -BAR- sign, Draft Beer tap glow, gold light strip, and lounge tables",
-    aspectClass: "aspect-[16/10]",
+    alt: "Tandùr Bar L-counter with golden LED trim, neon -BAR- sign, Edison ceiling, and illuminated bottle shelves",
+  },
+  {
+    id: "full-bar-stage",
+    scene: "04 • Full Bar Stage",
+    title: "Shaking Beneath the Amber Canopy",
+    caption:
+      "Four illuminated rows of global spirits set the backdrop as bespoke cocktails pour onto the counter.",
+    image: "/assets/bar/tandur-bar-crest-shelves.webp",
+    alt: "Bartender mixing cocktails beneath four backlit spirit tiers and -BAR- glow with cocktails served on the counter",
   },
 ];
 
 export const BarAtmosphereSection: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const prefersReducedMotion = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const parallaxSlow = useTransform(scrollYProgress, [0, 1], ["4%", "-4%"]);
-  const parallaxFast = useTransform(scrollYProgress, [0, 1], ["-3%", "5%"]);
-
   return (
     <section
       id="inside-the-bar"
-      ref={sectionRef}
       className="relative py-10 sm:py-14 bg-bar-espresso text-bar-parchment border-t border-bar-brass/20 overflow-hidden"
     >
       <div className="absolute inset-0 bar-ambiance-pattern opacity-80 pointer-events-none" aria-hidden="true" />
@@ -83,76 +75,41 @@ export const BarAtmosphereSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Architectural Walkthrough Grid using CSS scroll-driven view() progression + parallax */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          {/* Left Hero Detail: Illuminated Shelves & Chef Emblem */}
-          <motion.div
-            style={prefersReducedMotion ? undefined : { y: parallaxSlow }}
-            className="lg:col-span-6 bar-scroll-panel rounded-3xl overflow-hidden bg-bar-obsidian border border-bar-brass/25 shadow-2xl group"
-          >
-            <div className={`relative w-full ${ATMOSPHERE_FRAMES[1].aspectClass} overflow-hidden`}>
-              <Image
-                src={ATMOSPHERE_FRAMES[1].image}
-                alt={ATMOSPHERE_FRAMES[1].alt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                placeholder={imageBlurData[ATMOSPHERE_FRAMES[1].image] ? "blur" : "empty"}
-                blurDataURL={imageBlurData[ATMOSPHERE_FRAMES[1].image]}
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-bar-obsidian via-bar-obsidian/15 to-transparent" />
-            </div>
+        {/* Full-Frame Portrait Architectural Grid (Native Aspect Ratio, High Quality, Zero Zoom) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+          {ATMOSPHERE_FRAMES.map((item) => (
+            <article
+              key={item.id}
+              className="rounded-3xl overflow-hidden bg-bar-obsidian border border-bar-brass/25 shadow-xl flex flex-col"
+            >
+              <div className="relative w-full aspect-[2/3] bg-bar-obsidian overflow-hidden">
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  fill
+                  quality={95}
+                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 310px"
+                  placeholder={imageBlurData[item.image] ? "blur" : "empty"}
+                  blurDataURL={imageBlurData[item.image]}
+                  className="object-contain"
+                />
+              </div>
 
-            <div className="p-6 sm:p-8 border-t border-bar-brass/20">
-              <span className="text-[10px] uppercase tracking-widestPlus text-bar-amber font-semibold block mb-1.5">
-                {ATMOSPHERE_FRAMES[1].scene}
-              </span>
-              <h3 className="font-serif text-2xl sm:text-3xl text-bar-parchment mb-2">
-                {ATMOSPHERE_FRAMES[1].title}
-              </h3>
-              <p className="text-xs sm:text-sm text-bar-muted font-light leading-relaxed">
-                {ATMOSPHERE_FRAMES[1].caption}
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Right Stacked Pair: Timber Lights + Counter & Seating */}
-          <motion.div
-            style={prefersReducedMotion ? undefined : { y: parallaxFast }}
-            className="lg:col-span-6 space-y-6 lg:space-y-8"
-          >
-            {[ATMOSPHERE_FRAMES[0], ATMOSPHERE_FRAMES[2]].map((item) => (
-              <article
-                key={item.id}
-                className="bar-scroll-panel rounded-3xl overflow-hidden bg-bar-mahogany border border-bar-brass/25 shadow-xl group"
-              >
-                <div className={`relative w-full ${item.aspectClass} overflow-hidden`}>
-                  <Image
-                    src={item.image}
-                    alt={item.alt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    placeholder={imageBlurData[item.image] ? "blur" : "empty"}
-                    blurDataURL={imageBlurData[item.image]}
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-bar-obsidian/90 via-bar-obsidian/20 to-transparent" />
-                </div>
-
-                <div className="p-5 sm:p-6 border-t border-bar-brass/15">
+              <div className="p-5 border-t border-bar-brass/15 flex-1 flex flex-col justify-between">
+                <div>
                   <span className="text-[10px] uppercase tracking-widestPlus text-bar-amber font-semibold block mb-1">
                     {item.scene}
                   </span>
-                  <h3 className="font-serif text-xl sm:text-2xl text-bar-parchment mb-1.5">
+                  <h3 className="font-serif text-xl text-bar-parchment mb-1.5">
                     {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-bar-muted font-light leading-relaxed">
+                  <p className="text-xs text-bar-muted font-light leading-relaxed">
                     {item.caption}
                   </p>
                 </div>
-              </article>
-            ))}
-          </motion.div>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

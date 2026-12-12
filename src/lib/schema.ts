@@ -138,8 +138,10 @@ export function generateBarPageSchema() {
       `${baseUrl}/assets/bar/tandur-bartender.webp`,
       `${baseUrl}/assets/bar/royal-smoke-old-fashioned.webp`,
       `${baseUrl}/assets/bar/bombay-mango-margarita.webp`,
+      `${baseUrl}/assets/bar/rose-silk-martini.webp`,
+      `${baseUrl}/assets/bar/velvet-pistachio-martini.webp`,
       `${baseUrl}/assets/bar/tandur-bar-counter.webp`,
-      `${baseUrl}/assets/gallery/mocktail_1.webp`,
+      `${baseUrl}/assets/bar/smoked-rose-martini.webp`,
     ],
     address: {
       "@type": "PostalAddress",

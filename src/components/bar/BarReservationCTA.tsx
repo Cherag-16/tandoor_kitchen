@@ -18,25 +18,35 @@ export const BarReservationCTA: React.FC = () => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="rounded-3xl overflow-hidden bg-bar-espresso border border-bar-brass/30 shadow-2xl grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          {/* Authentic Lounge & Counter Photograph */}
-          <div className="lg:col-span-7 relative min-h-[280px] sm:min-h-[360px] overflow-hidden">
-            <Image
-              src="/assets/bar/tandur-bar-counter.webp"
-              alt="Tandùr Craft Bar illuminated counter and warm evening lounge seating"
-              fill
-              sizes="(max-width: 1024px) 100vw, 720px"
-              placeholder={imageBlurData["/assets/bar/tandur-bar-counter.webp"] ? "blur" : "empty"}
-              blurDataURL={imageBlurData["/assets/bar/tandur-bar-counter.webp"]}
-              className="object-cover"
-            />
-            <div
-              className="hidden lg:block absolute inset-y-0 right-0 w-36 bg-gradient-to-l from-bar-espresso to-transparent"
-              aria-hidden="true"
-            />
-            <div
-              className="lg:hidden absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-bar-espresso to-transparent"
-              aria-hidden="true"
-            />
+          {/* Dual Full-Frame Lounge Visuals: PMJ02156 Illuminated Bar + PMJ07284 Happy Hour & Bar Menu */}
+          <div className="lg:col-span-7 p-4 sm:p-6 bg-bar-obsidian/45 border-b lg:border-b-0 lg:border-r border-bar-brass/20 flex items-center">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+              <div className="relative aspect-[2/3] rounded-2xl overflow-hidden border border-bar-brass/25 bg-bar-obsidian shadow-xl">
+                <Image
+                  src="/assets/bar/tandur-bar-crest-shelves.webp"
+                  alt="Tandùr Craft Bar bartender beneath glowing bottle shelves and -BAR- neon with signature cocktails on the counter"
+                  fill
+                  quality={95}
+                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 340px"
+                  placeholder={imageBlurData["/assets/bar/tandur-bar-crest-shelves.webp"] ? "blur" : "empty"}
+                  blurDataURL={imageBlurData["/assets/bar/tandur-bar-crest-shelves.webp"]}
+                  className="object-contain"
+                />
+              </div>
+
+              <div className="relative aspect-[2/3] rounded-2xl overflow-hidden border border-bar-brass/25 bg-bar-obsidian shadow-xl">
+                <Image
+                  src="/assets/bar/bar-menu-rocks-tent.webp"
+                  alt="Tandùr Kitchen & Bar Happy Hour tabletop tent and Bar Menu paired with a crystal whiskey rocks cocktail"
+                  fill
+                  quality={95}
+                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 340px"
+                  placeholder={imageBlurData["/assets/bar/bar-menu-rocks-tent.webp"] ? "blur" : "empty"}
+                  blurDataURL={imageBlurData["/assets/bar/bar-menu-rocks-tent.webp"]}
+                  className="object-contain"
+                />
+              </div>
+            </div>
           </div>
 
           {/* Reservation CTA Panel */}

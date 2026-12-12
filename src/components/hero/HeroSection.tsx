@@ -66,13 +66,15 @@ const HERO_SLIDES = [
     title: "Botanical Cocktails & Spirits",
     caption: "Smoked bourbon infusions, masala sours & evening pours",
   },
-];
+] as const;
 
 const ROTATE_INTERVAL_MS = 2000;
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenReservation }) => {
   const { openReservation } = useBooking();
-  const [slideIndex, setSlideIndex] = useState(0);
+  const [current, setCurrent] = useState(0);
+  const [previous, setPrevious] = useState<number | null>(null);
+  const [hasMounted, setHasMounted] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [statusMessage, setStatusMessage] = useState("");
 
@@ -81,20 +83,29 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenReservation }) =
     const update = () => setReducedMotion(mq.matches);
     update();
     mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
+
+    const rafId = window.requestAnimationFrame(() => setHasMounted(true));
+    return () => {
+      mq.removeEventListener("change", update);
+      window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
+  // Advance dynamically through all 5 hero dishes every 2 seconds across all devices
   useEffect(() => {
-    if (reducedMotion) return;
-    const timer = window.setInterval(() => {
-      setSlideIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    const timer = window.setTimeout(() => {
+      setPrevious(current);
+      setCurrent((current + 1) % HERO_SLIDES.length);
     }, ROTATE_INTERVAL_MS);
-    return () => window.clearInterval(timer);
-  }, [reducedMotion]);
+    return () => window.clearTimeout(timer);
+  }, [current]);
 
   const goToSlide = (nextIdx: number) => {
     const wrapped = (nextIdx + HERO_SLIDES.length) % HERO_SLIDES.length;
-    setSlideIndex(wrapped);
+    if (wrapped !== current) {
+      setPrevious(current);
+      setCurrent(wrapped);
+    }
     setStatusMessage(
       `Slide ${wrapped + 1} of ${HERO_SLIDES.length}: ${HERO_SLIDES[wrapped].title}`
     );
@@ -105,7 +116,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenReservation }) =
     else openReservation("kitchen");
   };
 
-  const activeSlide = HERO_SLIDES[slideIndex];
+  const activeSlide = HERO_SLIDES[current];
 
   return (
     <section className="relative flex items-center justify-center pt-24 sm:pt-28 pb-8 sm:pb-10 lg:pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden bg-cream-100 rattan-pattern">
@@ -213,107 +224,141 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenReservation }) =
               role="region"
               aria-roledescription="carousel"
               aria-label="Featured dishes and Craft Bar showcase"
-              className="relative w-full aspect-[5/6] rounded-t-full rounded-b-3xl overflow-hidden border-4 border-terracotta-500/25 shadow-2xl bg-cream-200 group"
+              className="relative z-10 w-full aspect-[5/6] rounded-t-full rounded-b-3xl overflow-hidden border-4 border-terracotta-500/25 shadow-2xl bg-espresso-950 group"
             >
-            {HERO_SLIDES.map((slide, idx) => {
-              const isActive = idx === slideIndex;
-              const isNext = idx === (slideIndex + 1) % HERO_SLIDES.length;
-              return (
-                <div
-                  key={slide.src}
-                  role="group"
-                  aria-roledescription="slide"
-                  aria-label={`${idx + 1} of ${HERO_SLIDES.length}: ${slide.title}`}
-                  aria-hidden={!isActive}
-                  className={`absolute inset-0 transition-all duration-500 ease-out ${isActive
-                    ? "opacity-100 scale-100 z-10"
-                    : "opacity-0 scale-105 z-0 pointer-events-none"
-                    }`}
-                >
-                  <Image
-                    src={slide.src}
-                    alt={slide.alt}
-                    fill
-                    priority={idx === 0}
-                    fetchPriority={idx === 0 ? "high" : "low"}
-                    loading={idx === 0 || isNext ? "eager" : "lazy"}
-                    sizes="(max-width: 1024px) 100vw, 448px"
-                    placeholder={imageBlurData[slide.src] ? "blur" : "empty"}
-                    blurDataURL={imageBlurData[slide.src]}
-                    className="object-cover"
-                  />
-                </div>
-              );
-            })}
+              {HERO_SLIDES.map((slide, idx) => {
+                const isActive = idx === current;
+                const isPrevious = idx === previous && idx !== current;
+                const shouldZoom =
+                  !reducedMotion &&
+                  ((isActive && (hasMounted || idx > 0)) || isPrevious);
 
-            <div className="absolute inset-0 z-20 bg-gradient-to-t from-espresso-950/85 via-espresso-950/15 to-black/10 pointer-events-none" />
+                // Keep outgoing slide solid underneath incoming slide so crossfades never dip in brightness
+                const layerOpacity = isActive || isPrevious ? 1 : 0;
+                const layerZIndex = isActive ? 20 : isPrevious ? 10 : 0;
 
-            {/* Previous / Next slide controls */}
-            <button
-              type="button"
-              onClick={() => goToSlide(slideIndex - 1)}
-              aria-label="Previous featured dish"
-              className="absolute left-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-espresso-950/55 hover:bg-espresso-950/85 text-white flex items-center justify-center border border-white/20 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity touch-manipulation"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => goToSlide(slideIndex + 1)}
-              aria-label="Next featured dish"
-              className="absolute right-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-espresso-950/55 hover:bg-espresso-950/85 text-white flex items-center justify-center border border-white/20 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity touch-manipulation"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-
-            <div className="absolute bottom-7 sm:bottom-8 left-4 right-4 z-30 text-center text-white">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeSlide.src}
-                  initial={reducedMotion ? false : { opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reducedMotion ? undefined : { opacity: 0, y: -4 }}
-                  transition={{ duration: 0.25 }}
-                >
-                  <span className="text-[10px] uppercase tracking-luxury text-spice-300 font-semibold block mb-1">
-                    {activeSlide.eyebrow}
-                  </span>
-                  <h2 className="font-serif text-2xl text-white font-normal mb-1">
-                    {activeSlide.title}
-                  </h2>
-                  <p className="text-xs text-cream-200 font-light italic">
-                    {activeSlide.caption}
-                  </p>
-                </motion.div>
-              </AnimatePresence>
-
-              {/* Slide Markers */}
-              <nav
-                aria-label="Choose featured dish photo"
-                className="flex items-center justify-center gap-1.5 mt-3"
-              >
-                {HERO_SLIDES.map((s, idx) => {
-                  const selected = idx === slideIndex;
-                  return (
-                    <button
-                      key={s.src}
-                      type="button"
-                      onClick={() => goToSlide(idx)}
-                      aria-label={`View slide ${idx + 1}: ${s.title}`}
-                      aria-current={selected ? "true" : undefined}
-                      className="p-1.5 cursor-pointer touch-manipulation"
+                return (
+                  <div
+                    key={slide.src}
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label={`${idx + 1} of ${HERO_SLIDES.length}: ${slide.title}`}
+                    aria-hidden={!isActive}
+                    className={`hero-dissolve absolute inset-0 ${isActive ? "" : "pointer-events-none"}`}
+                    style={{
+                      opacity: layerOpacity,
+                      zIndex: layerZIndex,
+                      transitionProperty: "opacity",
+                      transitionDuration: "750ms",
+                      transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+                    }}
+                  >
+                    <div
+                      className={`relative w-full h-full transition-transform ease-out ${shouldZoom ? "scale-[1.045]" : "scale-100"}`}
+                      style={{ transitionDuration: reducedMotion ? "0ms" : `${ROTATE_INTERVAL_MS}ms` }}
                     >
-                      <span
-                        className={`block h-1.5 rounded-full transition-all duration-300 ${selected
-                          ? "w-6 bg-spice-300"
-                          : "w-2 bg-white/50 hover:bg-white/80"
-                          }`}
+                      <Image
+                        src={slide.src}
+                        alt={slide.alt}
+                        fill
+                        priority={idx === 0}
+                        fetchPriority={idx === 0 ? "high" : "auto"}
+                        loading="eager"
+                        sizes="(max-width: 1024px) 100vw, 448px"
+                        placeholder={imageBlurData[slide.src] ? "blur" : "empty"}
+                        blurDataURL={imageBlurData[slide.src]}
+                        className="object-cover"
                       />
-                    </button>
-                  );
-                })}
-              </nav>
-            </div>
+                    </div>
+                  </div>
+                );
+              })}
+
+              <div className="absolute inset-0 z-30 bg-gradient-to-t from-espresso-950/90 via-espresso-950/20 to-black/10 pointer-events-none" />
+
+              {/* Previous / Next slide controls */}
+              <button
+                type="button"
+                onClick={() => goToSlide(current - 1)}
+                aria-label="Previous featured dish"
+                className="absolute left-3 top-1/2 -translate-y-1/2 z-40 w-9 h-9 rounded-full bg-espresso-950/60 hover:bg-espresso-950/85 text-white flex items-center justify-center border border-white/25 opacity-75 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity touch-manipulation"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => goToSlide(current + 1)}
+                aria-label="Next featured dish"
+                className="absolute right-3 top-1/2 -translate-y-1/2 z-40 w-9 h-9 rounded-full bg-espresso-950/60 hover:bg-espresso-950/85 text-white flex items-center justify-center border border-white/25 opacity-75 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity touch-manipulation"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+
+              <div className="absolute bottom-7 sm:bottom-8 left-4 right-4 z-40 text-center text-white">
+                <div className="relative min-h-[76px] flex flex-col justify-end overflow-hidden">
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    <motion.div
+                      key={activeSlide.src}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <span className="text-[10px] uppercase tracking-luxury text-spice-300 font-semibold block mb-1">
+                        {activeSlide.eyebrow}
+                      </span>
+                      <h2 className="font-serif text-2xl text-white font-normal mb-1">
+                        {activeSlide.title}
+                      </h2>
+                      <p className="text-xs text-cream-200 font-light italic">
+                        {activeSlide.caption}
+                      </p>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+
+                {/* Slide Markers + 2-second dynamic progress indicator */}
+                <div className="flex items-center justify-center gap-2 mt-3">
+                  <nav
+                    aria-label="Choose featured dish photo"
+                    className="flex items-center justify-center gap-1"
+                  >
+                    {HERO_SLIDES.map((s, idx) => {
+                      const selected = idx === current;
+                      return (
+                        <button
+                          key={s.src}
+                          type="button"
+                          onClick={() => goToSlide(idx)}
+                          aria-label={`View slide ${idx + 1}: ${s.title}`}
+                          aria-current={selected ? "true" : undefined}
+                          className="p-1.5 cursor-pointer touch-manipulation"
+                        >
+                          <span
+                            className={`relative block h-1.5 rounded-full overflow-hidden transition-all duration-300 ${selected
+                              ? "w-8 bg-white/30"
+                              : "w-2 bg-white/45 hover:bg-white/75"
+                              }`}
+                          >
+                            {selected && (
+                              <motion.span
+                                key={`progress-${current}`}
+                                initial={{ scaleX: 0 }}
+                                animate={{ scaleX: 1 }}
+                                transition={{ duration: ROTATE_INTERVAL_MS / 1000, ease: "linear" }}
+                                className="block w-full h-full bg-spice-300 origin-left rounded-full"
+                              />
+                            )}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </nav>
+                  <span className="text-[10px] font-semibold tracking-wider text-cream-200/85 tabular-nums pl-1">
+                    {`${String(current + 1).padStart(2, "0")} / ${String(HERO_SLIDES.length).padStart(2, "0")}`}
+                  </span>
+                </div>
+              </div>
 
               <p className="sr-only" role="status" aria-live="polite">
                 {statusMessage}

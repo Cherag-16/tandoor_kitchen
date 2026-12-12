@@ -111,8 +111,8 @@ export const BarMenuExperience: React.FC = () => {
               aria-selected={activeCategory === "all"}
               onClick={() => setActiveCategory("all")}
               className={`px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-all ${activeCategory === "all"
-                  ? "bg-bar-amber text-bar-obsidian shadow-sm"
-                  : "bg-bar-espresso text-bar-muted border border-bar-brass/25 hover:text-bar-parchment"
+                ? "bg-bar-amber text-bar-obsidian shadow-sm"
+                : "bg-bar-espresso text-bar-muted border border-bar-brass/25 hover:text-bar-parchment"
                 }`}
             >
               All Pourings ({items.length})
@@ -126,8 +126,8 @@ export const BarMenuExperience: React.FC = () => {
                 aria-selected={activeCategory === cat.id}
                 onClick={() => setActiveCategory(cat.id)}
                 className={`px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-all ${activeCategory === cat.id
-                    ? "bg-bar-amber text-bar-obsidian shadow-sm"
-                    : "bg-bar-espresso text-bar-muted border border-bar-brass/25 hover:text-bar-parchment"
+                  ? "bg-bar-amber text-bar-obsidian shadow-sm"
+                  : "bg-bar-espresso text-bar-muted border border-bar-brass/25 hover:text-bar-parchment"
                   }`}
               >
                 {cat.label}
@@ -184,11 +184,10 @@ export const BarMenuExperience: React.FC = () => {
                 type="button"
                 aria-pressed={quickFilter === f.id}
                 onClick={() => setQuickFilter(f.id)}
-                className={`px-3 py-1 rounded-full text-[11px] font-medium transition-colors ${
-                  quickFilter === f.id
-                    ? "bg-bar-mahogany text-bar-amber border border-bar-amber/50"
-                    : "text-bar-muted hover:text-bar-parchment border border-transparent"
-                }`}
+                className={`px-3 py-1 rounded-full text-[11px] font-medium transition-colors ${quickFilter === f.id
+                  ? "bg-bar-mahogany text-bar-amber border border-bar-amber/50"
+                  : "text-bar-muted hover:text-bar-parchment border border-transparent"
+                  }`}
               >
                 {f.label}
               </button>

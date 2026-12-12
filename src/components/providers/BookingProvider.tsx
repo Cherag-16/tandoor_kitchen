@@ -20,8 +20,8 @@ interface BookingContextValue {
 }
 
 const BookingContext = createContext<BookingContextValue>({
-  openReservation: () => {},
-  openPrivateEvent: () => {},
+  openReservation: () => { },
+  openPrivateEvent: () => { },
 });
 
 export function useBooking() {

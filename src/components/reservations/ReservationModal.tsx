@@ -134,14 +134,14 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
     );
     const body = encodeURIComponent(
       `Hello tandùr Team,\n\nI would like to request a reservation:\n\n` +
-        `Experience: ${area}\n` +
-        `Seating: ${v.seatingPreference}\n` +
-        `Date & Time: ${v.date} at ${v.time}\n` +
-        `Party Size: ${v.partySize}\n` +
-        `Name: ${v.name || "-"}\n` +
-        `Phone: ${v.phone || "-"}\n` +
-        `Email: ${v.email || "-"}\n` +
-        `Requests: ${v.specialRequests || "None"}\n`
+      `Experience: ${area}\n` +
+      `Seating: ${v.seatingPreference}\n` +
+      `Date & Time: ${v.date} at ${v.time}\n` +
+      `Party Size: ${v.partySize}\n` +
+      `Name: ${v.name || "-"}\n` +
+      `Phone: ${v.phone || "-"}\n` +
+      `Email: ${v.email || "-"}\n` +
+      `Requests: ${v.specialRequests || "None"}\n`
     );
     return `mailto:${restaurantInfo.email}?subject=${subject}&body=${body}`;
   };
@@ -164,16 +164,16 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
           exit={{ opacity: 0, scale: 0.96, y: 16 }}
           transition={{ duration: 0.25 }}
           className={`relative max-w-lg w-full rounded-3xl overflow-hidden shadow-2xl border z-10 p-6 sm:p-8 max-h-[92vh] overflow-y-auto ${isBar
-              ? "bg-bar-espresso border-bar-brass/30 text-bar-parchment"
-              : "bg-cream-50 border-cream-300 text-espresso-900"
+            ? "bg-bar-espresso border-bar-brass/30 text-bar-parchment"
+            : "bg-cream-50 border-cream-300 text-espresso-900"
             }`}
         >
           <button
             type="button"
             onClick={handleClose}
             className={`absolute top-5 right-5 w-9 h-9 rounded-full flex items-center justify-center transition-colors ${isBar
-                ? "bg-white/10 hover:bg-white/20 text-bar-parchment"
-                : "bg-cream-200 hover:bg-cream-300 text-espresso-900"
+              ? "bg-white/10 hover:bg-white/20 text-bar-parchment"
+              : "bg-cream-200 hover:bg-cream-300 text-espresso-900"
               }`}
             aria-label="Close reservation dialog"
           >
@@ -206,16 +206,16 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
               {/* Kitchen vs Bar Experience Switcher */}
               <div
                 className={`grid grid-cols-2 gap-1.5 p-1 rounded-full mb-5 border ${isBar
-                    ? "bg-bar-obsidian border-bar-brass/25"
-                    : "bg-cream-200/70 border-cream-300"
+                  ? "bg-bar-obsidian border-bar-brass/25"
+                  : "bg-cream-200/70 border-cream-300"
                   }`}
               >
                 <button
                   type="button"
                   onClick={() => switchExperience("kitchen")}
                   className={`flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-semibold transition-all ${!isBar
-                      ? "bg-terracotta-600 text-white shadow-sm"
-                      : "text-bar-muted hover:text-white"
+                    ? "bg-terracotta-600 text-white shadow-sm"
+                    : "text-bar-muted hover:text-white"
                     }`}
                 >
                   <UtensilsCrossed className="w-3.5 h-3.5" />
@@ -225,8 +225,8 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                   type="button"
                   onClick={() => switchExperience("bar")}
                   className={`flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-semibold transition-all ${isBar
-                      ? "bg-bar-brass text-bar-obsidian shadow-sm"
-                      : "text-espresso-700 hover:text-espresso-900"
+                    ? "bg-bar-brass text-bar-obsidian shadow-sm"
+                    : "text-espresso-700 hover:text-espresso-900"
                     }`}
                 >
                   <Wine className="w-3.5 h-3.5" />
@@ -277,8 +277,8 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                       min={today}
                       {...register("date")}
                       className={`w-full px-3 py-2.5 rounded-xl border text-xs ${isBar
-                          ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
-                          : "bg-white border-cream-300 text-espresso-900"
+                        ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
+                        : "bg-white border-cream-300 text-espresso-900"
                         }`}
                     />
                     {errors.date && (
@@ -293,8 +293,8 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                     <select
                       {...register("time")}
                       className={`w-full px-3 py-2.5 rounded-xl border text-xs ${isBar
-                          ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
-                          : "bg-white border-cream-300 text-espresso-900"
+                        ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
+                        : "bg-white border-cream-300 text-espresso-900"
                         }`}
                     >
                       {TIME_SLOTS.map((slot) => (
@@ -317,8 +317,8 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                       max={24}
                       {...register("partySize")}
                       className={`w-full px-3 py-2.5 rounded-xl border text-xs ${isBar
-                          ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
-                          : "bg-white border-cream-300 text-espresso-900"
+                        ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
+                        : "bg-white border-cream-300 text-espresso-900"
                         }`}
                     />
                     {errors.partySize && (
@@ -333,8 +333,8 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                     <select
                       {...register("seatingPreference")}
                       className={`w-full px-3 py-2.5 rounded-xl border text-xs ${isBar
-                          ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
-                          : "bg-white border-cream-300 text-espresso-900"
+                        ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
+                        : "bg-white border-cream-300 text-espresso-900"
                         }`}
                     >
                       {!isBar ? (
@@ -362,8 +362,8 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                     placeholder="Your Full Name"
                     {...register("name")}
                     className={`w-full px-3.5 py-2.5 rounded-xl border text-xs ${isBar
-                        ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
-                        : "bg-white border-cream-300 text-espresso-900"
+                      ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
+                      : "bg-white border-cream-300 text-espresso-900"
                       }`}
                   />
                   {errors.name && (
@@ -381,8 +381,8 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                       placeholder="905-555-0199"
                       {...register("phone")}
                       className={`w-full px-3.5 py-2.5 rounded-xl border text-xs ${isBar
-                          ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
-                          : "bg-white border-cream-300 text-espresso-900"
+                        ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
+                        : "bg-white border-cream-300 text-espresso-900"
                         }`}
                     />
                     {errors.phone && (
@@ -399,8 +399,8 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                       placeholder="you@example.com"
                       {...register("email")}
                       className={`w-full px-3.5 py-2.5 rounded-xl border text-xs ${isBar
-                          ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
-                          : "bg-white border-cream-300 text-espresso-900"
+                        ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
+                        : "bg-white border-cream-300 text-espresso-900"
                         }`}
                     />
                     {errors.email && (
@@ -418,8 +418,8 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                     placeholder="Celebration notes, nut-free or gluten-free dietary preferences..."
                     {...register("specialRequests")}
                     className={`w-full px-3.5 py-2 rounded-xl border text-xs resize-none ${isBar
-                        ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
-                        : "bg-white border-cream-300 text-espresso-900"
+                      ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
+                      : "bg-white border-cream-300 text-espresso-900"
                       }`}
                   />
                 </div>
@@ -428,8 +428,8 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                   type="submit"
                   disabled={isSubmitting}
                   className={`w-full py-3 rounded-full text-xs uppercase tracking-luxury font-semibold transition-all disabled:opacity-60 ${isBar
-                      ? "bg-bar-brass hover:bg-bar-amber text-bar-obsidian"
-                      : "bg-terracotta-600 hover:bg-terracotta-700 text-white"
+                    ? "bg-bar-brass hover:bg-bar-amber text-bar-obsidian"
+                    : "bg-terracotta-600 hover:bg-terracotta-700 text-white"
                     }`}
                 >
                   {isSubmitting ? "Submitting Request..." : "Submit Reservation Request"}
@@ -461,8 +461,8 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
 
               <div
                 className={`p-4 rounded-2xl border text-left text-xs space-y-1.5 mb-5 max-w-sm mx-auto ${isBar
-                    ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
-                    : "bg-cream-100 border-cream-300 text-espresso-800"
+                  ? "bg-bar-obsidian border-bar-brass/25 text-bar-parchment"
+                  : "bg-cream-100 border-cream-300 text-espresso-800"
                   }`}
               >
                 <p>
@@ -489,8 +489,8 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                 type="button"
                 onClick={handleClose}
                 className={`px-6 py-2.5 rounded-full text-xs uppercase tracking-luxury font-semibold ${isBar
-                    ? "bg-bar-brass text-bar-obsidian"
-                    : "bg-espresso-900 text-white"
+                  ? "bg-bar-brass text-bar-obsidian"
+                  : "bg-espresso-900 text-white"
                   }`}
               >
                 Done

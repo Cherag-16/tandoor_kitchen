@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform, MotionValue } from "framer-motion";
+import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
 import { ArrowRight, Sparkles, Wine } from "lucide-react";
 import { barMenuItems, MenuItem } from "@/data/menuData";
 import { imageBlurData } from "@/data/imageBlurData";
@@ -32,9 +32,14 @@ const SPOTLIGHT_CONFIG: Array<{
     accentLabel: "Mango & Chili Tajin Rim",
   },
   {
-    id: "mocktail-masala-guava",
+    id: "cocktail-rose-silk",
     moodBg: "radial-gradient(ellipse 70% 60% at 62% 48%, rgba(190, 92, 58, 0.24), transparent 70%)",
-    accentLabel: "Zero-Proof Spiced Spritz",
+    accentLabel: "Rose Petal & Lychee Coupe",
+  },
+  {
+    id: "cocktail-velvet-pistachio",
+    moodBg: "radial-gradient(ellipse 70% 60% at 62% 48%, rgba(184, 138, 70, 0.22), transparent 70%)",
+    accentLabel: "Espresso & Pistachio Velvet",
   },
 ];
 
@@ -266,7 +271,7 @@ function DesktopScrollShowcase({
   };
 
   return (
-    <div ref={containerRef} className="relative h-[260vh] bg-bar-obsidian">
+    <div ref={containerRef} className="relative h-[280vh] bg-bar-obsidian">
       <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pt-24 pb-8">
         {/* Top bar indicator */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-20 flex items-center justify-between">
@@ -332,7 +337,6 @@ function DesktopScrollShowcase({
 }
 
 export const BarDrinkShowcase: React.FC = () => {
-  const prefersReducedMotion = useReducedMotion();
   const [useCompactView, setUseCompactView] = useState(true);
   const [selectedDrink, setSelectedDrink] = useState<MenuItem | null>(null);
 
@@ -352,14 +356,19 @@ export const BarDrinkShowcase: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const checkViewport = () => {
       const compactViewport = window.innerWidth < 1024 || window.innerHeight < 640;
-      setUseCompactView(compactViewport || Boolean(prefersReducedMotion));
+      setUseCompactView(compactViewport || mq.matches);
     };
     checkViewport();
     window.addEventListener("resize", checkViewport);
-    return () => window.removeEventListener("resize", checkViewport);
-  }, [prefersReducedMotion]);
+    mq.addEventListener("change", checkViewport);
+    return () => {
+      window.removeEventListener("resize", checkViewport);
+      mq.removeEventListener("change", checkViewport);
+    };
+  }, []);
 
   if (slides.length === 0) return null;
 

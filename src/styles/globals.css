@@ -176,7 +176,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
+  *:not(.hero-dissolve),
   ::before,
   ::after {
     animation-duration: 0.01ms !important;

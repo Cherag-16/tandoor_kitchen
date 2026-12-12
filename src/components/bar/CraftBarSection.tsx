@@ -59,7 +59,7 @@ export const CraftBarSection: React.FC<CraftBarSectionProps> = ({
               sizes="(max-width: 1024px) 100vw, 600px"
               placeholder={imageBlurData["/assets/bar/tandur-bar-interior.webp"] ? "blur" : "empty"}
               blurDataURL={imageBlurData["/assets/bar/tandur-bar-interior.webp"]}
-              className="object-cover"
+              className="object-cover object-[center_45%]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-bar-obsidian/80 via-transparent to-bar-obsidian/25 pointer-events-none" />
             <div className="absolute top-4 left-4 pointer-events-none">
@@ -78,17 +78,17 @@ export const CraftBarSection: React.FC<CraftBarSectionProps> = ({
             <div className="grid grid-cols-2 gap-4">
               <div className="rounded-2xl overflow-hidden relative aspect-[4/5] border border-bar-brass/25">
                 <Image
-                  src="/assets/gallery/mocktail_1.webp"
-                  alt="Artisanal botanical mocktail with lime garnish at Tandùr"
+                  src="/assets/bar/smoked-rose-martini.webp"
+                  alt="Smoked Rose Martini crowned with aromatic vapor beneath the -BAR- glow at Tandùr"
                   fill
                   sizes="(max-width: 1024px) 50vw, 320px"
-                  placeholder={imageBlurData["/assets/gallery/mocktail_1.webp"] ? "blur" : "empty"}
-                  blurDataURL={imageBlurData["/assets/gallery/mocktail_1.webp"]}
+                  placeholder={imageBlurData["/assets/bar/smoked-rose-martini.webp"] ? "blur" : "empty"}
+                  blurDataURL={imageBlurData["/assets/bar/smoked-rose-martini.webp"]}
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-bar-obsidian/80 via-transparent to-transparent" />
                 <span className="absolute bottom-3 left-3 text-xs font-serif text-bar-parchment">
-                  Botanical Highballs
+                  Smoked Craft Martinis
                 </span>
               </div>
 

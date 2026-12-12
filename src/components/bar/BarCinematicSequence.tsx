@@ -3,13 +3,12 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight, Sparkles, Wine } from "lucide-react";
 import { barMenuItems } from "@/data/menuData";
 import { imageBlurData } from "@/data/imageBlurData";
 
 export const BarCinematicSequence: React.FC = () => {
-  const prefersReducedMotion = useReducedMotion();
   const cocktailCount = barMenuItems.filter((i) => i.category === "cocktails").length;
   const mocktailCount = barMenuItems.filter((i) => i.category === "mocktails").length;
   const spiritCount = barMenuItems.filter((i) => i.category === "spirits").length;
@@ -21,7 +20,7 @@ export const BarCinematicSequence: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Editorial Copy Column */}
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6 }}
@@ -84,7 +83,7 @@ export const BarCinematicSequence: React.FC = () => {
           {/* Visual Editorial Pair — Authentic Bar Environment & Real Verified Drinks */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 items-stretch">
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.6 }}
@@ -92,12 +91,12 @@ export const BarCinematicSequence: React.FC = () => {
             >
               <div className="relative aspect-[3/4] w-full overflow-hidden">
                 <Image
-                  src="/assets/bar/tandur-bartender-pour.webp"
-                  alt="Tandùr bartender finishing a chili-rimmed mango margarita in front of the glowing bar shelves"
+                  src="/assets/bar/mango-chili-tajin-pour.webp"
+                  alt="Tandùr bartender finishing a chili-Tajin rimmed Bombay Mango Margarita at the Craft Bar counter"
                   fill
                   sizes="(max-width: 640px) 100vw, 350px"
-                  placeholder={imageBlurData["/assets/bar/tandur-bartender-pour.webp"] ? "blur" : "empty"}
-                  blurDataURL={imageBlurData["/assets/bar/tandur-bartender-pour.webp"]}
+                  placeholder={imageBlurData["/assets/bar/mango-chili-tajin-pour.webp"] ? "blur" : "empty"}
+                  blurDataURL={imageBlurData["/assets/bar/mango-chili-tajin-pour.webp"]}
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-bar-obsidian/85 via-transparent to-transparent" />
@@ -113,7 +112,7 @@ export const BarCinematicSequence: React.FC = () => {
             </motion.div>
 
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.6, delay: 0.1 }}
