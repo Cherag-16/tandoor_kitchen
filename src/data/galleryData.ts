@@ -12,7 +12,7 @@ export interface GalleryItem {
 
 export const galleryItems: GalleryItem[] = [
   // ========================
-  // DISHES (4 signature dishes: Sizzling Tikka, Speciality Kulcha, Dum Biryani, Flavourful Curry)
+  // DISHES (4 signature dishes: Sizzling Tikka, Speciality Kulcha, Dum Biryani, Flavourful Curries)
   // ========================
   {
     id: "gal-dish-1",
@@ -46,7 +46,7 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "gal-dish-4",
-    title: "Flavourful Curry",
+    title: "Flavourful Curries",
     category: "Dishes",
     image: "/assets/dishes/mains/PMJ05934.webp",
     aspect: "portrait",

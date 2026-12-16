@@ -220,7 +220,7 @@ export const BarMenuExperience: React.FC = () => {
         <div className="space-y-8 sm:space-y-10">
           {groupedSections.map(({ meta, items: secItems }) => {
             const subNames = Array.from(new Set(secItems.map((i) => i.subcategory || "")));
-            const isCardRich = meta.id === "cocktails" || meta.id === "mocktails";
+            const isBottleSection = meta.id === "spirits" || meta.id === "beer-wine";
 
             return (
               <section key={meta.id} id={`bar-course-${meta.id}`} className="scroll-mt-36">
@@ -250,122 +250,110 @@ export const BarMenuExperience: React.FC = () => {
                           </h3>
                         )}
 
-                        {isCardRich ? (
-                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                            {subItems.map((item) => {
-                              const blur = item.image ? imageBlurData[item.image] : undefined;
-                              return (
-                                <button
-                                  type="button"
-                                  key={item.id}
-                                  onClick={() => {
-                                    setSelectedItem(item);
-                                    trackEvent("menu_item_click", {
-                                      item_id: item.id,
-                                      category: item.category,
-                                    });
-                                  }}
-                                  className="text-left group rounded-2xl bg-bar-espresso/95 border border-bar-brass/25 hover:border-bar-amber/65 transition-all flex flex-col justify-between shadow-lg overflow-hidden"
-                                >
-                                  {item.image ? (
-                                    <div className="relative w-full aspect-[4/3] bg-bar-obsidian overflow-hidden">
-                                      <Image
-                                        src={item.image}
-                                        alt={item.name}
-                                        fill
-                                        sizes="(max-width: 768px) 100vw, 400px"
-                                        placeholder={blur ? "blur" : "empty"}
-                                        blurDataURL={blur}
-                                        className="object-cover object-center transition-transform duration-500 group-hover:scale-105 opacity-95"
-                                      />
-                                      <div className="absolute inset-0 bg-gradient-to-t from-bar-espresso via-transparent to-transparent" />
-                                    </div>
-                                  ) : (
-                                    <div className="px-5 pt-4 pb-2 border-b border-bar-brass/15 bg-bar-obsidian/55 flex items-center justify-between w-full">
-                                      <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-bar-amber font-semibold">
-                                        <Wine className="w-3 h-3" />
-                                        {item.category === "cocktails"
-                                          ? "Signature Cocktail"
-                                          : "Zero-Proof Mocktail"}
-                                      </span>
-                                      <span className="text-[10px] uppercase tracking-widest text-bar-muted/80">
-                                        Poured to Order
-                                      </span>
-                                    </div>
-                                  )}
+                        <div
+                          className={
+                            isBottleSection
+                              ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+                              : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+                          }
+                        >
+                          {subItems.map((item) => {
+                            const blur = item.image ? imageBlurData[item.image] : undefined;
+                            const isTapBeer = item.image?.includes("draught");
+                            const bottleFramed = isBottleSection && !isTapBeer;
+                            const fallbackLabel =
+                              item.category === "cocktails"
+                                ? "Signature Cocktail"
+                                : item.category === "mocktails"
+                                ? "Zero-Proof Mocktail"
+                                : item.category === "small-bites"
+                                ? "Bar Small Bite"
+                                : item.subcategory || "Bar Pour";
 
-                                  <div className="p-5 flex-1 flex flex-col justify-between w-full">
-                                    <div>
-                                      <div className="flex items-start justify-between gap-3 mb-2">
-                                        <h4 className="font-serif text-xl text-bar-parchment group-hover:text-bar-amber transition-colors">
-                                          {item.name}
-                                        </h4>
-                                        {renderPriceDisplay(item)}
-                                      </div>
-                                      {item.description && (
-                                        <p className="text-xs text-bar-muted font-light leading-relaxed">
-                                          {item.description}
-                                        </p>
-                                      )}
-                                    </div>
-
-                                    <div className="mt-4 pt-3 border-t border-bar-brass/15 flex items-center justify-between text-[10px] uppercase tracking-widest text-bar-muted">
-                                      <span>
-                                        {item.category === "cocktails" ? "Signature Pour" : "Zero-Proof"}
-                                      </span>
-                                      {item.featured && (
-                                        <span className="inline-flex items-center gap-1 text-bar-amber font-semibold">
-                                          <Sparkles className="w-2.5 h-2.5" /> House Selection
-                                        </span>
-                                      )}
-                                    </div>
+                            return (
+                              <button
+                                type="button"
+                                key={item.id}
+                                onClick={() => {
+                                  setSelectedItem(item);
+                                  trackEvent("menu_item_click", {
+                                    item_id: item.id,
+                                    category: item.category,
+                                  });
+                                }}
+                                className="text-left group rounded-2xl bg-bar-espresso/95 border border-bar-brass/25 hover:border-bar-amber/65 transition-all flex flex-col justify-between shadow-lg overflow-hidden"
+                              >
+                                {item.image ? (
+                                  <div
+                                    className={`relative w-full overflow-hidden bg-bar-obsidian ${
+                                      bottleFramed ? "aspect-[4/5]" : "aspect-[4/3]"
+                                    }`}
+                                  >
+                                    <Image
+                                      src={item.image}
+                                      alt={item.name}
+                                      fill
+                                      sizes={
+                                        isBottleSection
+                                          ? "(max-width: 640px) 100vw, (max-width: 1280px) 33vw, 310px"
+                                          : "(max-width: 768px) 100vw, 400px"
+                                      }
+                                      placeholder={blur ? "blur" : "empty"}
+                                      blurDataURL={blur}
+                                      className={
+                                        bottleFramed
+                                          ? "object-contain p-2 transition-transform duration-500 group-hover:scale-105"
+                                          : "object-cover object-center transition-transform duration-500 group-hover:scale-105 opacity-95"
+                                      }
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-bar-espresso/90 via-transparent to-transparent pointer-events-none" />
                                   </div>
-                                </button>
-                              );
-                            })}
-                          </div>
-                        ) : (
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 rounded-2xl bg-bar-espresso/90 border border-bar-brass/25 p-5">
-                            {subItems.map((item) => {
-                              const thumbBlur = item.image ? imageBlurData[item.image] : undefined;
-                              return (
-                                <button
-                                  type="button"
-                                  key={item.id}
-                                  onClick={() => setSelectedItem(item)}
-                                  className="text-left group py-2.5 border-b border-bar-brass/15 last:border-b-0 flex items-center justify-between gap-3 hover:bg-white/[0.04] px-2 -mx-2 rounded-xl transition-colors"
-                                >
-                                  <div className="flex items-center gap-3 min-w-0">
-                                    {item.image && (
-                                      <div className="relative w-12 h-12 rounded-xl overflow-hidden border border-bar-brass/30 bg-bar-obsidian shrink-0">
-                                        <Image
-                                          src={item.image}
-                                          alt={item.name}
-                                          fill
-                                          sizes="48px"
-                                          placeholder={thumbBlur ? "blur" : "empty"}
-                                          blurDataURL={thumbBlur}
-                                          className="object-cover"
-                                        />
-                                      </div>
-                                    )}
-                                    <div className="min-w-0">
-                                      <span className="font-serif text-base sm:text-lg text-bar-parchment group-hover:text-bar-amber transition-colors block truncate">
+                                ) : (
+                                  <div className="px-5 pt-4 pb-2 border-b border-bar-brass/15 bg-bar-obsidian/55 flex items-center justify-between w-full">
+                                    <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-bar-amber font-semibold">
+                                      <Wine className="w-3 h-3" />
+                                      {fallbackLabel}
+                                    </span>
+                                    <span className="text-[10px] uppercase tracking-widest text-bar-muted/80">
+                                      Poured to Order
+                                    </span>
+                                  </div>
+                                )}
+
+                                <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between w-full">
+                                  <div>
+                                    <div className="flex items-start justify-between gap-3 mb-2">
+                                      <h4 className="font-serif text-lg sm:text-xl text-bar-parchment group-hover:text-bar-amber transition-colors">
                                         {item.name}
-                                      </span>
-                                      {item.description && (
-                                        <span className="text-xs text-bar-muted font-light block truncate">
-                                          {item.description}
-                                        </span>
-                                      )}
+                                      </h4>
+                                      {renderPriceDisplay(item)}
                                     </div>
+                                    {item.description && (
+                                      <p className="text-xs text-bar-muted font-light leading-relaxed">
+                                        {item.description}
+                                      </p>
+                                    )}
                                   </div>
-                                  {renderPriceDisplay(item)}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        )}
+
+                                  <div className="mt-4 pt-3 border-t border-bar-brass/15 flex items-center justify-between text-[10px] uppercase tracking-widest text-bar-muted">
+                                    <span>
+                                      {item.category === "cocktails"
+                                        ? "Signature Pour"
+                                        : item.category === "mocktails"
+                                        ? "Zero-Proof"
+                                        : item.subcategory || "Bar Menu"}
+                                    </span>
+                                    {item.featured && (
+                                      <span className="inline-flex items-center gap-1 text-bar-amber font-semibold">
+                                        <Sparkles className="w-2.5 h-2.5" /> House Selection
+                                      </span>
+                                    )}
+                                  </div>
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
                       </div>
                     );
                   })}

@@ -10,8 +10,21 @@ export async function GET(req: NextRequest) {
       const db = getAdminDb();
       const snap = await db.collection("menu_items").orderBy("displayOrder", "asc").get();
       if (!snap.empty) {
+        const staticById = new Map(allMenuItems.map((item) => [item.id, item]));
         const items = snap.docs
-          .map((d) => ({ id: d.id, ...(d.data() as Omit<MenuItem, "id">) }))
+          .map((d) => {
+            const raw = d.data() as Omit<MenuItem, "id">;
+            const staticMatch = staticById.get(d.id);
+            return {
+              id: d.id,
+              ...raw,
+              image: raw.image || staticMatch?.image,
+              variants:
+                Array.isArray(raw.variants) && raw.variants.length > 0
+                  ? raw.variants
+                  : staticMatch?.variants,
+            };
+          })
           .filter(
             (item) =>
               item.available !== false &&

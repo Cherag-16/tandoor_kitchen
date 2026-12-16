@@ -1086,6 +1086,7 @@ export const allMenuItems: MenuItem[] = [
     dietaryType: "neutral",
     description: "Bombay Sapphire, saffron syrup, lime juice, and tonic water.",
     price: 13,
+    image: "/assets/bar/kesari-royale.webp",
     featured: true,
     available: true,
     displayOrder: 64,
@@ -1360,6 +1361,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "VODKA",
     dietaryType: "neutral",
     price: 8,
+    image: "/assets/bar/spirit-smirnoff.webp",
     variants: [
       { label: "30ml", price: 8 },
       { label: "60ml", price: 14 },
@@ -1375,6 +1377,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "VODKA",
     dietaryType: "neutral",
     price: 9,
+    image: "/assets/bar/spirit-absolute.webp",
     variants: [
       { label: "30ml", price: 9 },
       { label: "60ml", price: 16 },
@@ -1390,6 +1393,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "VODKA",
     dietaryType: "neutral",
     price: 11,
+    image: "/assets/bar/spirit-grey-goose.webp",
     variants: [
       { label: "30ml", price: 11 },
       { label: "60ml", price: 19 },
@@ -1405,6 +1409,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "VODKA",
     dietaryType: "neutral",
     price: 12,
+    image: "/assets/bar/spirit-ciroc.webp",
     variants: [
       { label: "30ml", price: 12 },
       { label: "60ml", price: 19 },
@@ -1420,6 +1425,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "RUM",
     dietaryType: "neutral",
     price: 8,
+    image: "/assets/bar/spirit-bacardi-white.webp",
     variants: [
       { label: "30ml", price: 8 },
       { label: "60ml", price: 14 },
@@ -1435,6 +1441,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "RUM",
     dietaryType: "neutral",
     price: 9,
+    image: "/assets/bar/spirit-old-monk.webp",
     variants: [
       { label: "30ml", price: 9 },
       { label: "60ml", price: 16 },
@@ -1450,6 +1457,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "RUM",
     dietaryType: "neutral",
     price: 11,
+    image: "/assets/bar/spirit-captain-morgan.webp",
     variants: [
       { label: "30ml", price: 11 },
       { label: "60ml", price: 19 },
@@ -1465,6 +1473,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "RUM",
     dietaryType: "neutral",
     price: 12,
+    image: "/assets/bar/spirit-havana-club.webp",
     variants: [
       { label: "30ml", price: 12 },
       { label: "60ml", price: 19 },
@@ -1480,6 +1489,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "GIN",
     dietaryType: "neutral",
     price: 8,
+    image: "/assets/bar/spirit-tanqueray.webp",
     variants: [
       { label: "30ml", price: 8 },
       { label: "60ml", price: 14 },
@@ -1495,6 +1505,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "GIN",
     dietaryType: "neutral",
     price: 9,
+    image: "/assets/bar/spirit-bombay-sapphire.webp",
     variants: [
       { label: "30ml", price: 9 },
       { label: "60ml", price: 16 },
@@ -1510,6 +1521,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "GIN",
     dietaryType: "neutral",
     price: 11,
+    image: "/assets/bar/spirit-empress.webp",
     variants: [
       { label: "30ml", price: 11 },
       { label: "60ml", price: 19 },
@@ -1525,6 +1537,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "GIN",
     dietaryType: "neutral",
     price: 12,
+    image: "/assets/bar/spirit-hendricks.webp",
     variants: [
       { label: "30ml", price: 12 },
       { label: "60ml", price: 19 },
@@ -1540,6 +1553,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "TEQUILA",
     dietaryType: "neutral",
     price: 8,
+    image: "/assets/bar/spirit-jose-cuervo.webp",
     variants: [
       { label: "30ml", price: 8 },
       { label: "60ml", price: 14 },
@@ -1555,6 +1569,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "TEQUILA",
     dietaryType: "neutral",
     price: 9,
+    image: "/assets/bar/spirit-olmeca-altos.webp",
     variants: [
       { label: "30ml", price: 9 },
       { label: "60ml", price: 16 },
@@ -1570,6 +1585,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "TEQUILA",
     dietaryType: "neutral",
     price: 11,
+    image: "/assets/bar/spirit-don-julio-blanco.webp",
     variants: [
       { label: "30ml", price: 11 },
       { label: "60ml", price: 19 },
@@ -1585,6 +1601,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "TEQUILA",
     dietaryType: "neutral",
     price: 12,
+    image: "/assets/bar/spirit-patron-silver.webp",
     variants: [
       { label: "30ml", price: 12 },
       { label: "60ml", price: 19 },
@@ -1600,6 +1617,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "WHISKY",
     dietaryType: "neutral",
     price: 8,
+    image: "/assets/bar/spirit-crown-royal.webp",
     variants: [
       { label: "30ml", price: 8 },
       { label: "60ml", price: 14 },
@@ -1615,6 +1633,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "WHISKY",
     dietaryType: "neutral",
     price: 9,
+    image: "/assets/bar/spirit-jameson.webp",
     variants: [
       { label: "30ml", price: 9 },
       { label: "60ml", price: 16 },
@@ -1630,6 +1649,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "WHISKY",
     dietaryType: "neutral",
     price: 11,
+    image: "/assets/bar/spirit-black-label.webp",
     variants: [
       { label: "30ml", price: 11 },
       { label: "60ml", price: 19 },
@@ -1645,6 +1665,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "WHISKY",
     dietaryType: "neutral",
     price: 12,
+    image: "/assets/bar/spirit-chivas-regal.webp",
     variants: [
       { label: "30ml", price: 12 },
       { label: "60ml", price: 19 },
@@ -1660,6 +1681,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "WHISKY",
     dietaryType: "neutral",
     price: 15,
+    image: "/assets/bar/spirit-glenlivet-12.webp",
     variants: [
       { label: "30ml", price: 15 },
       { label: "60ml", price: 26 },
@@ -1675,6 +1697,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "WHISKY",
     dietaryType: "neutral",
     price: 17,
+    image: "/assets/bar/spirit-glenfiddich-15.webp",
     variants: [
       { label: "30ml", price: 17 },
       { label: "60ml", price: 28 },
@@ -1690,6 +1713,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "WHISKY",
     dietaryType: "neutral",
     price: 19,
+    image: "/assets/bar/spirit-macallan-12.webp",
     variants: [
       { label: "30ml", price: 19 },
       { label: "60ml", price: 32 },
@@ -1705,6 +1729,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "WHISKY",
     dietaryType: "neutral",
     price: 21,
+    image: "/assets/bar/spirit-glenlivet-18.webp",
     variants: [
       { label: "30ml", price: 21 },
       { label: "60ml", price: 38 },
@@ -1720,6 +1745,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "WHISKY",
     dietaryType: "neutral",
     price: 32,
+    image: "/assets/bar/spirit-blue-label.webp",
     variants: [
       { label: "30ml", price: 32 },
       { label: "60ml", price: 60 },
@@ -1751,7 +1777,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "BEER (ON TAP)",
     dietaryType: "neutral",
     price: 9,
-    image: "/assets/bar/draught-beer-pint.webp",
+    image: "/assets/bar/draught-beer-dual.webp",
     available: true,
     displayOrder: 110,
   },
@@ -1763,7 +1789,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "BEER (ON TAP)",
     dietaryType: "neutral",
     price: 10,
-    image: "/assets/bar/draught-beer-pint.webp",
+    image: "/assets/bar/draught-beer-flight.webp",
     available: true,
     displayOrder: 111,
   },
@@ -1798,6 +1824,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "BEER (BY BOTTLE)",
     dietaryType: "neutral",
     price: 9,
+    image: "/assets/bar/corona-bottle.webp",
     available: true,
     displayOrder: 114,
   },
@@ -1831,6 +1858,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "WINE",
     dietaryType: "neutral",
     price: 9,
+    image: "/assets/bar/wine-jacobs-creek-shiraz.webp",
     variants: [
       { label: "5 oz", price: 9 },
       { label: "8 oz", price: 13 },
@@ -1847,6 +1875,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "WINE",
     dietaryType: "neutral",
     price: 9,
+    image: "/assets/bar/wine-trius-cabernet.webp",
     variants: [
       { label: "5 oz", price: 9 },
       { label: "8 oz", price: 13 },
@@ -1863,6 +1892,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "WINE",
     dietaryType: "neutral",
     price: 9,
+    image: "/assets/bar/wine-cecchi-chianti.webp",
     variants: [
       { label: "5 oz", price: 9 },
       { label: "8 oz", price: 13 },
@@ -1879,6 +1909,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "WINE",
     dietaryType: "neutral",
     price: 9,
+    image: "/assets/bar/wine-alamos-malbec.webp",
     variants: [
       { label: "5 oz", price: 9 },
       { label: "8 oz", price: 13 },
@@ -1895,6 +1926,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "WINE",
     dietaryType: "neutral",
     price: 9,
+    image: "/assets/bar/wine-jacobs-creek-moscato.webp",
     variants: [
       { label: "5 oz", price: 9 },
       { label: "8 oz", price: 13 },
@@ -1911,6 +1943,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "WINE",
     dietaryType: "neutral",
     price: 9,
+    image: "/assets/bar/wine-trius-sauvignon-blanc.webp",
     variants: [
       { label: "5 oz", price: 9 },
       { label: "8 oz", price: 13 },
@@ -1927,6 +1960,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "WINE",
     dietaryType: "neutral",
     price: 10,
+    image: "/assets/bar/wine-la-marca-prosecco.webp",
     variants: [
       { label: "5 oz", price: 10 },
       { label: "8 oz", price: 14 },
@@ -1943,6 +1977,7 @@ export const allMenuItems: MenuItem[] = [
     subcategory: "WINE",
     dietaryType: "neutral",
     price: 10,
+    image: "/assets/bar/wine-masi-prosecco-brut.webp",
     variants: [
       { label: "5 oz", price: 10 },
       { label: "8 oz", price: 14 },

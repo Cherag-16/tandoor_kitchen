@@ -62,28 +62,34 @@ export const MenuItemModal: React.FC<MenuItemModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 16 }}
             transition={{ duration: 0.25 }}
-            className={`relative max-w-xl w-full rounded-3xl overflow-hidden shadow-2xl border z-10 flex flex-col max-h-[90vh] overflow-y-auto ${
-              isBar
-                ? "bg-bar-espresso border-bar-brass/30 text-bar-parchment"
-                : "bg-cream-50 border-cream-300 text-espresso-900"
-            }`}
+            className={`relative max-w-xl w-full rounded-3xl overflow-hidden shadow-2xl border z-10 flex flex-col max-h-[90vh] overflow-y-auto ${isBar
+              ? "bg-bar-espresso border-bar-brass/30 text-bar-parchment"
+              : "bg-cream-50 border-cream-300 text-espresso-900"
+              }`}
           >
             <button
               ref={closeButtonRef}
               type="button"
               onClick={onClose}
-              className={`absolute top-4 right-4 z-20 w-9 h-9 rounded-full flex items-center justify-center shadow-md transition-transform hover:scale-105 ${
-                isBar
-                  ? "bg-bar-obsidian/90 text-bar-parchment border border-bar-brass/30"
-                  : "bg-cream-100/95 text-espresso-900 border border-cream-300"
-              }`}
+              className={`absolute top-4 right-4 z-20 w-9 h-9 rounded-full flex items-center justify-center shadow-md transition-transform hover:scale-105 ${isBar
+                ? "bg-bar-obsidian/90 text-bar-parchment border border-bar-brass/30"
+                : "bg-cream-100/95 text-espresso-900 border border-cream-300"
+                }`}
               aria-label="Close dish details"
             >
               <X className="w-4 h-4" />
             </button>
 
             {dish.image ? (
-              <div className="relative w-full h-64 sm:h-72 bg-espresso-900 overflow-hidden shrink-0">
+              <div
+                className={`relative w-full overflow-hidden shrink-0 ${
+                  dish.domain === "bar" &&
+                  (dish.category === "spirits" ||
+                    (dish.category === "beer-wine" && !dish.image.includes("draught")))
+                    ? "h-72 sm:h-80 bg-bar-obsidian"
+                    : "h-64 sm:h-72 bg-espresso-900"
+                }`}
+              >
                 <Image
                   src={dish.image}
                   alt={dish.name}
@@ -91,10 +97,16 @@ export const MenuItemModal: React.FC<MenuItemModalProps> = ({
                   sizes="(max-width: 768px) 100vw, 600px"
                   placeholder={blur ? "blur" : "empty"}
                   blurDataURL={blur}
-                  className="object-cover"
+                  className={
+                    dish.domain === "bar" &&
+                    (dish.category === "spirits" ||
+                      (dish.category === "beer-wine" && !dish.image.includes("draught")))
+                      ? "object-contain p-3"
+                      : "object-cover"
+                  }
                 />
                 <div
-                  className={`absolute inset-0 bg-gradient-to-t via-transparent to-black/20 ${
+                  className={`absolute inset-0 bg-gradient-to-t via-transparent to-black/20 pointer-events-none ${
                     isBar ? "from-bar-espresso" : "from-cream-50"
                   }`}
                 />
@@ -131,11 +143,10 @@ export const MenuItemModal: React.FC<MenuItemModalProps> = ({
                 <div className="flex flex-wrap items-center gap-2 mb-3 pr-8">
                   {dish.subcategory && (
                     <span
-                      className={`px-3 py-1 rounded-full text-[10px] uppercase font-semibold tracking-luxury ${
-                        isBar
-                          ? "bg-bar-brass/20 text-bar-brass border border-bar-brass/30"
-                          : "bg-terracotta-100 text-terracotta-700"
-                      }`}
+                      className={`px-3 py-1 rounded-full text-[10px] uppercase font-semibold tracking-luxury ${isBar
+                        ? "bg-bar-brass/20 text-bar-brass border border-bar-brass/30"
+                        : "bg-terracotta-100 text-terracotta-700"
+                        }`}
                     >
                       {dish.subcategory}
                     </span>
@@ -143,11 +154,10 @@ export const MenuItemModal: React.FC<MenuItemModalProps> = ({
                   {dish.tags?.map((tag) => (
                     <span
                       key={tag}
-                      className={`px-2.5 py-0.5 rounded-full text-[10px] uppercase font-medium border flex items-center gap-1 ${
-                        isBar
-                          ? "bg-bar-obsidian border-bar-brass/20 text-bar-muted"
-                          : "bg-cream-200 border-cream-300 text-espresso-700"
-                      }`}
+                      className={`px-2.5 py-0.5 rounded-full text-[10px] uppercase font-medium border flex items-center gap-1 ${isBar
+                        ? "bg-bar-obsidian border-bar-brass/20 text-bar-muted"
+                        : "bg-cream-200 border-cream-300 text-espresso-700"
+                        }`}
                     >
                       {tag === "Chef Sp." && <Sparkles className="w-2.5 h-2.5" />}
                       {tag}
@@ -164,9 +174,8 @@ export const MenuItemModal: React.FC<MenuItemModalProps> = ({
                   </h3>
                   {!dish.variants?.length && (
                     <span
-                      className={`font-serif text-2xl sm:text-3xl font-semibold whitespace-nowrap ${
-                        isBar ? "text-bar-brass" : "text-terracotta-600"
-                      }`}
+                      className={`font-serif text-2xl sm:text-3xl font-semibold whitespace-nowrap ${isBar ? "text-bar-brass" : "text-terracotta-600"
+                        }`}
                     >
                       {formatCurrency(dish.price)}
                     </span>
@@ -178,11 +187,10 @@ export const MenuItemModal: React.FC<MenuItemModalProps> = ({
                     {dish.variants.map((v) => (
                       <div
                         key={v.label}
-                        className={`px-3 py-1.5 rounded-xl border text-xs ${
-                          isBar
-                            ? "bg-bar-obsidian border-bar-brass/30 text-bar-parchment"
-                            : "bg-cream-100 border-cream-300 text-espresso-900"
-                        }`}
+                        className={`px-3 py-1.5 rounded-xl border text-xs ${isBar
+                          ? "bg-bar-obsidian border-bar-brass/30 text-bar-parchment"
+                          : "bg-cream-100 border-cream-300 text-espresso-900"
+                          }`}
                       >
                         <span className="opacity-75 mr-1.5">{v.label}:</span>
                         <strong className={isBar ? "text-bar-brass" : "text-terracotta-700"}>
@@ -195,9 +203,8 @@ export const MenuItemModal: React.FC<MenuItemModalProps> = ({
 
                 {dish.description && (
                   <p
-                    className={`text-sm sm:text-base font-light leading-relaxed ${
-                      isBar ? "text-bar-muted" : "text-espresso-700"
-                    }`}
+                    className={`text-sm sm:text-base font-light leading-relaxed ${isBar ? "text-bar-muted" : "text-espresso-700"
+                      }`}
                   >
                     {dish.description}
                   </p>
@@ -205,11 +212,10 @@ export const MenuItemModal: React.FC<MenuItemModalProps> = ({
               </div>
 
               <div
-                className={`p-4 rounded-2xl border flex items-start gap-3 ${
-                  isBar
-                    ? "bg-bar-obsidian/80 border-bar-brass/20 text-bar-muted"
-                    : "bg-cream-100 border-cream-300 text-espresso-600"
-                }`}
+                className={`p-4 rounded-2xl border flex items-start gap-3 ${isBar
+                  ? "bg-bar-obsidian/80 border-bar-brass/20 text-bar-muted"
+                  : "bg-cream-100 border-cream-300 text-espresso-600"
+                  }`}
               >
                 {isBar ? (
                   <Wine className="w-4 h-4 text-bar-brass shrink-0 mt-0.5" />
@@ -222,9 +228,8 @@ export const MenuItemModal: React.FC<MenuItemModalProps> = ({
               </div>
 
               <div
-                className={`flex items-center justify-between gap-4 pt-4 border-t ${
-                  isBar ? "border-bar-brass/20" : "border-cream-200"
-                }`}
+                className={`flex items-center justify-between gap-4 pt-4 border-t ${isBar ? "border-bar-brass/20" : "border-cream-200"
+                  }`}
               >
                 <button
                   type="button"
@@ -241,11 +246,10 @@ export const MenuItemModal: React.FC<MenuItemModalProps> = ({
                     if (onReserve) onReserve();
                     else openReservation(isBar ? "bar" : "kitchen");
                   }}
-                  className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs uppercase tracking-luxury font-semibold transition-all ${
-                    isBar
-                      ? "bg-bar-brass text-bar-obsidian hover:bg-bar-amber"
-                      : "bg-terracotta-600 text-white hover:bg-terracotta-700"
-                  }`}
+                  className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs uppercase tracking-luxury font-semibold transition-all ${isBar
+                    ? "bg-bar-brass text-bar-obsidian hover:bg-bar-amber"
+                    : "bg-terracotta-600 text-white hover:bg-terracotta-700"
+                    }`}
                 >
                   <Calendar className="w-3.5 h-3.5" />
                   <span>{isBar ? "Reserve Bar Seat" : "Reserve Table"}</span>

@@ -148,20 +148,6 @@ export const restaurantInfo: RestaurantInfo = {
       closes: "22:00",
       display: "Daily: 12:00 PM – 10:00 PM",
     },
-    {
-      label: "Lunch & Dinner Dine-In",
-      days: ["Daily"],
-      opens: "12:00",
-      closes: "22:00",
-      display: "12:00 PM – 10:00 PM",
-    },
-    {
-      label: "Evening Cocktail Bar & Lounge",
-      days: ["Daily"],
-      opens: "12:00",
-      closes: "22:00",
-      display: "12:00 PM – 10:00 PM",
-    },
   ],
   socials: {
     instagram: "https://www.instagram.com/tandurkitchenandbar",
