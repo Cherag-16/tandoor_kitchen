@@ -10,6 +10,12 @@ interface PageMetaOptions {
   keywords?: string[];
 }
 
+export function getCanonicalBaseUrl(): string {
+  const raw = restaurantInfo.baseUrl.trim();
+  const normalized = raw.startsWith("http://") || raw.startsWith("https://") ? raw : `https://${raw}`;
+  return normalized.replace(/\/$/, "");
+}
+
 export function buildPageMetadata({
   title,
   description,
@@ -18,7 +24,7 @@ export function buildPageMetadata({
   noindex = false,
   keywords = [],
 }: PageMetaOptions): Metadata {
-  const baseUrl = restaurantInfo.baseUrl.replace(/\/$/, "");
+  const baseUrl = getCanonicalBaseUrl();
   const cleanPath = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
   const canonicalUrl = `${baseUrl}${cleanPath || "/"}`;
   const ogImage =
@@ -31,19 +37,35 @@ export function buildPageMetadata({
     description,
     keywords: [
       "Tandur Kitchen & Bar",
+      "Tandur Bar & Lounge",
       "Indian restaurant Oakville",
       "Tandoori restaurant Oakville",
       "Amritsari kulcha Oakville",
       "Cocktail bar Oakville",
       "Indian catering Oakville Halton",
+      "Indian food Third Line Oakville",
       ...keywords,
     ],
     alternates: {
       canonical: canonicalUrl,
     },
     robots: noindex
-      ? { index: false, follow: false }
-      : { index: true, follow: true },
+      ? {
+          index: false,
+          follow: false,
+          nocache: true,
+        }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-video-preview": -1,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+          },
+        },
     openGraph: {
       title,
       description,

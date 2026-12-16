@@ -10,14 +10,14 @@ import { Footer } from "@/components/layout/Footer";
 import { BarMenuExperience } from "@/components/menu/BarMenuExperience";
 
 export const metadata = buildPageMetadata({
-  title: "Bar & Spirits Menu | Craft Cocktails, Mocktails, Wine & Whisky",
+  title: "Bar & Spirits Menu | Cocktails, Mocktails, Wine & Whisky",
   description:
-    "Explore the complete Tandùr Craft Bar & Lounge menu in Oakville: saffron & cardamom cocktails, zero-proof botanical mocktails, bar bites, draught beer, wine, and fine spirits.",
+    "Explore the complete Tandùr Bar & Lounge menu in Oakville: saffron & cardamom cocktails, zero-proof botanical mocktails, bar bites, draught beer, wine, and fine spirits.",
   path: "/bar/menu",
   ogVariant: "bar",
   keywords: [
     "Tandur Bar Menu",
-    "Craft cocktail menu Oakville",
+    "Cocktail menu Oakville",
     "Zero-proof mocktails Oakville",
     "Single malt whisky Oakville",
   ],
@@ -25,8 +25,7 @@ export const metadata = buildPageMetadata({
 
 export default function BarMenuPage() {
   const breadcrumb = generateBreadcrumbSchema([
-    { name: "Home", path: "/" },
-    { name: "Craft Bar & Lounge", path: "/bar" },
+    { name: "Bar & Lounge", path: "/" },
     { name: "Bar Menu", path: "/bar/menu" },
   ]);
   const barMenuSchema = generateBarMenuSchema();
@@ -43,7 +42,7 @@ export default function BarMenuPage() {
       />
       <Navbar />
 
-      {/* Atmospheric Bar Header anchored in real illuminated shelving */}
+      {/* Atmospheric Bar Header */}
       <div className="relative pt-24 sm:pt-28 pb-8 border-b border-bar-brass/20 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
           <Image
@@ -61,11 +60,11 @@ export default function BarMenuPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="mb-5">
             <Link
-              href="/bar"
+              href="/"
               className="inline-flex items-center gap-2 text-xs uppercase tracking-luxury text-bar-muted hover:text-bar-amber transition-colors font-semibold"
             >
               <ArrowLeft className="w-3.5 h-3.5 text-bar-amber" />
-              Back to Craft Bar Lounge
+              Back to Bar &amp; Lounge
             </Link>
           </div>
 
@@ -75,7 +74,7 @@ export default function BarMenuPage() {
               Botanical Mixology &amp; Spirits List
             </span>
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-bar-parchment font-normal leading-tight mb-3">
-              Craft Bar &amp; Lounge Menu
+              Bar &amp; Lounge Menu
             </h1>
             <p className="text-sm sm:text-base text-bar-muted font-light leading-relaxed">
               House-infused botanical cocktails, zero-proof spice refreshers, crisp bar bites, fine whiskies, wines, and draught pours. Strictly curated from our bar program.

@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowLeft, Sparkles } from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo";
-import { generateBreadcrumbSchema } from "@/lib/schema";
+import { generateBreadcrumbSchema, generateWebPageSchema } from "@/lib/schema";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PromotionsShowcase } from "@/components/promotions/PromotionsShowcase";
@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export const metadata = buildPageMetadata({
   title: "Promotions, Happy Hour & Seasonal Offers | Oakville, ON",
   description:
-    "Explore current promotions, Weekday Happy Hour at Tandùr Craft Bar, seasonal biryani features, and culinary specials at tandùr Kitchen & Bar in Oakville.",
+    "Explore current promotions, Weekday Happy Hour at Tandùr Bar & Lounge, seasonal biryani features, and culinary specials at tandùr Kitchen & Bar in Oakville.",
   path: "/promotions",
   ogVariant: "kitchen",
   keywords: [
@@ -29,6 +29,13 @@ export default async function PromotionsPage() {
     { name: "Home", path: "/" },
     { name: "Promotions", path: "/promotions" },
   ]);
+  const webPageSchema = generateWebPageSchema({
+    name: "Promotions, Happy Hour & Seasonal Offers | Oakville, ON",
+    description:
+      "Current Happy Hour specials at Tandùr Bar & Lounge and featured culinary promotions at tandùr Kitchen & Bar in Oakville.",
+    path: "/promotions",
+    aboutId: "lounge",
+  });
 
   return (
     <div className="min-h-screen bg-cream-100 text-espresso-900 flex flex-col">
@@ -36,12 +43,16 @@ export default async function PromotionsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
       <Navbar />
 
       <main className="flex-1 pt-24 sm:pt-28 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div className="mb-5">
           <Link
-            href="/"
+            href="/kitchen"
             className="inline-flex items-center gap-2 text-xs uppercase tracking-luxury text-espresso-600 hover:text-terracotta-600 transition-colors font-semibold"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-terracotta-600" />
@@ -58,7 +69,7 @@ export default async function PromotionsPage() {
             Promotions &amp; Seasonal Features
           </h1>
           <p className="text-sm sm:text-base text-espresso-600 font-light leading-relaxed">
-            Discover current culinary highlights from our charcoal clay oven and curated Happy Hour features inside Tandùr Craft Bar &amp; Lounge.
+            Discover current culinary highlights from our charcoal clay oven and curated Happy Hour features inside Tandùr Bar &amp; Lounge.
           </p>
         </div>
 

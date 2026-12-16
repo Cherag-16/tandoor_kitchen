@@ -30,7 +30,7 @@ const TIME_SLOTS = [
 export const ReservationModal: React.FC<ReservationModalProps> = ({
   isOpen,
   onClose,
-  defaultExperience = "kitchen",
+  defaultExperience = "bar",
 }) => {
   const [serverError, setServerError] = useState<string | null>(null);
   const [submittedRef, setSubmittedRef] = useState<{
@@ -128,7 +128,7 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
 
   const buildMailtoHref = () => {
     const v = getValues();
-    const area = v.experience === "bar" ? "Craft Bar & Lounge" : "Tandùr Kitchen";
+    const area = v.experience === "bar" ? "Bar & Lounge" : "Tandùr Kitchen";
     const subject = encodeURIComponent(
       `Reservation Request — ${area} (${v.date} ${v.time})`
     );
@@ -193,7 +193,7 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                   id="reservation-modal-title"
                   className="font-serif text-2xl sm:text-3xl font-normal"
                 >
-                  {isBar ? "Reserve at Craft Bar & Lounge" : "Reserve Your Dining Table"}
+                  {isBar ? "Reserve at Bar & Lounge" : "Reserve Your Dining Table"}
                 </h2>
                 <p
                   className={`text-xs mt-1 ${isBar ? "text-bar-muted" : "text-espresso-600"
@@ -203,13 +203,24 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                 </p>
               </div>
 
-              {/* Kitchen vs Bar Experience Switcher */}
+              {/* Bar & Lounge vs Kitchen Experience Switcher */}
               <div
                 className={`grid grid-cols-2 gap-1.5 p-1 rounded-full mb-5 border ${isBar
                   ? "bg-bar-obsidian border-bar-brass/25"
                   : "bg-cream-200/70 border-cream-300"
                   }`}
               >
+                <button
+                  type="button"
+                  onClick={() => switchExperience("bar")}
+                  className={`flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-semibold transition-all ${isBar
+                    ? "bg-bar-brass text-bar-obsidian shadow-sm"
+                    : "text-espresso-700 hover:text-espresso-900"
+                    }`}
+                >
+                  <Wine className="w-3.5 h-3.5" />
+                  <span>Bar &amp; Lounge</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => switchExperience("kitchen")}
@@ -220,17 +231,6 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                 >
                   <UtensilsCrossed className="w-3.5 h-3.5" />
                   <span>Tandùr Kitchen</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => switchExperience("bar")}
-                  className={`flex items-center justify-center gap-1.5 py-2 rounded-full text-xs font-semibold transition-all ${isBar
-                    ? "bg-bar-brass text-bar-obsidian shadow-sm"
-                    : "text-espresso-700 hover:text-espresso-900"
-                    }`}
-                >
-                  <Wine className="w-3.5 h-3.5" />
-                  <span>Craft Bar & Lounge</span>
                 </button>
               </div>
 

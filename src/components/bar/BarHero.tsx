@@ -73,8 +73,8 @@ export const BarHero: React.FC = () => {
 
   return (
     <section
-      className="relative w-full overflow-hidden bg-bar-obsidian text-bar-parchment pt-24 pb-10 lg:pb-12 flex items-center"
-      aria-label="Tandùr Craft Bar & Lounge Entrance"
+      className="relative w-full overflow-hidden bg-bar-obsidian text-bar-parchment pt-28 sm:pt-32 pb-10 lg:pb-12 flex items-center"
+      aria-label="Tandùr Bar & Lounge Entrance"
     >
       {/* Ambient lighting radial base */}
       <div className="absolute inset-0 bar-edison-radial pointer-events-none" aria-hidden="true" />
@@ -91,7 +91,7 @@ export const BarHero: React.FC = () => {
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-bar text-bar-amber text-[11px] uppercase tracking-widestPlus font-semibold"
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Scene 01 • Tandùr Craft Bar &amp; Lounge</span>
+                <span>Tandùr Bar &amp; Lounge</span>
               </motion.div>
 
               <button
@@ -173,7 +173,7 @@ export const BarHero: React.FC = () => {
             <div className="relative w-full max-w-[360px] sm:max-w-[400px] lg:max-w-[420px] aspect-[2/3] rounded-3xl overflow-hidden border border-bar-brass/30 bg-bar-obsidian shadow-[0_28px_75px_-18px_rgba(0,0,0,0.9)]">
               <Image
                 src="/assets/bar/tandur-bar-interior.webp"
-                alt="Tandùr Craft Bar & Lounge interior showing warm slatted ceiling Edison lights, illuminated liquor shelves, glowing tandùr chef emblem, gold-lit counter, and lounge seating"
+                alt="Tandùr Bar & Lounge interior showing warm slatted wood ceiling Edison lights, glowing tandùr chef emblem, and gold-lit counter"
                 fill
                 priority
                 quality={95}

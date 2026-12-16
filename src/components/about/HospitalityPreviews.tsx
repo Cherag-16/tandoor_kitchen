@@ -77,7 +77,7 @@ export const HospitalityPreviews: React.FC = () => {
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-espresso-900/90 text-spice-300 text-[10px] uppercase tracking-luxury font-semibold border border-spice-400/40">
                 <Users className="w-3 h-3" /> Group Dining &amp; Buyouts
               </span>
-              <span className="text-xs font-light">6 – 80+ Guests</span>
+              <span className="text-xs font-light">From 20 – 80 Guests</span>
             </div>
           </div>
 
@@ -87,7 +87,7 @@ export const HospitalityPreviews: React.FC = () => {
                 Group Dining &amp; Celebrations
               </h2>
               <p className="text-sm text-espresso-600 font-light leading-relaxed mb-4">
-                Celebrate milestone birthdays, family dinners, or cocktail socials with reserved group seating in our dining room and Craft Bar (open dining layout; no enclosed private rooms).
+                Celebrate milestone birthdays, family dinners, or cocktail socials with reserved group seating in our dining room and Bar &amp; Lounge (open dining layout; no enclosed private rooms).
               </p>
               <div className="space-y-1.5 text-xs text-espresso-700">
                 {restaurantInfo.privateSpaces.map((sp) => (

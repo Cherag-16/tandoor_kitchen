@@ -7,7 +7,7 @@ export interface OpeningHours {
 }
 
 export interface PrivateSpaceInfo {
-  id: "private-booths" | "cocktail-lounge" | "full-buyout";
+  id: "large-group" | "full-buyout";
   name: string;
   capacityLabel: string;
   minGuests: number;
@@ -66,7 +66,6 @@ export interface RestaurantInfo {
   hours: OpeningHours[];
   socials: {
     instagram: string;
-    facebook: string;
     tiktok: string;
     googleMaps: string;
     googleDirections: string;
@@ -90,13 +89,13 @@ export interface RestaurantInfo {
 export const restaurantInfo: RestaurantInfo = {
   name: "tandùr",
   legalName: "tandùr Kitchen & Bar",
-  barName: "tandùr Craft Bar & Lounge",
+  barName: "tandùr Bar & Lounge",
   tagline: "Kulcha • Tikka • Naan • Bar",
   subTagline: "Flavours Rooted in Heritage",
   description:
-    "An elevated Indian dining and cocktail experience celebrating the ancient craft of the live tandoor clay oven, slow-cooked heritage spices, and warm Canadian hospitality.",
+    "An elevated Indian dining and cocktail experience celebrating the ancient craft of the live tandoor clay oven, slow-cooked heritage spices, and Warm Canadian Indian Hospitality.",
   shortDescription:
-    "Artisanal stuffed kulchas, smoky live charcoal tikkas, slow-dum biryanis, and botanical craft cocktails in Oakville, Ontario.",
+    "Artisanal stuffed kulchas, smoky live charcoal tikkas, slow-dum biryanis, and botanical cocktails in Oakville, Ontario.",
   barDescription:
     "An intimate, candlelit Oakville cocktail lounge serving saffron and cardamom infusions, smoked Old Fashioneds, zero-proof botanical mocktails, spirits, wine, and bar small bites.",
   allergenNotice:
@@ -105,7 +104,7 @@ export const restaurantInfo: RestaurantInfo = {
     "Keep the spirits high and the decisions wise. Drink responsibly.",
   rating: {
     score: 4.8,
-    reviewCount: 363,
+    reviewCount: 589,
     source: "Google Reviews",
   },
   story: {
@@ -113,14 +112,14 @@ export const restaurantInfo: RestaurantInfo = {
     quote:
       "At tandùr, we believe food is more than just flavours. It is heritage, warmth, and shared moments around the fire.",
     paragraph1:
-      "At tandùr, we honour the sacred art of the clay oven—where intense charcoal heat, hand-ground heritage spices, and culinary mastery unite. Each dish pays homage to timeless subcontinental culinary traditions while welcoming guests with the warmth of modern Canadian hospitality.",
+      "At tandùr, we honour the sacred art of the clay oven—where intense charcoal heat, hand-ground heritage spices, and culinary mastery unite. Each dish pays homage to timeless subcontinental culinary traditions while welcoming guests with Warm Canadian Indian Hospitality.",
     paragraph2:
       "Our signature Amritsari kulchas are hand-stretched, layered with spiced paneer and Yukon gold potatoes, and baked against blistering live clay walls until golden and flaking. Our tikkas and kebabs are marinated in small-batch yogurts and aromatic spices, then kissed by live charcoal flame for signature tenderness and deep aroma.",
     paragraph3:
       "From slow-simmered rich curries to handcrafted botanical cocktails infused with cardamom, saffron, and fresh citrus, tandùr invites you into an authentic sanctuary where warm hospitality meets uncompromising craft.",
     closingQuote:
       "Thank you for letting us welcome you to our clay oven, where every naan, kulcha, and tikka carries the spirit of tradition and the comfort of home. Come again, the tandúr is always warm, and our table is always ready for you.",
-    chefTitle: "Master Tandoor Craftsman & Culinary Team",
+    chefTitle: "",
   },
   address: {
     street: "2501 Third Line",
@@ -140,7 +139,7 @@ export const restaurantInfo: RestaurantInfo = {
   phoneFormatted: "905-582-1253",
   email: "tanduroakville@gmail.com",
   cateringEmail: "tanduroakville@gmail.com",
-  baseUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://tandurkitchen.ca",
+  baseUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://tandurkitchenandbar.com",
   hours: [
     {
       label: "Monday – Sunday",
@@ -166,7 +165,6 @@ export const restaurantInfo: RestaurantInfo = {
   ],
   socials: {
     instagram: "https://www.instagram.com/tandurkitchenandbar",
-    facebook: "https://www.facebook.com/tandurkitchenandbar",
     tiktok: "https://www.tiktok.com/@tandurkitchenandbar",
     googleMaps:
       "https://maps.google.com/?q=Tandur+Kitchen+and+Bar+2501+Third+Line+Unit+D4+Oakville+ON+L6M+5A9",
@@ -179,7 +177,7 @@ export const restaurantInfo: RestaurantInfo = {
       icon: "Flame",
       title: "Live Charcoal Tandoor",
       description:
-        "Authentic clay ovens fired to 900°F producing unmatched smokiness and crisp blistered breads.",
+        "Authentic clay ovens fired with natural hardwood charcoal producing unmatched smokiness and crisp blistered breads.",
     },
     {
       icon: "Sparkles",
@@ -195,7 +193,7 @@ export const restaurantInfo: RestaurantInfo = {
     },
     {
       icon: "HeartHandshake",
-      title: "Warm Canadian Hospitality",
+      title: "Warm Canadian Indian Hospitality",
       description:
         "Gracious, attentive dining service designed for memorable gatherings and celebrations.",
     },
@@ -252,52 +250,35 @@ export const restaurantInfo: RestaurantInfo = {
   ],
   privateSpaces: [
     {
-      id: "private-booths",
-      name: "Reserved Dining Room Tables",
-      capacityLabel: "6 – 14 Guests",
-      minGuests: 6,
-      maxGuests: 14,
-      tagline: "Connected group tables in our sunlit Oakville dining room (open floor plan — no enclosed private rooms)",
+      id: "large-group",
+      name: "Large Group Booking",
+      capacityLabel: "From 20 Guests",
+      minGuests: 20,
+      maxGuests: 49,
+      tagline: "Reserved connected tables in our Oakville dining room & lounge starting from 20 guests",
       description:
-        "Ideal for family celebrations, birthday dinners, and executive lunches seated together in our main dining room while enjoying full tableside hospitality.",
-      suitableFor: ["Birthday Celebrations", "Anniversary Dinners", "Executive Lunches", "Family Gatherings"],
+        "Ideal for milestone birthdays, family gatherings, and corporate team lunches or dinners seated together from 20 guests upward in our open dining room and lounge.",
+      suitableFor: ["Birthday Celebrations", "Anniversary Dinners", "Corporate Gatherings", "Family Celebrations"],
       image: "/assets/gallery/dining-curries-spread.webp",
       features: [
-        "Pre-arranged connected tables in our main dining room (no private rooms)",
-        "Curated family-style or plated tasting menus tailored for your group",
-        "Dietary customization (Vegetarian, Vegan, Gluten-Free, Nut-Free)",
-      ],
-    },
-    {
-      id: "cocktail-lounge",
-      name: "Cocktail Lounge Groups",
-      capacityLabel: "15 – 35 Guests",
-      minGuests: 15,
-      maxGuests: 35,
-      tagline: "Reserved Craft Bar lounge seating for craft cocktails & passed tandoori small plates",
-      description:
-        "Reserved high-top and lounge table groupings inside Tandùr Craft Bar paired with passed tandoori appetizers, bar small bites, and curated botanical cocktails.",
-      suitableFor: ["Cocktail Mixers", "Corporate Socials", "Engagement Toasts", "Milestone Evenings"],
-      image: "/assets/bar/tandur-bar-counter.webp",
-      features: [
-        "Signature saffron, cardamom & smoked craft cocktail selections",
-        "Zero-proof botanical mocktail flights & beer/wine pairings",
-        "Passed skewers & crisp small bites straight from the kitchen",
+        "Large group bookings available starting from 20 guests",
+        "Pre-arranged connected tables in our open dining room & lounge",
+        "Family-style or curated multi-course menus with full dietary customization",
       ],
     },
     {
       id: "full-buyout",
-      name: "Full Restaurant Buyout",
-      capacityLabel: "Up to 80+ Guests",
-      minGuests: 45,
-      maxGuests: 90,
-      tagline: "Exclusive full-venue reservation covering the dining room and Craft Bar",
+      name: "Full Venue Buyout",
+      capacityLabel: "50 – 80 Guests",
+      minGuests: 50,
+      maxGuests: 80,
+      tagline: "Exclusive full-venue reservation covering the dining room and Bar & Lounge for 50 to 80 guests",
       description:
-        "Complete exclusive venue buyout of our Oakville dining room and Craft Bar & Lounge for weddings, sangeets, and corporate galas when dedicated exclusivity is needed.",
+        "Complete exclusive venue buyout of our Oakville dining room and Bar & Lounge for 50 to 80 guests—tailored for weddings, sangeets, and corporate galas.",
       suitableFor: ["Wedding Receptions", "Sangeet Nights", "Corporate Galas", "Diwali Celebrations"],
       image: "/assets/gallery/PMJ072548.webp",
       features: [
-        "Exclusive full-venue access across Main Dining Room and Craft Bar & Lounge",
+        "Exclusive full-venue access across the Dining Room and Bar & Lounge (50–80 guests)",
         "Bespoke multi-course menus crafted with our culinary team",
         "Dedicated event coordinator & attentive floor service staff",
       ],

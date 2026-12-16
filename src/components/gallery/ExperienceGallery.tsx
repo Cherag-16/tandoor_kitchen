@@ -49,7 +49,7 @@ export const ExperienceGallery: React.FC = () => {
         <SectionHeading
           subtitle="Visual Feast & Atmosphere"
           title="The Tandùr Experience in Oakville"
-          description="Authentic photography and culinary reels from our Oakville dining room, 900°F clay tandoor, and Craft Bar."
+          description="Authentic photography and culinary reels from our Oakville dining room."
         />
 
         {/* Instagram Strip */}
@@ -108,7 +108,7 @@ export const ExperienceGallery: React.FC = () => {
         {/* Gallery Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {filteredItems.map((item, index) => {
-            const isLarge = index === 0 || index === 5;
+            const isLarge = filteredItems.length > 4 && (index === 0 || index === 5);
             const blur = imageBlurData[item.image];
             return (
               <button

@@ -204,7 +204,7 @@ export const BarMenuExperience: React.FC = () => {
         <div className="py-14 px-6 text-center rounded-3xl bg-bar-espresso border border-bar-brass/25 max-w-xl mx-auto">
           <p className="font-serif text-2xl text-bar-parchment mb-2">No matching pours found</p>
           <p className="text-xs text-bar-muted mb-4">
-            Reset category or search filters to view the complete Craft Bar &amp; Lounge selection.
+            Reset category or search filters to view the complete Bar &amp; Lounge selection.
           </p>
           <button
             type="button"
@@ -287,7 +287,7 @@ export const BarMenuExperience: React.FC = () => {
                                       <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-bar-amber font-semibold">
                                         <Wine className="w-3 h-3" />
                                         {item.category === "cocktails"
-                                          ? "Craft Cocktail"
+                                          ? "Signature Cocktail"
                                           : "Zero-Proof Mocktail"}
                                       </span>
                                       <span className="text-[10px] uppercase tracking-widest text-bar-muted/80">

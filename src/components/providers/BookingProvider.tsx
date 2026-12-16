@@ -16,7 +16,7 @@ export type BookingExperience = "kitchen" | "bar";
 
 interface BookingContextValue {
   openReservation: (experience?: BookingExperience) => void;
-  openPrivateEvent: (space?: "private-booths" | "cocktail-lounge" | "full-buyout") => void;
+  openPrivateEvent: (space?: "large-group" | "full-buyout") => void;
 }
 
 const BookingContext = createContext<BookingContextValue>({
@@ -30,18 +30,18 @@ export function useBooking() {
 
 export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [resOpen, setResOpen] = useState(false);
-  const [resExp, setResExp] = useState<BookingExperience>("kitchen");
+  const [resExp, setResExp] = useState<BookingExperience>("bar");
 
   const [eventOpen, setEventOpen] = useState(false);
-  const [eventSpace, setEventSpace] = useState<"private-booths" | "cocktail-lounge" | "full-buyout">("private-booths");
+  const [eventSpace, setEventSpace] = useState<"large-group" | "full-buyout">("large-group");
 
-  const openReservation = (experience: BookingExperience = "kitchen") => {
+  const openReservation = (experience: BookingExperience = "bar") => {
     setResExp(experience);
     setResOpen(true);
   };
 
   const openPrivateEvent = (
-    space: "private-booths" | "cocktail-lounge" | "full-buyout" = "private-booths"
+    space: "large-group" | "full-buyout" = "large-group"
   ) => {
     setEventSpace(space);
     setEventOpen(true);

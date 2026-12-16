@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowLeft, Flame } from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo";
-import { generateBreadcrumbSchema } from "@/lib/schema";
+import { generateBreadcrumbSchema, generateWebPageSchema } from "@/lib/schema";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CateringPlanner } from "@/components/catering/CateringPlanner";
@@ -10,9 +10,14 @@ import { CateringPlanner } from "@/components/catering/CateringPlanner";
 export const metadata = buildPageMetadata({
   title: "Indian Catering & Live Tandoor Events | Oakville & GTA",
   description:
-    "Order bespoke Indian catering from tandùr Kitchen & Bar in Oakville, Burlington & the GTA. Build your feast from 53 dishes with drop-off, chafing setup, full service or live tandoor.",
+    "Order bespoke Indian catering from tandùr Kitchen & Bar in Oakville, Burlington & Halton Region. Build your feast from our full kitchen menu with drop-off, chafing setup, full service or live tandoor.",
   path: "/catering",
   ogVariant: "kitchen",
+  keywords: [
+    "Indian catering Oakville",
+    "Live tandoor catering Halton",
+    "Corporate Indian catering Burlington",
+  ],
 });
 
 export default function CateringPage() {
@@ -20,6 +25,13 @@ export default function CateringPage() {
     { name: "Home", path: "/" },
     { name: "Catering", path: "/catering" },
   ]);
+  const webPageSchema = generateWebPageSchema({
+    name: "Indian Catering & Live Tandoor Service | Oakville & Halton Region",
+    description:
+      "Drop-off catering, chafing dish setup, full-service hospitality, and live tandoor service for events across Oakville, Burlington, Mississauga, Milton, and the GTA.",
+    path: "/catering",
+    aboutId: "restaurant",
+  });
 
   return (
     <div className="min-h-screen bg-cream-100 text-espresso-900 flex flex-col">
@@ -27,12 +39,16 @@ export default function CateringPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
       <Navbar />
 
       <main className="flex-1 pt-24 sm:pt-28 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div className="mb-5">
           <Link
-            href="/"
+            href="/kitchen"
             className="inline-flex items-center gap-2 text-xs uppercase tracking-luxury text-espresso-600 hover:text-terracotta-600 transition-colors font-semibold"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-terracotta-600" />

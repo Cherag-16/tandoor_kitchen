@@ -24,8 +24,8 @@ import { trackEvent } from "@/lib/analytics";
 
 export const PrivateDiningPlanner: React.FC = () => {
   const [selectedSpaceId, setSelectedSpaceId] = useState<
-    "private-booths" | "cocktail-lounge" | "full-buyout"
-  >("private-booths");
+    "large-group" | "full-buyout"
+  >("large-group");
   const [serverError, setServerError] = useState<string | null>(null);
   const [submittedResult, setSubmittedResult] = useState<{
     referenceId: string;
@@ -54,8 +54,8 @@ export const PrivateDiningPlanner: React.FC = () => {
       company: "",
       eventDate: today,
       eventTime: "18:30",
-      guestCount: 10,
-      preferredSpace: "private-booths",
+      guestCount: 20,
+      preferredSpace: "large-group",
       eventType: "Anniversary or Birthday",
       menuPreference: "Family-Style Tandoor & Heritage Mains",
       additionalNotes: "",
@@ -68,7 +68,7 @@ export const PrivateDiningPlanner: React.FC = () => {
     restaurantInfo.privateSpaces[0];
 
   const chooseSpace = (
-    id: "private-booths" | "cocktail-lounge" | "full-buyout",
+    id: "large-group" | "full-buyout",
     suggestedGuests: number
   ) => {
     setSelectedSpaceId(id);
@@ -144,7 +144,7 @@ export const PrivateDiningPlanner: React.FC = () => {
             Explore Group Dining &amp; Celebration Seating
           </h2>
           <p className="text-xs sm:text-sm text-espresso-600 font-light mt-1">
-            tandùr Kitchen &amp; Bar features an open dining room and Craft Bar lounge (no enclosed private rooms). Reserve connected group tables, lounge seating, or a full buyout.
+            tandùr Kitchen &amp; Bar features an open dining room and Bar &amp; Lounge (no enclosed private rooms). Reserve a large group booking starting from 20 guests or an exclusive full venue buyout for 50–80 guests.
           </p>
         </div>
 
@@ -155,7 +155,7 @@ export const PrivateDiningPlanner: React.FC = () => {
               <button
                 type="button"
                 key={sp.id}
-                onClick={() => chooseSpace(sp.id, sp.minGuests)}
+                onClick={() => chooseSpace(sp.id as "large-group" | "full-buyout", sp.minGuests)}
                 className={`px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-luxury font-semibold transition-all ${active
                   ? "bg-terracotta-600 text-white shadow-sm"
                   : "bg-cream-50 text-espresso-700 border border-cream-300 hover:border-terracotta-400"
@@ -294,7 +294,7 @@ export const PrivateDiningPlanner: React.FC = () => {
                 Inquire About Group Dining
               </h2>
               <p className="text-xs text-espresso-600 font-light mt-1">
-                All group dining &amp; buyout inquiries are sent directly to {restaurantInfo.email} and confirmed by our Oakville hospitality team.
+                All group dining &amp; buyout inquiries are reviewed and confirmed by our Oakville hospitality team.
               </p>
             </div>
 
@@ -330,14 +330,13 @@ export const PrivateDiningPlanner: React.FC = () => {
                   {...register("preferredSpace", {
                     onChange: (e) =>
                       setSelectedSpaceId(
-                        e.target.value as "private-booths" | "cocktail-lounge" | "full-buyout"
+                        e.target.value as "large-group" | "full-buyout"
                       ),
                   })}
                   className="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 text-sm"
                 >
-                  <option value="private-booths">Reserved Dining Room Tables (6–14 Guests)</option>
-                  <option value="cocktail-lounge">Cocktail Lounge Groups (15–35 Guests)</option>
-                  <option value="full-buyout">Full Restaurant Buyout (Up to 80+ Guests)</option>
+                  <option value="large-group">Large Group Booking (From 20 Guests)</option>
+                  <option value="full-buyout">Full Venue Buyout (50–80 Guests)</option>
                 </select>
                 {errors.preferredSpace && (
                   <p className="text-[11px] text-red-600 mt-1">{errors.preferredSpace.message}</p>
@@ -392,12 +391,12 @@ export const PrivateDiningPlanner: React.FC = () => {
               </div>
               <div>
                 <label className="block text-[11px] uppercase tracking-wider font-semibold text-espresso-800 mb-1">
-                  Guest Count (4–200) *
+                  Guest Count (20–80) *
                 </label>
                 <input
                   type="number"
-                  min={4}
-                  max={200}
+                  min={20}
+                  max={80}
                   {...register("guestCount")}
                   className="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-300 text-sm"
                 />
@@ -461,8 +460,8 @@ export const PrivateDiningPlanner: React.FC = () => {
                   <option value="Multi-Course Plated Dining">
                     Multi-Course Plated Dining
                   </option>
-                  <option value="Passed Canapés & Craft Bar Package">
-                    Passed Canapés &amp; Craft Bar Package
+                  <option value="Passed Canapés & Bar Lounge Package">
+                    Passed Canapés &amp; Bar Lounge Package
                   </option>
                 </select>
               </div>

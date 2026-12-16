@@ -109,7 +109,7 @@ export const MenuRouteSkeleton: React.FC<{ variant?: "kitchen" | "bar" }> = ({
       }`}
     >
       <p role="status" className="sr-only">
-        Loading {isBar ? "Craft Bar" : "Kitchen"} menu...
+        Loading {isBar ? "Bar & Lounge" : "Kitchen"} menu...
       </p>
 
       <div

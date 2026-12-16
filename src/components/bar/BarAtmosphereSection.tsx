@@ -16,39 +16,39 @@ interface AtmosphereFrame {
 const ATMOSPHERE_FRAMES: AtmosphereFrame[] = [
   {
     id: "edison-canopy",
-    scene: "01 • Overhead Glow",
-    title: "Warm Canopy & Shelves",
+    scene: "Overhead Glow",
+    title: "Warm Edison Canopy",
     caption:
-      "Suspended filament bulbs reflect across backlit liquor shelving and the glowing -BAR- sign.",
+      "Suspended filament bulbs cast a warm amber glow above the timber ceiling and frosted -BAR- sign.",
     image: "/assets/bar/tandur-bar-lights.webp",
-    alt: "Warm amber lighting, suspended glassware rack, backlit shelves, and -BAR- glow inside Tandùr Craft Bar",
+    alt: "Warm amber lighting, suspended glassware rack, and -BAR- glow inside Tandùr Bar & Lounge",
   },
   {
-    id: "illuminated-shelves",
-    scene: "02 • Behind the Bar",
-    title: "Crafted Beneath the Shelves",
+    id: "behind-the-bar",
+    scene: "Behind the Bar",
+    title: "Built Behind the Bar",
     caption:
-      "Cocktails and classic pours built beneath illuminated shelving stocked with single malts and botanicals.",
+      "Cocktails and classic pours built to order beneath curated rows of single malts and botanicals.",
     image: "/assets/bar/tandur-bartender.webp",
-    alt: "Tandùr Craft Bar bartender preparing a cocktail in front of illuminated liquor shelves and the -BAR- glow",
+    alt: "Tandùr Bar & Lounge bartender preparing a cocktail in front of the glowing -BAR- sign",
   },
   {
-    id: "counter-seating",
-    scene: "03 • Counter & Seating",
-    title: "The Illuminated Counter & Lounge",
+    id: "amber-counter",
+    scene: "Amber Bar Counter",
+    title: "The Marble Counter & Lounge",
     caption:
-      "A sleek L-shaped counter outlined in golden LED light frames the bar and evening lounge seating.",
+      "A sleek L-shaped counter outlined in golden LED light anchors the evening lounge experience.",
     image: "/assets/bar/tandur-bar-counter.webp",
-    alt: "Tandùr Bar L-counter with golden LED trim, neon -BAR- sign, Edison ceiling, and illuminated bottle shelves",
+    alt: "Tandùr Bar L-counter with golden LED trim, neon -BAR- sign, and Edison wood ceiling",
   },
   {
     id: "full-bar-stage",
-    scene: "04 • Full Bar Stage",
+    scene: "Full Bar Stage",
     title: "Shaking Beneath the Amber Canopy",
     caption:
-      "Four illuminated rows of global spirits set the backdrop as bespoke cocktails pour onto the counter.",
+      "Curated rows of global spirits set the backdrop as bespoke cocktails pour onto the counter.",
     image: "/assets/bar/tandur-bar-crest-shelves.webp",
-    alt: "Bartender mixing cocktails beneath four backlit spirit tiers and -BAR- glow with cocktails served on the counter",
+    alt: "Bartender mixing cocktails beneath stocked spirit tiers and -BAR- glow with cocktails served on the counter",
   },
 ];
 
@@ -64,7 +64,7 @@ export const BarAtmosphereSection: React.FC = () => {
         {/* Section Header */}
         <div className="max-w-2xl mb-8 sm:mb-10">
           <span className="inline-block text-[11px] uppercase tracking-widestPlus text-bar-amber font-semibold mb-3">
-            Scene 02 • Inside the Atmosphere
+            Inside the Atmosphere
           </span>
           <h2 className="font-serif text-3xl sm:text-5xl text-bar-parchment font-normal leading-tight mb-4">
             AN ATMOSPHERE WORTH{" "}

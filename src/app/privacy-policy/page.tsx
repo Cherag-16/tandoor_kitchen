@@ -21,7 +21,7 @@ export default function PrivacyPolicyPage() {
       <main className="flex-1 pt-24 sm:pt-28 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto w-full">
         <div className="mb-6">
           <Link
-            href="/"
+            href="/kitchen"
             className="inline-flex items-center gap-2 text-xs uppercase tracking-luxury text-espresso-600 hover:text-terracotta-600 font-semibold"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-terracotta-600" />
@@ -36,7 +36,7 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2 className="font-serif text-xl text-espresso-900 mb-2">1. Information We Collect</h2>
             <p>
-              When you submit a table reservation request, Craft Bar seat request, catering enquiry, or group dining request at {restaurantInfo.legalName}, we collect only the contact and booking details you provide: your name, email address, phone number, preferred date/time, party size, seating or space preference, venue address (for catering), and any dietary or special requests.
+              When you submit a table reservation request, Bar &amp; Lounge seat request, catering enquiry, or group dining request at {restaurantInfo.legalName}, we collect only the contact and booking details you provide: your name, email address, phone number, preferred date/time, party size, seating or space preference, venue address (for catering), and any dietary or special requests.
             </p>
           </section>
 

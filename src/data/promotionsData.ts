@@ -162,10 +162,10 @@ export const defaultPromotions: PromotionItem[] = [
   },
   {
     id: "promo-happy-hour",
-    title: "Craft Bar Happy Hour",
+    title: "Bar & Lounge Happy Hour",
     subtitle: "Cocktails, Draught Pints & Bar Small Bites",
     description:
-      "Step beneath the warm Edison canopy at Tandùr Craft Bar for relaxed mid-week Happy Hour pours, Indian-botanical cocktails, crisp Crispy Corn, and Masala Peanuts.",
+      "Step beneath the warm Edison canopy at Tandùr Bar & Lounge for relaxed mid-week Happy Hour pours, botanical cocktails, crisp Crispy Corn, and Masala Peanuts.",
     badge: "Monday – Thursday",
     domain: "bar",
     offerPrice: "Happy Hour Specials",
@@ -178,9 +178,9 @@ export const defaultPromotions: PromotionItem[] = [
       endTime: "18:00",
     },
     image: "/assets/bar/bar-menu-rocks-tent.webp",
-    ctaLabel: "Reserve at Craft Bar",
+    ctaLabel: "Reserve at Bar & Lounge",
     ctaHref: "#reserve-bar",
-    terms: "Offered Monday through Thursday in the Craft Bar & Lounge. Responsible service applies.",
+    terms: "Offered Monday through Thursday in Tandùr Bar & Lounge. Responsible service applies.",
     active: true,
     featured: true,
     displayOrder: 2,
@@ -188,7 +188,7 @@ export const defaultPromotions: PromotionItem[] = [
   {
     id: "promo-amritsari-kulcha",
     title: "Amritsari Kulcha & Chole Tradition",
-    subtitle: "900°F Charcoal Clay Oven Specialty",
+    subtitle: "Charcoal Clay Oven Specialty",
     description:
       "Hand-stretched flaky stuffed kulchas baked fresh to order against blistering clay walls — paired with rich slow-simmered Pindi Chole, pickled sirka onions, and house chutneys.",
     badge: "House Signature",
@@ -213,9 +213,9 @@ export const defaultPromotions: PromotionItem[] = [
   {
     id: "promo-group-celebrations",
     title: "Group Dining & Catering Packages",
-    subtitle: "Reserved Table Groups, Cocktail Mixers & Live Tandoor",
+    subtitle: "Large Group Bookings (From 20 Guests) & Buyouts (50–80 Guests)",
     description:
-      "Host birthdays, corporate lunches, and family milestones with reserved restaurant table sections in Oakville or drop-off, chafing setup, and live tandoor catering across the GTA.",
+      "Host birthdays, corporate lunches, and family milestones with large group bookings from 20 guests, full buyouts (50–80 guests), or catering across the GTA.",
     badge: "Events & Groups",
     domain: "both",
     offerPrice: "Custom Tailored Quote",

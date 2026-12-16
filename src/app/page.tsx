@@ -1,41 +1,59 @@
 import React from "react";
 import { buildPageMetadata } from "@/lib/seo";
+import { generateBreadcrumbSchema, generateWebPageSchema } from "@/lib/schema";
 import { Navbar } from "@/components/layout/Navbar";
-import { CinematicIntro } from "@/components/hero/CinematicIntro";
-import { HeroSection } from "@/components/hero/HeroSection";
-import { SignatureDishes } from "@/components/signatures/SignatureDishes";
-import { ExperienceGallery } from "@/components/gallery/ExperienceGallery";
-import { HeritageStory } from "@/components/about/HeritageStory";
-import { HospitalityPreviews } from "@/components/about/HospitalityPreviews";
-import { TestimonialsSection } from "@/components/testimonials/TestimonialsSection";
-import { LocationHours } from "@/components/location/LocationHours";
 import { Footer } from "@/components/layout/Footer";
+import { BarHero } from "@/components/bar/BarHero";
+import { BarAtmosphereSection } from "@/components/bar/BarAtmosphereSection";
+import { BarCinematicSequence } from "@/components/bar/BarCinematicSequence";
+import { BarDrinkShowcase } from "@/components/bar/BarDrinkShowcase";
+import { BarReservationCTA } from "@/components/bar/BarReservationCTA";
 
 export const metadata = buildPageMetadata({
-  title: "tandùr Kitchen & Bar | Clay-Oven Indian Dining & Craft Bar in Oakville, ON",
+  title: "tandùr Bar & Lounge | Botanical Cocktails, Spirits & Lounge in Oakville",
   description:
-    "Authentic 900°F charcoal tandoor dining in Oakville, Ontario. Enjoy Amritsari stuffed kulchas, smoky tikkas, dum biryanis, craft cocktails, catering & group dining.",
+    "Step inside Tandùr Bar & Lounge in Oakville, Ontario. Warm timber & Edison bulb atmosphere, saffron-cardamom cocktails, zero-proof botanical mocktails, spirits, wine, draught beer & bar bites.",
   path: "/",
-  ogVariant: "kitchen",
+  ogVariant: "bar",
+  keywords: [
+    "Tandur Bar & Lounge",
+    "Cocktail lounge Oakville",
+    "Indian cocktails Oakville",
+    "Whisky bar Oakville",
+  ],
 });
 
 export default function HomePage() {
+  const breadcrumb = generateBreadcrumbSchema([{ name: "Bar & Lounge", path: "/" }]);
+  const webPageSchema = generateWebPageSchema({
+    name: "tandùr Bar & Lounge | Botanical Cocktails & Lounge in Oakville",
+    description:
+      "Evening cocktails, zero-proof botanical infusions, single malts, wine, draught beer, and bar bites at 2501 Third Line Unit # D4 in Oakville, Ontario.",
+    path: "/",
+    aboutId: "lounge",
+  });
+
   return (
-    <div className="min-h-screen bg-cream-100 text-espresso-900 flex flex-col relative">
-      <CinematicIntro />
+    <div className="min-h-screen bg-bar-obsidian text-bar-parchment flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
       <Navbar />
 
       <main className="flex-1">
-        <HeroSection />
-        <SignatureDishes />
-        <ExperienceGallery />
-        <HeritageStory />
-        <HospitalityPreviews />
-        <TestimonialsSection />
-        <LocationHours />
+        <BarHero />
+        <BarAtmosphereSection />
+        <BarCinematicSequence />
+        <BarDrinkShowcase />
+        <BarReservationCTA />
       </main>
 
-      <Footer theme="kitchen" />
+      <Footer theme="bar" />
     </div>
   );
 }

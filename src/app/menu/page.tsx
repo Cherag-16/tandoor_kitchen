@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowLeft, UtensilsCrossed } from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo";
-import { generateBreadcrumbSchema } from "@/lib/schema";
+import { generateBreadcrumbSchema, generateKitchenMenuSchema } from "@/lib/schema";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { KitchenMenuExperience } from "@/components/menu/KitchenMenuExperience";
@@ -18,8 +18,10 @@ export const metadata = buildPageMetadata({
 export default function MenuPage() {
   const breadcrumb = generateBreadcrumbSchema([
     { name: "Home", path: "/" },
+    { name: "Kitchen", path: "/kitchen" },
     { name: "Kitchen Menu", path: "/menu" },
   ]);
+  const kitchenMenuSchema = generateKitchenMenuSchema();
 
   return (
     <div className="min-h-screen bg-cream-100 text-espresso-900 flex flex-col">
@@ -27,12 +29,16 @@ export default function MenuPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(kitchenMenuSchema) }}
+      />
       <Navbar />
 
       <main className="flex-1 pt-24 sm:pt-28 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div className="mb-5">
           <Link
-            href="/"
+            href="/kitchen"
             className="inline-flex items-center gap-2 text-xs uppercase tracking-luxury text-espresso-600 hover:text-terracotta-600 transition-colors font-semibold"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-terracotta-600" />

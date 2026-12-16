@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { restaurantInfo } from "@/data/restaurantInfo";
+import { getCanonicalBaseUrl } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = restaurantInfo.baseUrl.replace(/\/$/, "");
+  const baseUrl = getCanonicalBaseUrl();
   return {
     rules: [
       {
@@ -12,6 +12,7 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
+    host: baseUrl,
   };
 }
 

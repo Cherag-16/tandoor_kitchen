@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowLeft, Sparkles } from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo";
-import { generateBreadcrumbSchema } from "@/lib/schema";
+import { generateBreadcrumbSchema, generateWebPageSchema } from "@/lib/schema";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PrivateDiningPlanner } from "@/components/dining/PrivateDiningPlanner";
@@ -10,7 +10,7 @@ import { PrivateDiningPlanner } from "@/components/dining/PrivateDiningPlanner";
 export const metadata = buildPageMetadata({
   title: "Group Dining, Celebrations & Venue Buyouts | Oakville, ON",
   description:
-    "Plan group dining celebrations, cocktail lounge gatherings, and full restaurant buyouts at tandùr Kitchen & Bar in Oakville. Reserved dining tables (6–14), Cocktail Lounge (15–35), and Full Buyouts (80+).",
+    "Plan large group bookings (from 20 guests) and full venue buyouts (50–80 guests) for celebrations and corporate gatherings at tandùr Kitchen & Bar in Oakville.",
   path: "/group-dining",
   ogVariant: "kitchen",
   keywords: [
@@ -25,6 +25,13 @@ export default function GroupDiningPage() {
     { name: "Home", path: "/" },
     { name: "Group Dining", path: "/group-dining" },
   ]);
+  const webPageSchema = generateWebPageSchema({
+    name: "Group Dining, Celebrations & Venue Buyouts | Oakville, ON",
+    description:
+      "Large group bookings starting from 20 guests and full venue buyouts for 50 to 80 guests at tandùr Kitchen & Bar in Oakville.",
+    path: "/group-dining",
+    aboutId: "restaurant",
+  });
 
   return (
     <div className="min-h-screen bg-cream-100 text-espresso-900 flex flex-col">
@@ -32,12 +39,16 @@ export default function GroupDiningPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
       <Navbar />
 
       <main className="flex-1 pt-24 sm:pt-28 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div className="mb-5">
           <Link
-            href="/"
+            href="/kitchen"
             className="inline-flex items-center gap-2 text-xs uppercase tracking-luxury text-espresso-600 hover:text-terracotta-600 transition-colors font-semibold"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-terracotta-600" />
@@ -54,7 +65,7 @@ export default function GroupDiningPage() {
             Group Dining &amp; Celebrations
           </h1>
           <p className="text-sm sm:text-base text-espresso-600 font-light leading-relaxed">
-            Reserved group table sections in our main dining room, Craft Bar lounge gatherings, and full venue buyouts tailored to your occasion in Oakville, Ontario. (Please note: we feature open-plan group seating rather than enclosed private dining rooms.)
+            Large group bookings starting from 20 guests and full venue buyouts (50–80 guests) tailored to your occasion in Oakville, Ontario. (Open dining room layout without enclosed private rooms.)
           </p>
         </div>
 

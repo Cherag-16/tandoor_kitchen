@@ -129,7 +129,7 @@ export async function sendReservationEmails(data: {
   specialRequests?: string;
 }): Promise<{ customer: EmailSendResult; staff: EmailSendResult }> {
   const isBar = data.experience === "bar";
-  const areaTitle = isBar ? "tandùr Craft Bar & Lounge" : "tandùr Kitchen";
+  const areaTitle = isBar ? "tandùr Bar & Lounge" : "tandùr Kitchen";
 
   const customerHtml = wrapEmailLayout({
     theme: isBar ? "bar" : "kitchen",
@@ -305,9 +305,10 @@ export async function sendPrivateDiningEmails(data: {
   additionalNotes?: string;
 }): Promise<{ customer: EmailSendResult; staff: EmailSendResult }> {
   const spaceLabelMap: Record<string, string> = {
+    "large-group": "Large Group Booking (From 20 Guests)",
+    "full-buyout": "Full Venue Buyout (50–80 Guests)",
     "private-booths": "Reserved Dining Room Tables",
-    "cocktail-lounge": "Cocktail Lounge Groups",
-    "full-buyout": "Full Restaurant Buyout",
+    "cocktail-lounge": "Lounge Groups",
   };
   const spaceDisplay = spaceLabelMap[data.preferredSpace] || data.preferredSpace;
 

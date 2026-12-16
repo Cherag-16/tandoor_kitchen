@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MapPin, Phone, Mail, Clock, Calendar, Instagram, Facebook } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Calendar, Instagram } from "lucide-react";
 import { restaurantInfo } from "@/data/restaurantInfo";
 import { useBooking } from "@/components/providers/BookingProvider";
 import { trackEvent } from "@/lib/analytics";
@@ -16,7 +16,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onOpenReservation, theme }) => {
   const pathname = usePathname() || "/";
-  const isBar = theme ? theme === "bar" : pathname.startsWith("/bar");
+  const isBar = theme ? theme === "bar" : pathname === "/" || pathname.startsWith("/bar");
   const { openReservation } = useBooking();
 
   const handleReserve = () => {
@@ -40,7 +40,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenReservation, theme }) => {
         >
           {/* Brand */}
           <div className="lg:col-span-4 space-y-4">
-            <Link href={isBar ? "/bar" : "/"} className="inline-flex items-center gap-3.5">
+            <Link href={isBar ? "/" : "/kitchen"} className="inline-flex items-center gap-3.5">
               <div className="relative w-14 h-16 shrink-0">
                 <Image
                   src="/assets/branding/tandur_logo_badge.png"
@@ -63,7 +63,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenReservation, theme }) => {
                     isBar ? "text-bar-brass" : "text-terracotta-600"
                   }`}
                 >
-                  {isBar ? "Craft Bar & Lounge" : "Kitchen & Bar"}
+                  {isBar ? "Bar & Lounge" : "Kitchen & Bar"}
                 </span>
               </div>
             </Link>
@@ -97,7 +97,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenReservation, theme }) => {
             </h4>
             <ul className="space-y-2 text-xs font-medium">
               <li>
-                <Link href="/" className="hover:underline">
+                <Link href="/kitchen" className="hover:underline">
                   Kitchen Homepage
                 </Link>
               </li>
@@ -107,13 +107,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenReservation, theme }) => {
                 </Link>
               </li>
               <li>
-                <Link href="/promotions" className="hover:underline">
-                  Promotions &amp; Offers
+                <Link href="/catering" className="hover:underline">
+                  Catering &amp; Live Tandoor
                 </Link>
               </li>
               <li>
-                <Link href="/catering" className="hover:underline">
-                  Catering &amp; Live Tandoor
+                <Link href="/promotions" className="hover:underline">
+                  Promotions &amp; Offers
                 </Link>
               </li>
               <li>
@@ -130,11 +130,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenReservation, theme }) => {
                 isBar ? "text-bar-parchment" : "text-espresso-900"
               }`}
             >
-              Craft Bar
+              Bar &amp; Lounge
             </h4>
             <ul className="space-y-2 text-xs font-medium">
               <li>
-                <Link href="/bar" className="hover:underline">
+                <Link href="/" className="hover:underline">
                   Bar & Lounge Experience
                 </Link>
               </li>
@@ -217,19 +217,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenReservation, theme }) => {
               >
                 <Instagram className="w-4 h-4" />
               </a>
-              <a
-                href={restaurantInfo.socials.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors ${
-                  isBar
-                    ? "border-bar-brass/30 text-bar-parchment hover:border-bar-brass"
-                    : "border-cream-300 bg-cream-50 text-espresso-900 hover:border-terracotta-500"
-                }`}
-              >
-                <Facebook className="w-4 h-4" />
-              </a>
               <span className="text-xs">@tandurkitchenandbar</span>
             </div>
           </div>
@@ -238,7 +225,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenReservation, theme }) => {
         {/* Legal & Bottom Bar */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px]">
           <p>
-            © {new Date().getFullYear()} {restaurantInfo.legalName}. Oakville, Ontario, Canada.
+            © {new Date().getFullYear()} {restaurantInfo.legalName}. Oakville, Ontario — Warm Canadian Indian Hospitality.
           </p>
           <p className="opacity-80 text-center">
             {isBar ? restaurantInfo.responsibleDrinkingNotice : restaurantInfo.allergenNotice}

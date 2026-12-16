@@ -1,17 +1,14 @@
 "use client";
-
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  ArrowUpRight,
   BookOpen,
   Calendar,
   ChevronLeft,
   ChevronRight,
-  Flame,
   MapPin,
   Sparkles,
   Star,
@@ -36,7 +33,7 @@ const HERO_SLIDES = [
     alt: "Tandoor-charred Paneer Tikka skewers at tandùr Kitchen & Bar",
     eyebrow: "Charcoal Signature",
     title: "Tandoor Paneer Tikka",
-    caption: "Spiced curd marinade • Blistered over live 900°F embers",
+    caption: "Spiced curd marinade • Blistered over live charcoal embers",
   },
   {
     src: "/assets/gallery/dining-curries-spread.webp",
@@ -48,7 +45,7 @@ const HERO_SLIDES = [
   {
     src: "/assets/dishes/kulchas/PMJ05717.webp",
     alt: "Amritsari Stuffed Kulcha plated with Pindi chole and chutneys",
-    eyebrow: "900°F Clay Oven",
+    eyebrow: "Clay Oven",
     title: "Amritsari Stuffed Kulcha",
     caption: "Flaky layered dough served hot with Pindi chole",
   },
@@ -61,8 +58,8 @@ const HERO_SLIDES = [
   },
   {
     src: "/assets/bar/royal-smoke-old-fashioned.webp",
-    alt: "Royal Smoke Old Fashioned cocktail prepared at tandùr Craft Bar",
-    eyebrow: "Craft Bar & Lounge",
+    alt: "Royal Smoke Old Fashioned cocktail prepared at tandùr Bar & Lounge",
+    eyebrow: "Bar & Lounge",
     title: "Botanical Cocktails & Spirits",
     caption: "Smoked bourbon infusions, masala sours & evening pours",
   },
@@ -119,7 +116,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenReservation }) =
   const activeSlide = HERO_SLIDES[current];
 
   return (
-    <section className="relative flex items-center justify-center pt-24 sm:pt-28 pb-8 sm:pb-10 lg:pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden bg-cream-100 rattan-pattern">
+    <section className="relative flex items-center justify-center pt-28 sm:pt-32 pb-8 sm:pb-10 lg:pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden bg-cream-100 rattan-pattern">
       <AmbientCanvas3D />
 
       <div className="absolute top-16 left-4 sm:left-10 w-20 sm:w-28 h-20 sm:h-28 pointer-events-none opacity-20 z-0">
@@ -150,7 +147,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenReservation }) =
         >
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cream-50 border border-terracotta-400/30 text-terracotta-700 text-[11px] font-semibold uppercase tracking-widestPlus mb-3 sm:mb-4 shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-terracotta-500" />
-            <span>Oakville, Ontario • Live Clay-Oven &amp; Craft Bar</span>
+            <span>Oakville, Ontario • Live Clay-Oven &amp; Lounge</span>
           </div>
 
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-[68px] text-espresso-900 font-normal leading-[1.06] mb-3.5 sm:mb-4">
@@ -159,7 +156,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenReservation }) =
           </h1>
 
           <p className="text-espresso-600 text-sm sm:text-base xl:text-lg font-light leading-relaxed max-w-xl mx-auto lg:mx-0 mb-5 sm:mb-6">
-            Hand-stretched Amritsari kulchas blistered in our 900°F live charcoal tandoor, slow-simmered heritage curries, and botanical mixology in Oakville.
+            Hand-stretched Amritsari kulchas blistered in our live charcoal tandoor, slow-simmered heritage curries, and botanical mixology in Oakville.
           </p>
 
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-5 sm:mb-6">
@@ -223,7 +220,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenReservation }) =
             <div
               role="region"
               aria-roledescription="carousel"
-              aria-label="Featured dishes and Craft Bar showcase"
+              aria-label="Featured dishes and Bar & Lounge showcase"
               className="relative z-10 w-full aspect-[5/6] rounded-t-full rounded-b-3xl overflow-hidden border-4 border-terracotta-500/25 shadow-2xl bg-espresso-950 group"
             >
               {HERO_SLIDES.map((slide, idx) => {
@@ -364,47 +361,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenReservation }) =
                 {statusMessage}
               </p>
             </div>
-
-            {/* Elevated Floating Kulcha Signature Card (cleanly docked without overlapping slide caption) */}
-            <motion.div
-              animate={reducedMotion ? undefined : { y: [0, -6, 0] }}
-              transition={{ duration: 4.4, repeat: Infinity, ease: "easeInOut" }}
-              className="relative z-30 -mt-5 sm:-mt-6 ml-2 sm:-ml-5 mr-auto w-[calc(100%-1rem)] max-w-[285px] sm:max-w-[310px]"
-            >
-              <Link
-                href="/menu"
-                className="group relative flex items-center gap-3 p-3 pr-3.5 rounded-2xl bg-espresso-950/95 text-cream-50 backdrop-blur-xl border border-spice-400/50 ring-1 ring-white/15 shadow-[0_18px_40px_-10px_rgba(32,16,9,0.52)] hover:border-spice-300 transition-all duration-300"
-              >
-                <div
-                  aria-hidden="true"
-                  className="absolute top-0 left-5 right-10 h-[2px] rounded-full bg-gradient-to-r from-spice-300 via-terracotta-500 to-transparent"
-                />
-
-                <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden bg-espresso-900 shrink-0 border border-spice-400/55 shadow-md">
-                  <Image
-                    src="/assets/dishes/kulchas/PMJ05717.webp"
-                    alt="Amritsari Stuffed Kulcha served with Pindi chole"
-                    fill
-                    sizes="64px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                </div>
-
-                <div className="min-w-0">
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-terracotta-600/30 border border-terracotta-400/45 text-[9px] uppercase tracking-luxury text-spice-300 font-bold mb-0.5">
-                    <Flame className="w-2.5 h-2.5 text-spice-300" aria-hidden="true" />
-                    <span>Tandoor Specialty</span>
-                  </span>
-                  <p className="font-serif text-sm sm:text-base font-medium text-cream-50 leading-tight flex items-center gap-1 group-hover:text-spice-300 transition-colors">
-                    <span>Amritsari Stuffed Kulcha</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-spice-300 shrink-0 opacity-80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </p>
-                  <p className="text-[11px] text-cream-200/85 font-light mt-0.5 leading-snug">
-                    Served with Chole, Chutney &amp; Onions
-                  </p>
-                </div>
-              </Link>
-            </motion.div>
           </div>
         </motion.div>
       </div>

@@ -45,8 +45,8 @@ export const CraftBarSection: React.FC<CraftBarSectionProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeading
           theme="bar"
-          subtitle="Evening Cocktail Bar & Lounge"
-          title="Crafted Infusions, Spirits & Lounge Seating"
+          subtitle="Evening Bar & Lounge"
+          title="Signature Infusions, Spirits & Lounge Pourings"
           description="Saffron-cardamom cocktails, house-smoked classics, zero-proof spice refreshers, single malts, wine, and crisp bar bites in Oakville."
         />
 
@@ -54,7 +54,7 @@ export const CraftBarSection: React.FC<CraftBarSectionProps> = ({
           <div className="lg:col-span-6 rounded-3xl overflow-hidden bg-bar-espresso border border-bar-brass/25 shadow-2xl relative aspect-[4/3]">
             <Image
               src="/assets/bar/tandur-bar-interior.webp"
-              alt="Inside Tandùr Craft Bar & Lounge with warm timber ceiling Edison lights and illuminated shelves"
+              alt="Inside Tandùr Bar & Lounge with warm timber ceiling Edison lights"
               fill
               sizes="(max-width: 1024px) 100vw, 600px"
               placeholder={imageBlurData["/assets/bar/tandur-bar-interior.webp"] ? "blur" : "empty"}
@@ -69,7 +69,7 @@ export const CraftBarSection: React.FC<CraftBarSectionProps> = ({
             </div>
             <div className="absolute bottom-4 left-5 right-5 pointer-events-none">
               <p className="font-serif text-lg text-bar-parchment">
-                Warm Edison Canopy &amp; Illuminated Spirits Bar
+                Warm Edison Canopy &amp; Amber Spirits Bar
               </p>
             </div>
           </div>
@@ -88,7 +88,7 @@ export const CraftBarSection: React.FC<CraftBarSectionProps> = ({
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-bar-obsidian/80 via-transparent to-transparent" />
                 <span className="absolute bottom-3 left-3 text-xs font-serif text-bar-parchment">
-                  Smoked Craft Martinis
+                  Smoked Martinis
                 </span>
               </div>
 
@@ -104,7 +104,7 @@ export const CraftBarSection: React.FC<CraftBarSectionProps> = ({
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-bar-obsidian/80 via-transparent to-transparent" />
                 <span className="absolute bottom-3 left-3 text-xs font-serif text-bar-parchment">
-                  Smoked Craft Cocktails
+                  Smoked Bourbon Cocktails
                 </span>
               </div>
             </div>
@@ -131,11 +131,11 @@ export const CraftBarSection: React.FC<CraftBarSectionProps> = ({
               </button>
 
               <Link
-                href={isStandalonePage ? "/bar/menu" : "/bar"}
+                href={isStandalonePage ? "/bar/menu" : "/"}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-bar-brass/40 hover:border-bar-brass text-bar-parchment text-xs uppercase tracking-luxury font-semibold transition-all"
               >
                 <Wine className="w-3.5 h-3.5 text-bar-brass" />
-                <span>{isStandalonePage ? "Full Bar & Spirits Menu" : "Enter Craft Bar Experience"}</span>
+                <span>{isStandalonePage ? "Full Bar & Spirits Menu" : "Enter Bar & Lounge Experience"}</span>
                 <ArrowRight className="w-3.5 h-3.5 text-bar-brass" />
               </Link>
             </div>

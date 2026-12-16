@@ -74,7 +74,7 @@ export const kitchenCategories: MenuCategoryMeta[] = [
     id: "breads",
     domain: "kitchen",
     label: "Kulchas & Breads",
-    subtitle: "Hand-Stretched 900°F Tandoor Breads",
+    subtitle: "Hand-Stretched Tandoor Breads",
     note: "Kulchas served with Chole, Tamarind Chutney and Lachha Onions",
     displayOrder: 4,
   },

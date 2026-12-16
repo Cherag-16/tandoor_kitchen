@@ -32,7 +32,7 @@ export const TestimonialsSection: React.FC = () => {
                 ))}
               </div>
               <span className="text-[11px] text-espresso-600 font-medium block">
-                {restaurantInfo.rating.source} • {restaurantInfo.rating.reviewCount}+ Votes
+                {restaurantInfo.rating.source} • {restaurantInfo.rating.reviewCount} Reviews
               </span>
             </div>
           </div>

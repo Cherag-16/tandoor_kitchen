@@ -41,24 +41,24 @@ export default function NotFound() {
             </h1>
 
             <p className="text-sm sm:text-base text-espresso-600 font-light leading-relaxed max-w-md mb-8">
-              The table or URL you followed may have moved or contains a small typo. Return to our Oakville Kitchen dining room or step straight into the Craft Bar.
+              The table or URL you followed may have moved or contains a small typo. Step straight into Bar &amp; Lounge or return to our Oakville Kitchen dining room.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3 mb-8 w-full">
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-terracotta-600 hover:bg-terracotta-700 text-white text-xs uppercase tracking-luxury font-semibold transition-colors shadow-sm"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                <span>Return to Kitchen</span>
-              </Link>
-
-              <Link
-                href="/bar"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-bar-obsidian hover:bg-bar-espresso text-bar-amber border border-bar-brass/35 text-xs uppercase tracking-luxury font-semibold transition-colors"
               >
                 <Wine className="w-4 h-4" />
-                <span>Enter Craft Bar</span>
+                <span>Enter Bar &amp; Lounge</span>
+              </Link>
+
+              <Link
+                href="/kitchen"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-terracotta-600 hover:bg-terracotta-700 text-white text-xs uppercase tracking-luxury font-semibold transition-colors shadow-sm"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>Explore Kitchen</span>
               </Link>
             </div>
 

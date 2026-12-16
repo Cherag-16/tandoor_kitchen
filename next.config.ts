@@ -19,6 +19,11 @@ export default function createNextConfig(phase: string): NextConfig {
           destination: "/group-dining",
           permanent: true,
         },
+        {
+          source: "/bar",
+          destination: "/",
+          permanent: true,
+        },
       ];
     },
     async headers() {

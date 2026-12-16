@@ -132,7 +132,7 @@ export const KitchenMenuExperience: React.FC = () => {
                   : "bg-cream-50 text-espresso-700 border border-cream-300 hover:border-terracotta-400"
                   }`}
               >
-                All ({items.filter((i) => i.domain === "kitchen").length})
+                All
               </button>
               {staticKitchenCategories.map((cat) => (
                 <button

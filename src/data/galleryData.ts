@@ -12,82 +12,52 @@ export interface GalleryItem {
 
 export const galleryItems: GalleryItem[] = [
   // ========================
-  // DISHES (6 curated dishes -> clean 2+1+1 / 1+1+2 grid)
+  // DISHES (4 signature dishes: Sizzling Tikka, Speciality Kulcha, Dum Biryani, Flavourful Curry)
   // ========================
   {
     id: "gal-dish-1",
-    title: "The Grand Royal Feast",
-    category: "Dishes",
-    image: "/assets/gallery/01_copy.webp",
-    aspect: "landscape",
-    description:
-      "An authentic Oakville table of copper-pot Murg Dum Biryani, charred tandoori chicken legs, Hariyali paneer tikka, and house-made Paan Ice Cream.",
-    instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
-  },
-  {
-    id: "gal-dish-2",
-    title: "Sizzling Paneer Tikka Skillet",
+    title: "Sizzling Tikka",
     category: "Dishes",
     image: "/assets/gallery/paneer-tikka-sizzler.webp",
     aspect: "portrait",
     description:
-      "Golden tandoor-roasted cottage cheese cubes served smoking on cast iron with spiced red onions and fresh lime.",
+      "Golden tandoor-roasted cottage cheese cubes served sizzling on cast iron with charred onions and fresh lime.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
-    id: "gal-dish-3",
-    title: "Charcoal Chicken Tikka Platter",
-    category: "Dishes",
-    image: "/assets/gallery/chicken-tikka-sizzler.webp",
-    aspect: "portrait",
-    description:
-      "Boneless chicken overnight-marinated in strained yogurt and Kashmiri spices, flame-seared on cast iron.",
-    instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
-  },
-  {
-    id: "gal-dish-4",
-    title: "Amritsari Stuffed Kulcha & Chole",
+    id: "gal-dish-2",
+    title: "Speciality Kulcha",
     category: "Dishes",
     image: "/assets/gallery/kulcha_offer_2.webp",
     aspect: "portrait",
     description:
-      "Flaky hand-stretched layered kulcha blistered in the clay oven, served with spiced Pindi chana, raita, and chutneys.",
+      "Flaky hand-stretched stuffed Amritsari kulcha blistered in our clay oven, served hot with Pindi chana and chutneys.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
-    id: "gal-dish-5",
-    title: "Copper-Handi Subz Dum Biryani",
+    id: "gal-dish-3",
+    title: "Dum Biryani",
     category: "Dishes",
     image: "/assets/gallery/veg-biryani-handi.webp",
     aspect: "portrait",
     description:
-      "Fragrant long-grain basmati slow-cooked with saffron and seasonal vegetables, served with house raita and salan.",
+      "Fragrant long-grain basmati slow-cooked under sealed dum with saffron and aromatics, served with raita and salan.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
-    id: "gal-dish-6",
-    title: "Chef's Finishing Touch: Chicken 65",
+    id: "gal-dish-4",
+    title: "Flavourful Curry",
     category: "Dishes",
-    image: "/assets/gallery/PMJ06319.webp",
-    aspect: "landscape",
+    image: "/assets/dishes/mains/PMJ05934.webp",
+    aspect: "portrait",
     description:
-      "Crisp spiced chicken tossed with curry leaves and garlic, finished tableside with a fresh squeeze of lime.",
+      "Velvety copper-pot heritage curries slow-simmered daily with vine-ripened tomatoes, cream, and whole roasted spices.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
 
   // ========================
-  // BAR & COCKTAILS (6 Craft Bar visuals)
+  // BAR & COCKTAILS (5 Bar & Cocktail visuals)
   // ========================
-  {
-    id: "gal-bar-1",
-    title: "Tandùr Craft Bar & Illuminated Shelves",
-    category: "Bar & Cocktails",
-    image: "/assets/bar/tandur-bar-interior.webp",
-    aspect: "landscape",
-    description:
-      "Inside the Oakville lounge: warm Edison canopy, illuminated liquor shelves, glowing chef crest, and lit marble counter.",
-    instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
-  },
   {
     id: "gal-bar-2",
     title: "Royal Smoke Old Fashioned",
@@ -110,12 +80,12 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "gal-bar-4",
-    title: "Smoked Craft Martini Beneath the Glow",
+    title: "Smoked Cocktail Beneath the Glow",
     category: "Bar & Cocktails",
     image: "/assets/bar/smoked-rose-martini.webp",
     aspect: "portrait",
     description:
-      "Rose & lychee craft cocktail crowned with drifting aromatic smoke in front of our lit bottle shelves.",
+      "Rose & lychee cocktail crowned with drifting aromatic smoke at Tandùr Bar & Lounge.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
@@ -130,12 +100,12 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: "gal-bar-6",
-    title: "Craft Tap Station & Brass Barware",
+    title: "Tap Station & Brass Barware",
     category: "Bar & Cocktails",
     image: "/assets/bar/draft-tap-tools.webp",
     aspect: "landscape",
     description:
-      "Gold shakers, Hawthorne strainers, jiggers, and illuminated tap signage gleaming behind the bar counter.",
+      "Gold shakers, Hawthorne strainers, jiggers, and tap signage gleaming along the counter.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
 
@@ -151,12 +121,12 @@ export const galleryItems: GalleryItem[] = [
     isVideo: true,
     aspect: "landscape",
     description:
-      "Inside our Oakville kitchen & bar: live clay-oven skewers, blistered breads, and evening table pours.",
+      "Inside our Oakville dining room & bar: live clay-oven skewers, blistered breads, and evening pours.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
     id: "gal-reel-2",
-    title: "900°F Charcoal Clay-Oven Skewers (Reel)",
+    title: "Charcoal Clay-Oven Skewers (Reel)",
     category: "Reels & Videos",
     image: "/assets/gallery/tandur_tv_2_poster.webp",
     videoUrl: "/assets/videos/tandur_tv_2_optimized.mp4",
@@ -180,26 +150,16 @@ export const galleryItems: GalleryItem[] = [
   },
 
   // ========================
-  // ATMOSPHERE (6 Oakville interior & hospitality moments)
+  // ATMOSPHERE (5 Oakville interior & hospitality moments)
   // ========================
   {
     id: "gal-atm-1",
-    title: "Oakville Dining Tables & Cane Seating",
+    title: "Oakville Dining Tables & Cane Finish",
     category: "Atmosphere",
     image: "/assets/gallery/dining-curries-spread.webp",
     aspect: "landscape",
     description:
       "Warm rattan chairs, marble tabletops, and brass-handled copper handis welcoming Oakville families & groups.",
-    instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
-  },
-  {
-    id: "gal-atm-2",
-    title: "Warm Edison Glow & Bar Seating",
-    category: "Atmosphere",
-    image: "/assets/bar/tandur-bar-counter.webp",
-    aspect: "portrait",
-    description:
-      "Intimate amber LED counter lighting and cozy evening seating inside Tandùr Craft Bar & Lounge.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
@@ -209,7 +169,7 @@ export const galleryItems: GalleryItem[] = [
     image: "/assets/bar/tandur-bartender.webp",
     aspect: "portrait",
     description:
-      "Evening cocktail service set beneath warm hanging lights and our illuminated tandùr crest.",
+      "Evening cocktail service set beneath warm hanging lights inside Tandùr Bar & Lounge.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {

@@ -278,7 +278,7 @@ function DesktopScrollShowcase({
           <div>
             <span className="text-[11px] uppercase tracking-widestPlus text-bar-amber font-semibold inline-flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" />
-              Scene 04 • Signature Drinks Showcase
+              Signature Drinks Showcase
             </span>
           </div>
 
@@ -383,7 +383,7 @@ export const BarDrinkShowcase: React.FC = () => {
             <div>
               <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widestPlus text-bar-amber font-semibold mb-2">
                 <Sparkles className="w-3.5 h-3.5" />
-                Scene 04 • Signature Drinks
+                Signature Drinks
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl text-bar-parchment font-normal">
                 Pours of the Evening

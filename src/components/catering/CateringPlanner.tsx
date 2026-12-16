@@ -282,7 +282,7 @@ export const CateringPlanner: React.FC = () => {
                 Tell Us About Your Event
               </h2>
               <p className="text-xs text-espresso-600 font-light mt-1">
-                Custom pricing is confirmed after reviewing your event format, guest count, and venue logistics. Sent directly to {restaurantInfo.email}.
+                Custom pricing is confirmed after reviewing your event format, guest count, and venue logistics. Our hospitality coordinator will confirm availability shortly.
               </p>
             </div>
 

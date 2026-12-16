@@ -353,9 +353,9 @@ export const PromotionForm: React.FC<PromotionFormProps> = ({
                 ctaLabel:
                   !editingPromoId &&
                   (prev.ctaLabel === "Reserve Dining Table" ||
-                    prev.ctaLabel === "Reserve at Craft Bar")
+                    prev.ctaLabel === "Reserve at Bar & Lounge")
                     ? nextSection === "bar"
-                      ? "Reserve at Craft Bar"
+                      ? "Reserve at Bar & Lounge"
                       : "Reserve Dining Table"
                     : prev.ctaLabel,
               }));

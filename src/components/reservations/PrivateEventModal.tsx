@@ -12,13 +12,13 @@ import { trackEvent } from "@/lib/analytics";
 interface PrivateEventModalProps {
   isOpen: boolean;
   onClose: () => void;
-  defaultSpace?: "private-booths" | "cocktail-lounge" | "full-buyout";
+  defaultSpace?: "large-group" | "full-buyout";
 }
 
 export const PrivateEventModal: React.FC<PrivateEventModalProps> = ({
   isOpen,
   onClose,
-  defaultSpace = "private-booths",
+  defaultSpace = "large-group",
 }) => {
   const [serverError, setServerError] = useState<string | null>(null);
   const [result, setResult] = useState<{
@@ -46,7 +46,7 @@ export const PrivateEventModal: React.FC<PrivateEventModalProps> = ({
       company: "",
       eventDate: today,
       eventTime: "18:30",
-      guestCount: 12,
+      guestCount: 20,
       preferredSpace: defaultSpace,
       eventType: "Anniversary or Birthday",
       menuPreference: "",
@@ -184,9 +184,8 @@ export const PrivateEventModal: React.FC<PrivateEventModalProps> = ({
                       {...register("preferredSpace")}
                       className="w-full px-3 py-2.5 rounded-xl bg-white border border-cream-300 text-xs"
                     >
-                      <option value="private-booths">Reserved Group Tables (6–14 Guests)</option>
-                      <option value="cocktail-lounge">Cocktail Lounge Groups (15–35 Guests)</option>
-                      <option value="full-buyout">Full Buyout (Up to 80+ Guests)</option>
+                      <option value="large-group">Large Group Booking (From 20 Guests)</option>
+                      <option value="full-buyout">Full Venue Buyout (50–80 Guests)</option>
                     </select>
                   </div>
 
@@ -234,8 +233,8 @@ export const PrivateEventModal: React.FC<PrivateEventModalProps> = ({
                     </label>
                     <input
                       type="number"
-                      min={4}
-                      max={200}
+                      min={20}
+                      max={80}
                       {...register("guestCount")}
                       className="w-full px-3 py-2.5 rounded-xl bg-white border border-cream-300 text-xs"
                     />

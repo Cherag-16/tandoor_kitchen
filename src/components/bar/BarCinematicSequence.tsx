@@ -29,7 +29,7 @@ export const BarCinematicSequence: React.FC = () => {
             <div>
               <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-widestPlus text-bar-amber font-semibold mb-3">
                 <Sparkles className="w-3.5 h-3.5" />
-                Scene 03 • The Art of the Bar
+                The Art of the Bar
               </span>
               <h2 className="font-serif text-3xl sm:text-5xl text-bar-parchment font-normal leading-tight">
                 CRAFTED FOR{" "}
@@ -92,7 +92,7 @@ export const BarCinematicSequence: React.FC = () => {
               <div className="relative aspect-[3/4] w-full overflow-hidden">
                 <Image
                   src="/assets/bar/mango-chili-tajin-pour.webp"
-                  alt="Tandùr bartender finishing a chili-Tajin rimmed Bombay Mango Margarita at the Craft Bar counter"
+                  alt="Tandùr bartender finishing a chili-Tajin rimmed Bombay Mango Margarita at the Bar & Lounge counter"
                   fill
                   sizes="(max-width: 640px) 100vw, 350px"
                   placeholder={imageBlurData["/assets/bar/mango-chili-tajin-pour.webp"] ? "blur" : "empty"}

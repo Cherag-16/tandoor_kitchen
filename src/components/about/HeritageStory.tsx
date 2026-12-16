@@ -27,7 +27,7 @@ export const HeritageStory: React.FC = () => {
         <SectionHeading
           subtitle="The Clay Oven Legacy"
           title="Flavours Rooted in Ancient Fire & Heritage"
-          description="At tandùr, hardwood charcoal glows at 900°F, preserving the art of clay-oven baking, slow dum cooking, and aromatic spice craft."
+          description="At tandùr, natural hardwood charcoal preserves the art of clay-oven baking, slow dum cooking, and aromatic spice craft."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center">
@@ -97,15 +97,9 @@ export const HeritageStory: React.FC = () => {
             </p>
 
             <div className="pt-4 border-t border-cream-300/80">
-              <p className="font-serif italic text-espresso-800 text-sm mb-2">
+              <p className="font-serif italic text-espresso-800 text-sm">
                 &ldquo;{restaurantInfo.story.closingQuote}&rdquo;
               </p>
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-0.5 bg-terracotta-500" />
-                <span className="text-xs uppercase tracking-luxury text-terracotta-700 font-semibold">
-                  {restaurantInfo.story.chefTitle}
-                </span>
-              </div>
             </div>
           </motion.div>
         </div>
