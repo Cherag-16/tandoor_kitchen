@@ -169,34 +169,32 @@ export const BarMenuExperience: React.FC = () => {
         </div>
 
         {/* Secondary Pour Filters */}
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-bar-brass/15">
-          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Quick bar filters">
-            {(
-              [
-                { id: "all", label: "All Selections" },
-                { id: "featured", label: "House Signatures" },
-                { id: "zero-proof", label: "Zero-Proof Mocktails" },
-                { id: "veg", label: "Vegetarian Friendly" },
-              ] as const
-            ).map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                aria-pressed={quickFilter === f.id}
-                onClick={() => setQuickFilter(f.id)}
-                className={`px-3 py-1 rounded-full text-[11px] font-medium transition-colors ${quickFilter === f.id
-                  ? "bg-bar-mahogany text-bar-amber border border-bar-amber/50"
-                  : "text-bar-muted hover:text-bar-parchment border border-transparent"
-                  }`}
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
-
-          <span className="text-[11px] text-bar-muted">
-            Showing <strong className="text-bar-amber">{filteredItems.length}</strong> of {items.length} bar selections
-          </span>
+        <div
+          className="max-w-7xl mx-auto flex flex-wrap items-center gap-1.5 pt-2 border-t border-bar-brass/15"
+          role="group"
+          aria-label="Quick bar filters"
+        >
+          {(
+            [
+              { id: "all", label: "All Selections" },
+              { id: "featured", label: "House Signatures" },
+              { id: "zero-proof", label: "Zero-Proof Mocktails" },
+              { id: "veg", label: "Vegetarian Friendly" },
+            ] as const
+          ).map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              aria-pressed={quickFilter === f.id}
+              onClick={() => setQuickFilter(f.id)}
+              className={`px-3 py-1 rounded-full text-[11px] font-medium transition-colors ${quickFilter === f.id
+                ? "bg-bar-mahogany text-bar-amber border border-bar-amber/50"
+                : "text-bar-muted hover:text-bar-parchment border border-transparent"
+                }`}
+            >
+              {f.label}
+            </button>
+          ))}
         </div>
       </div>
 
