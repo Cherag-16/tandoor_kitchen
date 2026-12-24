@@ -82,13 +82,12 @@ export const MenuItemModal: React.FC<MenuItemModalProps> = ({
 
             {dish.image ? (
               <div
-                className={`relative w-full overflow-hidden shrink-0 ${
-                  dish.domain === "bar" &&
+                className={`relative w-full overflow-hidden shrink-0 ${dish.domain === "bar" &&
                   (dish.category === "spirits" ||
                     (dish.category === "beer-wine" && !dish.image.includes("draught")))
-                    ? "h-72 sm:h-80 bg-bar-obsidian"
-                    : "h-64 sm:h-72 bg-espresso-900"
-                }`}
+                  ? "h-72 sm:h-80 bg-bar-obsidian"
+                  : "h-64 sm:h-72 bg-espresso-900"
+                  }`}
               >
                 <Image
                   src={dish.image}
@@ -99,16 +98,15 @@ export const MenuItemModal: React.FC<MenuItemModalProps> = ({
                   blurDataURL={blur}
                   className={
                     dish.domain === "bar" &&
-                    (dish.category === "spirits" ||
-                      (dish.category === "beer-wine" && !dish.image.includes("draught")))
+                      (dish.category === "spirits" ||
+                        (dish.category === "beer-wine" && !dish.image.includes("draught")))
                       ? "object-contain p-3"
                       : "object-cover"
                   }
                 />
                 <div
-                  className={`absolute inset-0 bg-gradient-to-t via-transparent to-black/20 pointer-events-none ${
-                    isBar ? "from-bar-espresso" : "from-cream-50"
-                  }`}
+                  className={`absolute inset-0 bg-gradient-to-t via-transparent to-black/20 pointer-events-none ${isBar ? "from-bar-espresso" : "from-cream-50"
+                    }`}
                 />
               </div>
             ) : isBar ? (
@@ -122,9 +120,9 @@ export const MenuItemModal: React.FC<MenuItemModalProps> = ({
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-bar-espresso via-bar-obsidian/65 to-bar-obsidian/80" />
                 <div className="relative z-10 flex flex-col items-center">
-                  <div className="relative w-14 h-16 mb-1.5 opacity-90">
+                  <div className="relative w-14 h-16 mb-1.5 opacity-95">
                     <Image
-                      src="/assets/branding/tandur_logo_light.png"
+                      src="/assets/branding/tandur_logo_gold.png"
                       alt=""
                       fill
                       sizes="64px"

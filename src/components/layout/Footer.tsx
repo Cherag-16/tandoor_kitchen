@@ -43,7 +43,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenReservation, theme }) => {
             <Link href={isBar ? "/" : "/kitchen"} className="inline-flex items-center gap-3.5">
               <div className="relative w-14 h-16 shrink-0">
                 <Image
-                  src="/assets/branding/tandur_logo_badge.png"
+                  src={
+                    isBar
+                      ? "/assets/branding/tandur_logo_gold.png"
+                      : "/assets/branding/tandur_logo_badge.png"
+                  }
                   alt="tandùr logo"
                   fill
                   sizes="64px"
@@ -119,6 +123,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenReservation, theme }) => {
               <li>
                 <Link href="/group-dining" className="hover:underline">
                   Group Dining
+                </Link>
+              </li>
+              <li>
+                <Link href="/order-online" className="hover:underline">
+                  Online Order
                 </Link>
               </li>
             </ul>

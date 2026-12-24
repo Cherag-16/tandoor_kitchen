@@ -12,6 +12,7 @@ export const INDEXNOW_ELIGIBLE_PATHS = [
   "/catering",
   "/promotions",
   "/group-dining",
+  "/order-online",
   "/contact",
   "/privacy-policy",
   "/terms",

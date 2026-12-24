@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/catering", changeFrequency: "monthly" as const, priority: 0.85 },
     { path: "/promotions", changeFrequency: "weekly" as const, priority: 0.85 },
     { path: "/group-dining", changeFrequency: "monthly" as const, priority: 0.8 },
+    { path: "/order-online", changeFrequency: "monthly" as const, priority: 0.6 },
     { path: "/contact", changeFrequency: "monthly" as const, priority: 0.75 },
     { path: "/privacy-policy", changeFrequency: "yearly" as const, priority: 0.3 },
     { path: "/terms", changeFrequency: "yearly" as const, priority: 0.3 },

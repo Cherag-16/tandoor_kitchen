@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowRight, Sparkles, Volume2, VolumeX, Wine } from "lucide-react";
+import { ArrowDown, ArrowRight, ShoppingBag, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { imageBlurData } from "@/data/imageBlurData";
 import { restaurantInfo } from "@/data/restaurantInfo";
 
@@ -144,11 +144,11 @@ export const BarHero: React.FC = () => {
               </a>
 
               <Link
-                href="/bar/menu"
+                href="/order-online"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full glass-bar hover:border-bar-amber text-bar-parchment text-xs uppercase tracking-luxury font-semibold transition-all"
               >
-                <Wine className="w-3.5 h-3.5 text-bar-amber" />
-                <span>Discover Drinks</span>
+                <ShoppingBag className="w-3.5 h-3.5 text-bar-amber" />
+                <span>Online Order</span>
                 <ArrowRight className="w-3.5 h-3.5 text-bar-amber" />
               </Link>
             </motion.div>

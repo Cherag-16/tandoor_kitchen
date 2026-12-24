@@ -10,6 +10,7 @@ import {
   ChevronLeft,
   ChevronRight,
   MapPin,
+  ShoppingBag,
   Sparkles,
   Star,
 } from "lucide-react";
@@ -161,13 +162,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenReservation }) =
 
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-5 sm:mb-6">
             <Link href="/menu">
-              <MagneticButton variant="terracotta" size="lg">
+              <MagneticButton variant="terracotta" size="md" className="py-3.5">
                 <BookOpen className="w-4 h-4 mr-1.5" />
                 Explore Menu
               </MagneticButton>
             </Link>
 
-            <MagneticButton variant="outline" size="lg" onClick={handleReserve}>
+            <Link href="/order-online">
+              <MagneticButton variant="gold" size="md" className="py-3.5">
+                <ShoppingBag className="w-4 h-4 mr-1.5" />
+                Online Order
+              </MagneticButton>
+            </Link>
+
+            <MagneticButton variant="outline" size="md" className="py-3.5" onClick={handleReserve}>
               <Calendar className="w-4 h-4 mr-1.5" />
               Reserve a Table
             </MagneticButton>

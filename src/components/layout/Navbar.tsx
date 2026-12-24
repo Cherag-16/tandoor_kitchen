@@ -10,6 +10,7 @@ import {
   Phone,
   Calendar,
   ChevronRight,
+  ShoppingBag,
   UtensilsCrossed,
   Wine,
 } from "lucide-react";
@@ -201,7 +202,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
   const navLinks = isBarRoute
     ? [
       { href: "/bar/menu", label: "Drinks" },
-      { href: "/#inside-the-bar", label: "Our Bar" },
       { href: "/catering", label: "Catering" },
       { href: "/promotions", label: "Promotions" },
       { href: "/contact", label: "Contact" },
@@ -216,7 +216,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
   const drawerLinks = isBarRoute
     ? [
       { href: "/bar/menu", label: "Drinks & Spirits Menu" },
-      { href: "/#inside-the-bar", label: "Our Bar Interior" },
       { href: "/catering", label: "Catering Services" },
       { href: "/promotions", label: "Promotions & Happy Hour" },
       { href: "/group-dining", label: "Group Dining & Lounge" },
@@ -260,7 +259,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
           >
             <div className="relative w-14 h-16 sm:w-16 sm:h-[72px] lg:w-[68px] lg:h-[76px] xl:w-[76px] xl:h-[84px] shrink-0">
               <Image
-                src="/assets/branding/tandur_logo_badge.png"
+                src={
+                  isBarRoute
+                    ? "/assets/branding/tandur_logo_gold.png"
+                    : "/assets/branding/tandur_logo_badge.png"
+                }
                 alt="tandùr Kitchen & Bar emblem"
                 fill
                 sizes="(min-width: 1280px) 76px, 68px"
@@ -319,7 +322,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
 
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:block" aria-label="Main navigation">
-            <ul className="flex items-center gap-2.5 xl:gap-6">
+            <ul className="flex items-center gap-2.5 xl:gap-4">
               {navLinks.map((link) => {
                 const active = isLinkActive(link.href);
                 return (
@@ -352,11 +355,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
           </nav>
 
           {/* Right Actions + Mobile/Minimized Hamburger */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <a
               href={`tel:${restaurantInfo.phone}`}
               onClick={() => trackEvent("phone_click", { location: "navbar" })}
-              className={`hidden xl:inline-flex items-center gap-1.5 text-xs font-medium transition-colors whitespace-nowrap ${isBarRoute
+              className={`hidden 2xl:inline-flex items-center gap-1.5 text-xs font-medium transition-colors whitespace-nowrap ${isBarRoute
                   ? "text-bar-muted hover:text-bar-brass"
                   : "text-espresso-700 hover:text-terracotta-600"
                 }`}
@@ -364,6 +367,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
               <Phone className="w-3.5 h-3.5 shrink-0" />
               <span>{restaurantInfo.phoneFormatted}</span>
             </a>
+
+            <Link
+              href="/order-online"
+              className={`hidden sm:inline-flex items-center gap-1.5 px-3 xl:px-3.5 py-1.5 sm:py-2 rounded-full border text-[11px] xl:text-xs uppercase tracking-wider font-semibold transition-all whitespace-nowrap ${isBarRoute
+                  ? "border-bar-brass/45 bg-bar-espresso/90 hover:border-bar-amber hover:bg-bar-espresso text-bar-parchment"
+                  : "border-terracotta-600/35 bg-cream-100 hover:border-terracotta-600 hover:bg-cream-200/80 text-espresso-900"
+                }`}
+            >
+              <ShoppingBag
+                className={`w-3.5 h-3.5 shrink-0 ${isBarRoute ? "text-bar-amber" : "text-terracotta-600"}`}
+              />
+              <span>Online Order</span>
+            </Link>
 
             <button
               type="button"
@@ -439,7 +455,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
               >
                 <div className="relative w-16 h-[72px] shrink-0">
                   <Image
-                    src="/assets/branding/tandur_logo_badge.png"
+                    src={
+                      isBarRoute
+                        ? "/assets/branding/tandur_logo_gold.png"
+                        : "/assets/branding/tandur_logo_badge.png"
+                    }
                     alt="tandùr emblem"
                     fill
                     sizes="72px"
@@ -555,6 +575,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
                 <Calendar className="w-4 h-4" />
                 <span>{isBarRoute ? "Reserve a Bar Seat" : "Reserve a Table"}</span>
               </button>
+
+              <Link
+                href="/order-online"
+                onClick={() => finishClose()}
+                className={`w-full py-2.5 rounded-full text-xs uppercase tracking-luxury font-semibold flex items-center justify-center gap-2 border ${isBarRoute
+                    ? "border-bar-brass/45 bg-bar-espresso text-bar-parchment hover:border-bar-amber"
+                    : "border-terracotta-600/35 bg-cream-100 text-espresso-900 hover:border-terracotta-600"
+                  }`}
+              >
+                <ShoppingBag
+                  className={`w-4 h-4 ${isBarRoute ? "text-bar-amber" : "text-terracotta-600"}`}
+                />
+                <span>Online Order</span>
+              </Link>
 
               <a
                 href={`tel:${restaurantInfo.phone}`}

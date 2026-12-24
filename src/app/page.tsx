@@ -4,6 +4,7 @@ import { generateBreadcrumbSchema, generateWebPageSchema } from "@/lib/schema";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { BarHero } from "@/components/bar/BarHero";
+import { BarVideoSection } from "@/components/bar/BarVideoSection";
 import { BarAtmosphereSection } from "@/components/bar/BarAtmosphereSection";
 import { BarCinematicSequence } from "@/components/bar/BarCinematicSequence";
 import { BarDrinkShowcase } from "@/components/bar/BarDrinkShowcase";
@@ -47,6 +48,7 @@ export default function HomePage() {
 
       <main className="flex-1">
         <BarHero />
+        <BarVideoSection />
         <BarAtmosphereSection />
         <BarCinematicSequence />
         <BarDrinkShowcase />

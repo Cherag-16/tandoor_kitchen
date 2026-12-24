@@ -82,7 +82,11 @@ export const CinematicIntro: React.FC = () => {
               className="relative w-24 h-28 sm:w-28 sm:h-32 mb-4"
             >
               <Image
-                src="/assets/branding/tandur_logo_badge.png"
+                src={
+                  isBarContext
+                    ? "/assets/branding/tandur_logo_gold.png"
+                    : "/assets/branding/tandur_logo_badge.png"
+                }
                 alt=""
                 fill
                 sizes="112px"

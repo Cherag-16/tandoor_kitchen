@@ -144,4 +144,5 @@ export const imageBlurData: Record<string, string> = {
   "/assets/bar/wine-masi-prosecco-brut.webp": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwAQCdASoJABAAA4BaJbACdLoAAriBShwA+wXHReOlzb5K+6pTOk7s1ibIcAP5Lj0MqWdcG6p62VxMKm1CvHG01taN5YZh/8D+i7kapkTbseA2MH5fCJAmlf9FkAAA",
   "/assets/bar/wine-trius-cabernet.webp": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwAgCdASoIABAAA4BaJbACdLoAAwjJmNWpAAD+mUQepdLNm4wru+xG/pBXevYN317VbzbOMI9NISD04DfFLptovl5PP/e6xSyVJrt+LYrhMFpAAAA=",
   "/assets/bar/wine-trius-sauvignon-blanc.webp": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwAgCdASoIABAAA4BaJbACdLoAAwj3/NimAAD+ygbNMP5rj3Ao93FHCARw+A85kudeNJpECxGHHzhIbL1a1l5wHqIKnr/+47Sh7fRkXiu2m6+o0oxJ1hayMPQOoAAA",
+  "/assets/bar/bar-video-poster.webp": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQAwCdASoUAAsAPu1iqU2ppaOiMAgBMB2JYwCdAB6Wz6/+gAhGj9AA/oO+kvMU0nI+JLz1atlmUZl7p0tv0Cr7x85C0VqnsRhjDkd+qqyfS/SjIx0XeHiWox3gp7OKU1xzdWc1tukZS2Ile2CW6GFt+Yy8AA==",
 };
