@@ -145,4 +145,8 @@ export const imageBlurData: Record<string, string> = {
   "/assets/bar/wine-trius-cabernet.webp": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwAgCdASoIABAAA4BaJbACdLoAAwjJmNWpAAD+mUQepdLNm4wru+xG/pBXevYN317VbzbOMI9NISD04DfFLptovl5PP/e6xSyVJrt+LYrhMFpAAAA=",
   "/assets/bar/wine-trius-sauvignon-blanc.webp": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwAgCdASoIABAAA4BaJbACdLoAAwj3/NimAAD+ygbNMP5rj3Ao93FHCARw+A85kudeNJpECxGHHzhIbL1a1l5wHqIKnr/+47Sh7fRkXiu2m6+o0oxJ1hayMPQOoAAA",
   "/assets/bar/bar-video-poster.webp": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQAwCdASoUAAsAPu1iqU2ppaOiMAgBMB2JYwCdAB6Wz6/+gAhGj9AA/oO+kvMU0nI+JLz1atlmUZl7p0tv0Cr7x85C0VqnsRhjDkd+qqyfS/SjIx0XeHiWox3gp7OKU1xzdWc1tukZS2Ile2CW6GFt+Yy8AA==",
+  "/assets/gallery/dish-tikkas-poster.webp": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQABAAA4BaJYgCdAEPAhtX89EgAP70Oj+M5FT4aafz5UXi22Atcr2ZnbnQMAI60EV+hysH88KifpJ4882pB7TgBxD2S4Rg3UiJ1b82wyfm9lwAAAA=",
+  "/assets/gallery/dish-kulcha-poster.webp": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABwAgCdASoQABAAA4BaJbACdAEPhyK52LB5htAAAP70tKHcbRfn1qFGFG4fQivm+ZZ5oNWnZi5QRtgoi83AkADeWX8R2xEMztoxlgg2NnuoMUMLjPtL1LGcI1hX46gmmOsF39CFDpqZsEHI6FL7O1K1VNbwAA==",
+  "/assets/gallery/dish-biryani-poster.webp": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABwAgCdASoQABAAA4BaJbACdAYubv2XXuTERGqIAP73fXRJfB0zvHg4/qG+yXjDZi0NNJc/kgXP89Q9TwvClK/yLod3Om88gWPtbSsIKiWOT+QZBySL9w8tbKG/vyGgfU4sfeHmHwAzLdkjfuOREQCbm4wAAA==",
+  "/assets/gallery/dish-curries-poster.webp": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABwAgCdASoQABAAA4BaJbACdAYvNjaSnek5BMHAAP68n9a6ChvquDSZ1HZuLWlwGuSQAq+AyIqbP3xPfPqaoouydA0q//JjGyizsYAfuPJMjM9wtOsxkYZ4z6j3ZHtZwRY4onOJG3yVD2psy0BBh38Flj4JH0QTsrotgW3/TxvAAA==",
 };

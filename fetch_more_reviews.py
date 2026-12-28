@@ -10,9 +10,8 @@ headers = {
 url = "https://lite.duckduckgo.com/lite/"
 data = urllib.parse.urlencode({'q': '"Tandur Kitchen and Bar" Oakville "Google"'}).encode('utf-8')
 req = urllib.request.Request(url, data=data, headers=headers)
-try:
+try: 
      with urllib.request.urlopen(req, timeout=10) as resp:
-    
         html = resp.read().decode('utf-8', errors='ignore')
         soup = BeautifulSoup(html, 'html.parser')
         with open('more_reviews.txt', 'w', encoding='utf-8') as f:
@@ -22,4 +21,4 @@ try:
                     f.write(text + '\n---\n')
         print("Saved more_reviews.txt")
 except Exception as e:
-    print("Error:", e)
+    print("Error:", e)  

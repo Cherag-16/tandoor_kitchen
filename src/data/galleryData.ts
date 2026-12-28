@@ -12,24 +12,28 @@ export interface GalleryItem {
 
 export const galleryItems: GalleryItem[] = [
   // ========================
-  // DISHES (4 signature dishes: Sizzling Tikka, Speciality Kulcha, Dum Biryani, Flavourful Curries)
+  // DISHES (4 signature dishes: Sizzling Tikka, Speciality Kulcha, Dum Biryani, Flavourful Curries — live motion reels)
   // ========================
   {
     id: "gal-dish-1",
     title: "Sizzling Tikka",
     category: "Dishes",
-    image: "/assets/gallery/paneer-tikka-sizzler.webp",
-    aspect: "portrait",
+    image: "/assets/gallery/dish-tikkas-poster.webp",
+    videoUrl: "/assets/videos/dish-tikkas.mp4",
+    isVideo: true,
+    aspect: "square",
     description:
-      "Golden tandoor-roasted cottage cheese cubes served sizzling on cast iron with charred onions and fresh lime.",
+      "Charcoal-marinated tikkas pulled piping hot from our glowing clay tandoor onto cast iron.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
     id: "gal-dish-2",
     title: "Speciality Kulcha",
     category: "Dishes",
-    image: "/assets/gallery/kulcha_offer_2.webp",
-    aspect: "portrait",
+    image: "/assets/gallery/dish-kulcha-poster.webp",
+    videoUrl: "/assets/videos/dish-kulcha.mp4",
+    isVideo: true,
+    aspect: "square",
     description:
       "Flaky hand-stretched stuffed Amritsari kulcha blistered in our clay oven, served hot with Pindi chana and chutneys.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
@@ -38,8 +42,10 @@ export const galleryItems: GalleryItem[] = [
     id: "gal-dish-3",
     title: "Dum Biryani",
     category: "Dishes",
-    image: "/assets/gallery/veg-biryani-handi.webp",
-    aspect: "portrait",
+    image: "/assets/gallery/dish-biryani-poster.webp",
+    videoUrl: "/assets/videos/dish-biryani.mp4",
+    isVideo: true,
+    aspect: "square",
     description:
       "Fragrant long-grain basmati slow-cooked under sealed dum with saffron and aromatics, served with raita and salan.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
@@ -48,8 +54,10 @@ export const galleryItems: GalleryItem[] = [
     id: "gal-dish-4",
     title: "Flavourful Curries",
     category: "Dishes",
-    image: "/assets/dishes/mains/PMJ05934.webp",
-    aspect: "portrait",
+    image: "/assets/gallery/dish-curries-poster.webp",
+    videoUrl: "/assets/videos/dish-curries.mp4",
+    isVideo: true,
+    aspect: "square",
     description:
       "Velvety copper-pot heritage curries slow-simmered daily with vine-ripened tomatoes, cream, and whole roasted spices.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
