@@ -92,7 +92,7 @@ export const BarCinematicSequence: React.FC = () => {
               <div className="relative aspect-[3/4] w-full overflow-hidden">
                 <Image
                   src="/assets/bar/mango-chili-tajin-pour.webp"
-                  alt="Tandùr bartender finishing a chili-Tajin rimmed Bombay Mango Margarita at the Bar & Lounge counter"
+                  alt="Tandùr bartender finishing a chili-Tajin rimmed Bombay Mango Margarita at the Bar & Kitchen counter"
                   fill
                   sizes="(max-width: 640px) 100vw, 350px"
                   placeholder={imageBlurData["/assets/bar/mango-chili-tajin-pour.webp"] ? "blur" : "empty"}

@@ -148,7 +148,7 @@ export const PrivateEventModal: React.FC<PrivateEventModalProps> = ({
                   Group Dining Inquiry
                 </h2>
                 <p className="text-xs text-espresso-600 mt-1">
-                  Reserved Group Tables, Cocktail Lounge Groups &amp; Full Restaurant Buyouts in Oakville
+                  Reserved Group Tables, Bar Gatherings &amp; Full Restaurant Buyouts in Oakville
                 </p>
               </div>
 

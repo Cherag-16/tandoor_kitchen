@@ -11,7 +11,7 @@ import { LocationHours } from "@/components/location/LocationHours";
 export const metadata = buildPageMetadata({
   title: "Contact, Hours & Directions | Oakville, Ontario",
   description:
-    "Visit tandùr Kitchen & Bar at 2501 Third Line Unit # D4, Oakville, ON L6M 5A9. Open daily 12:00 PM – 10:00 PM. Call 905-582-1253 for dining, Bar & Lounge reservations, catering, or group events.",
+    "Visit tandùr Kitchen & Bar at 2501 Third Line Unit # D4, Oakville, ON L6M 5A9. Open daily 12:00 PM – 10:00 PM. Call 905-582-1253 for dining, Bar & Kitchen reservations, catering, or group events.",
   path: "/contact",
   ogVariant: "kitchen",
 });
@@ -62,7 +62,7 @@ export default function ContactPage() {
               Contact &amp; Directions
             </h1>
             <p className="text-sm sm:text-base text-espresso-600 font-light leading-relaxed">
-              Reach our Oakville dining room, Bar &amp; Lounge, or catering team by phone or through our online planners for reservations, catering quotes, and group dining.
+              Reach our Oakville dining room, Bar &amp; Kitchen, or catering team by phone or through our online planners for reservations, catering quotes, and group dining.
             </p>
           </div>
 

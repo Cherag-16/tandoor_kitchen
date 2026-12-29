@@ -50,7 +50,7 @@ export const BarMenuPreview: React.FC = () => {
               Curated Pourings &amp; Bar Fare
             </h2>
             <p className="text-sm sm:text-base text-bar-muted font-light leading-relaxed">
-              Every cocktail, mocktail, spirit pour (30ml / 60ml), draught pint, wine bottle, and crisp bar bite prepared exclusively by our Bar &amp; Lounge team.
+              Every cocktail, mocktail, spirit pour (30ml / 60ml), draught pint, wine bottle, and crisp bar bite prepared exclusively by our Bar &amp; Kitchen team.
             </p>
           </div>
 
@@ -111,7 +111,7 @@ export const BarMenuPreview: React.FC = () => {
 
                 <div className="flex items-center justify-between gap-3 mt-1">
                   <p className="text-xs text-bar-muted font-light line-clamp-2">
-                    {item.description || `${item.subcategory} • Poured at Tandùr Bar & Lounge`}
+                    {item.description || `${item.subcategory} • Poured at Tandùr Bar & Kitchen`}
                   </p>
                   {item.featured && (
                     <span className="text-[10px] uppercase tracking-wider text-bar-amber shrink-0 font-semibold">

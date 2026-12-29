@@ -36,7 +36,7 @@ export default function TermsPage() {
           <section>
             <h2 className="font-serif text-xl text-espresso-900 mb-2">1. Reservation &amp; Event Requests</h2>
             <p>
-              Online table reservations, Bar &amp; Lounge seat requests, catering enquiries, and group dining requests submitted through this website are logged as <strong>Pending Staff Confirmation</strong>. A booking is finalized only once confirmed by our host or events coordinator.
+              Online table reservations, Bar &amp; Kitchen seat requests, catering enquiries, and group dining requests submitted through this website are logged as <strong>Pending Staff Confirmation</strong>. A booking is finalized only once confirmed by our host or events coordinator.
             </p>
           </section>
 

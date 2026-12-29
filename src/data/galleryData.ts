@@ -93,7 +93,7 @@ export const galleryItems: GalleryItem[] = [
     image: "/assets/bar/smoked-rose-martini.webp",
     aspect: "portrait",
     description:
-      "Rose & lychee cocktail crowned with drifting aromatic smoke at Tandùr Bar & Lounge.",
+      "Rose & lychee cocktail crowned with drifting aromatic smoke at Tandùr Bar & Kitchen.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {
@@ -177,7 +177,7 @@ export const galleryItems: GalleryItem[] = [
     image: "/assets/bar/tandur-bartender.webp",
     aspect: "portrait",
     description:
-      "Evening cocktail service set beneath warm hanging lights inside Tandùr Bar & Lounge.",
+      "Evening cocktail service set beneath warm hanging lights inside Tandùr Bar & Kitchen.",
     instagramUrl: "https://www.instagram.com/tandurkitchenandbar",
   },
   {

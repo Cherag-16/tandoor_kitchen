@@ -36,7 +36,7 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2 className="font-serif text-xl text-espresso-900 mb-2">1. Information We Collect</h2>
             <p>
-              When you submit a table reservation request, Bar &amp; Lounge seat request, catering enquiry, or group dining request at {restaurantInfo.legalName}, we collect only the contact and booking details you provide: your name, email address, phone number, preferred date/time, party size, seating or space preference, venue address (for catering), and any dietary or special requests.
+              When you submit a table reservation request, Bar &amp; Kitchen seat request, catering enquiry, or group dining request at {restaurantInfo.legalName}, we collect only the contact and booking details you provide: your name, email address, phone number, preferred date/time, party size, seating or space preference, venue address (for catering), and any dietary or special requests.
             </p>
           </section>
 

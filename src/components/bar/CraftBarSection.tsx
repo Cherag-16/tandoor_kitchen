@@ -38,15 +38,14 @@ export const CraftBarSection: React.FC<CraftBarSectionProps> = ({
   return (
     <section
       id="craft-bar"
-      className={`relative w-full overflow-hidden bg-bar-obsidian text-bar-parchment bar-ambiance-pattern ${
-        isStandalonePage ? "py-10 sm:py-12" : "py-10 sm:py-14"
-      }`}
+      className={`relative w-full overflow-hidden bg-bar-obsidian text-bar-parchment bar-ambiance-pattern ${isStandalonePage ? "py-10 sm:py-12" : "py-10 sm:py-14"
+        }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeading
           theme="bar"
-          subtitle="Evening Bar & Lounge"
-          title="Signature Infusions, Spirits & Lounge Pourings"
+          subtitle="Evening Bar & Kitchen"
+          title="Signature Infusions, Spirits & House Pourings"
           description="Saffron-cardamom cocktails, house-smoked classics, zero-proof spice refreshers, single malts, wine, and crisp bar bites in Oakville."
         />
 
@@ -54,7 +53,7 @@ export const CraftBarSection: React.FC<CraftBarSectionProps> = ({
           <div className="lg:col-span-6 rounded-3xl overflow-hidden bg-bar-espresso border border-bar-brass/25 shadow-2xl relative aspect-[4/3]">
             <Image
               src="/assets/bar/tandur-bar-interior.webp"
-              alt="Inside Tandùr Bar & Lounge with warm timber ceiling Edison lights"
+              alt="Inside Tandùr Bar & Kitchen with warm timber ceiling Edison lights"
               fill
               sizes="(max-width: 1024px) 100vw, 600px"
               placeholder={imageBlurData["/assets/bar/tandur-bar-interior.webp"] ? "blur" : "empty"}
@@ -116,7 +115,7 @@ export const CraftBarSection: React.FC<CraftBarSectionProps> = ({
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-bar-brass shrink-0" />
-                <span>Bar &amp; lounge open daily 12:00 PM – 10:00 PM • Walk-ins &amp; seat requests welcome</span>
+                <span>Bar &amp; Kitchen open daily 12:00 PM – 10:00 PM • Walk-ins &amp; seat requests welcome</span>
               </div>
             </div>
 
@@ -135,7 +134,7 @@ export const CraftBarSection: React.FC<CraftBarSectionProps> = ({
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-bar-brass/40 hover:border-bar-brass text-bar-parchment text-xs uppercase tracking-luxury font-semibold transition-all"
               >
                 <Wine className="w-3.5 h-3.5 text-bar-brass" />
-                <span>{isStandalonePage ? "Full Bar & Spirits Menu" : "Enter Bar & Lounge Experience"}</span>
+                <span>{isStandalonePage ? "Full Bar & Spirits Menu" : "Enter Bar & Kitchen Experience"}</span>
                 <ArrowRight className="w-3.5 h-3.5 text-bar-brass" />
               </Link>
             </div>
@@ -164,11 +163,10 @@ export const CraftBarSection: React.FC<CraftBarSectionProps> = ({
                   key={t.id}
                   type="button"
                   onClick={() => setActiveTab(t.id as typeof activeTab)}
-                  className={`px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider transition-all ${
-                    activeTab === t.id
-                      ? "bg-bar-brass text-bar-obsidian"
-                      : "text-bar-muted hover:text-bar-parchment"
-                  }`}
+                  className={`px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider transition-all ${activeTab === t.id
+                    ? "bg-bar-brass text-bar-obsidian"
+                    : "text-bar-muted hover:text-bar-parchment"
+                    }`}
                 >
                   {t.label}
                 </button>

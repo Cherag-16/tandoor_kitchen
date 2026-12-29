@@ -37,7 +37,7 @@ export function buildPageMetadata({
     description,
     keywords: [
       "Tandur Kitchen & Bar",
-      "Tandur Bar & Lounge",
+      "Tandur Bar & Kitchen",
       "Indian restaurant Oakville",
       "Tandoori restaurant Oakville",
       "Amritsari kulcha Oakville",

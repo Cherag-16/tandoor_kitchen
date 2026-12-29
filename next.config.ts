@@ -24,6 +24,11 @@ export default function createNextConfig(phase: string): NextConfig {
           destination: "/",
           permanent: true,
         },
+        {
+          source: "/order-online",
+          destination: "https://tandur-kitchen-bar-oakville.cloveronline.com/menu/all",
+          permanent: true,
+        },
       ];
     },
     async headers() {

@@ -104,7 +104,7 @@ export function generateRestaurantSchema() {
         "@type": "Restaurant",
         "@id": `${baseUrl}/kitchen#restaurant`,
         name: restaurantInfo.legalName,
-        alternateName: ["tandùr", "Tandur Kitchen", "Tandur Bar & Lounge"],
+        alternateName: ["tandùr", "Tandur Kitchen", "Tandur Bar & Kitchen"],
         description: restaurantInfo.description,
         url: `${baseUrl}/kitchen`,
         logo: logoUrl,
@@ -127,7 +127,7 @@ export function generateRestaurantSchema() {
       },
       {
         "@type": "BarOrPub",
-        "@id": `${baseUrl}/#lounge`,
+        "@id": `${baseUrl}/#bar`,
         name: restaurantInfo.barName,
         description: restaurantInfo.barDescription,
         url: baseUrl,
@@ -163,12 +163,12 @@ export function generateWebPageSchema({
   name: string;
   description: string;
   path: string;
-  aboutId?: "lounge" | "restaurant";
+  aboutId?: "bar" | "restaurant";
 }) {
   const baseUrl = getCanonicalBaseUrl();
   const pageUrl = `${baseUrl}${path === "/" ? "/" : path}`;
   const targetId =
-    aboutId === "restaurant" ? `${baseUrl}/kitchen#restaurant` : `${baseUrl}/#lounge`;
+    aboutId === "restaurant" ? `${baseUrl}/kitchen#restaurant` : `${baseUrl}/#bar`;
 
   return {
     "@context": "https://schema.org",
@@ -237,12 +237,12 @@ function buildMenuSchema({
             ...(item.description ? { description: item.description } : {}),
             ...(priceValue > 0
               ? {
-                  offers: {
-                    "@type": "Offer",
-                    price: priceValue.toFixed(2),
-                    priceCurrency: "CAD",
-                  },
-                }
+                offers: {
+                  "@type": "Offer",
+                  price: priceValue.toFixed(2),
+                  priceCurrency: "CAD",
+                },
+              }
               : {}),
           };
         }),
@@ -260,7 +260,7 @@ export function generateBarMenuSchema() {
     id: `${baseUrl}/bar/menu#menu`,
     name: `${restaurantInfo.barName} Menu`,
     description:
-      "Verified botanical cocktails, zero-proof spice mocktails, bar bites, spirits, whisky, draught beer, and wine at Tandùr Bar & Lounge in Oakville.",
+      "Verified botanical cocktails, zero-proof spice mocktails, bar bites, spirits, whisky, draught beer, and wine at Tandùr Bar & Kitchen in Oakville.",
     url: `${baseUrl}/bar/menu`,
     categories: barCategories,
     items: onlyBarItems,

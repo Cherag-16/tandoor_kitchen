@@ -18,7 +18,6 @@ export const reservationSchema = z.object({
   seatingPreference: z.enum([
     "Main Dining Room",
     "Bar Counter",
-    "Cocktail Lounge",
     "Group Table",
     "Private Booth",
   ]),

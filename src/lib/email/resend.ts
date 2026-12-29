@@ -129,11 +129,11 @@ export async function sendReservationEmails(data: {
   specialRequests?: string;
 }): Promise<{ customer: EmailSendResult; staff: EmailSendResult }> {
   const isBar = data.experience === "bar";
-  const areaTitle = isBar ? "tandùr Bar & Lounge" : "tandùr Kitchen";
+  const areaTitle = isBar ? "tandùr Bar & Kitchen" : "tandùr Kitchen";
 
   const customerHtml = wrapEmailLayout({
     theme: isBar ? "bar" : "kitchen",
-    eyebrow: isBar ? "Bar & Lounge Request Received" : "Dining Request Received",
+    eyebrow: isBar ? "Bar & Kitchen Request Received" : "Dining Request Received",
     heading: `We Received Your Request, ${data.name}`,
     bodyHtml: `
       <p>Thank you for requesting a ${isBar ? "bar seat" : "table"} at <strong>${escapeHtml(areaTitle)}</strong> in Oakville.</p>
@@ -154,7 +154,7 @@ export async function sendReservationEmails(data: {
     eyebrow: "New Reservation Request",
     heading: `${data.referenceId} • ${data.name}`,
     bodyHtml: `
-      <p>A new <strong>${isBar ? "Bar & Lounge" : "Kitchen"}</strong> reservation request requires review in the Admin Dashboard.</p>
+      <p>A new <strong>${isBar ? "Bar & Kitchen" : "Kitchen"}</strong> reservation request requires review in the Admin Dashboard.</p>
       <ul>
         <li><strong>Guest:</strong> ${escapeHtml(data.name)} (${escapeHtml(data.phone)} / ${escapeHtml(data.email)})</li>
         <li><strong>Date &amp; Time:</strong> ${escapeHtml(data.date)} at ${escapeHtml(data.time)}</li>
@@ -308,7 +308,7 @@ export async function sendPrivateDiningEmails(data: {
     "large-group": "Large Group Booking (From 20 Guests)",
     "full-buyout": "Full Venue Buyout (50–80 Guests)",
     "private-booths": "Reserved Dining Room Tables",
-    "cocktail-lounge": "Lounge Groups",
+    "cocktail-lounge": "Bar & Dining Room Tables",
   };
   const spaceDisplay = spaceLabelMap[data.preferredSpace] || data.preferredSpace;
 

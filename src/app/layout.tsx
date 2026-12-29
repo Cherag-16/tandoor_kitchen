@@ -37,13 +37,13 @@ const baseUrl = getCanonicalBaseUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: "tandùr Bar & Lounge | Botanical Cocktails & Kitchen in Oakville, ON",
+    default: "tandùr Bar & Kitchen | Botanical Cocktails & Kitchen in Oakville, ON",
     template: "%s | tandùr Kitchen & Bar Oakville",
   },
   description:
-    "Experience tandùr Bar & Lounge and Kitchen in Oakville, ON. Botanical cocktails, spirits, mocktails, live charcoal tandoor dishes, stuffed Amritsari kulchas, catering & group dining.",
+    "Experience tandùr Bar & Kitchen in Oakville, ON. Botanical cocktails, spirits, mocktails, live charcoal tandoor dishes, stuffed Amritsari kulchas, catering & group dining.",
   keywords: [
-    "Tandur Bar & Lounge",
+    "Tandur Bar & Kitchen",
     "Tandur Kitchen & Bar",
     "Indian restaurant Oakville",
     "Cocktail bar Oakville",
@@ -84,13 +84,13 @@ export const metadata: Metadata = {
         url: `${baseUrl}/assets/branding/og-bar.jpg`,
         width: 1200,
         height: 630,
-        alt: "tandùr Bar & Lounge in Oakville, Ontario",
+        alt: "tandùr Bar & Kitchen in Oakville, Ontario",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "tandùr Bar & Lounge | Oakville, Ontario",
+    title: "tandùr Bar & Kitchen | Oakville, Ontario",
     description:
       "Elevated botanical cocktail bar and charcoal clay-oven kitchen. 2501 Third Line Unit # D4, Oakville, ON.",
     images: [`${baseUrl}/assets/branding/og-bar.jpg`],

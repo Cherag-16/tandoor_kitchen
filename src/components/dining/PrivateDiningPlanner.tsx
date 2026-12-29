@@ -144,7 +144,7 @@ export const PrivateDiningPlanner: React.FC = () => {
             Explore Group Dining &amp; Celebration Seating
           </h2>
           <p className="text-xs sm:text-sm text-espresso-600 font-light mt-1">
-            tandùr Kitchen &amp; Bar features an open dining room and Bar &amp; Lounge (no enclosed private rooms). Reserve a large group booking starting from 20 guests or an exclusive full venue buyout for 50–80 guests.
+            tandùr Kitchen &amp; Bar features an open dining room and Bar &amp; Kitchen (no enclosed private rooms). Reserve a large group booking starting from 20 guests or an exclusive full venue buyout for 50–80 guests.
           </p>
         </div>
 
@@ -228,7 +228,7 @@ export const PrivateDiningPlanner: React.FC = () => {
             desc: "Shared platters of tandoori skewers, handi curries, Amritsari kulchas, and dum biryanis paced for warm table conversation.",
           },
           {
-            title: "Cocktail & Canapé Lounge",
+            title: "Cocktail & Canapé Bar",
             desc: "Passed starters alongside saffron-cardamom cocktails, zero-proof botanical mocktails, wines, and bar bites.",
           },
           {
@@ -460,8 +460,8 @@ export const PrivateDiningPlanner: React.FC = () => {
                   <option value="Multi-Course Plated Dining">
                     Multi-Course Plated Dining
                   </option>
-                  <option value="Passed Canapés & Bar Lounge Package">
-                    Passed Canapés &amp; Bar Lounge Package
+                  <option value="Passed Canapés & Bar Package">
+                    Passed Canapés &amp; Bar Package
                   </option>
                 </select>
               </div>

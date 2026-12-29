@@ -67,7 +67,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenReservation, theme }) => {
                     isBar ? "text-bar-brass" : "text-terracotta-600"
                   }`}
                 >
-                  {isBar ? "Bar & Lounge" : "Kitchen & Bar"}
+                  {isBar ? "Bar & Kitchen" : "Kitchen & Bar"}
                 </span>
               </div>
             </Link>
@@ -126,9 +126,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenReservation, theme }) => {
                 </Link>
               </li>
               <li>
-                <Link href="/order-online" className="hover:underline">
+                <a
+                  href={restaurantInfo.orderOnlineUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:underline"
+                >
                   Online Order
-                </Link>
+                </a>
               </li>
             </ul>
           </div>
@@ -139,12 +144,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenReservation, theme }) => {
                 isBar ? "text-bar-parchment" : "text-espresso-900"
               }`}
             >
-              Bar &amp; Lounge
+              Bar &amp; Kitchen
             </h4>
             <ul className="space-y-2 text-xs font-medium">
               <li>
                 <Link href="/" className="hover:underline">
-                  Bar & Lounge Experience
+                  Bar &amp; Kitchen Experience
                 </Link>
               </li>
               <li>

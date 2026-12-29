@@ -758,7 +758,7 @@ export const AdminDashboard: React.FC = () => {
               >
                 <option value="all">All Experiences</option>
                 <option value="kitchen">Kitchen Dining</option>
-                <option value="bar">Bar &amp; Lounge</option>
+                <option value="bar">Bar &amp; Kitchen</option>
               </select>
             </div>
 

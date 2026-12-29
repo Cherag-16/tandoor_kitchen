@@ -121,7 +121,7 @@ export const CinematicIntro: React.FC = () => {
                 isBarContext ? "text-bar-amber" : "text-spice-300"
               }`}
             >
-              {isBarContext ? "Bar & Lounge • Oakville" : "Kitchen & Bar • Oakville"}
+              {isBarContext ? "Bar & Kitchen • Oakville" : "Kitchen & Bar • Oakville"}
             </motion.span>
           </motion.div>
         </motion.div>

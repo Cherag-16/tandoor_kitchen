@@ -128,7 +128,7 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
 
   const buildMailtoHref = () => {
     const v = getValues();
-    const area = v.experience === "bar" ? "Bar & Lounge" : "Tandùr Kitchen";
+    const area = v.experience === "bar" ? "Bar & Kitchen" : "Tandùr Kitchen";
     const subject = encodeURIComponent(
       `Reservation Request — ${area} (${v.date} ${v.time})`
     );
@@ -193,7 +193,7 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                   id="reservation-modal-title"
                   className="font-serif text-2xl sm:text-3xl font-normal"
                 >
-                  {isBar ? "Reserve at Bar & Lounge" : "Reserve Your Dining Table"}
+                  {isBar ? "Reserve at Bar & Kitchen" : "Reserve Your Dining Table"}
                 </h2>
                 <p
                   className={`text-xs mt-1 ${isBar ? "text-bar-muted" : "text-espresso-600"
@@ -203,7 +203,7 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                 </p>
               </div>
 
-              {/* Bar & Lounge vs Kitchen Experience Switcher */}
+              {/* Bar & Kitchen vs Kitchen Experience Switcher */}
               <div
                 className={`grid grid-cols-2 gap-1.5 p-1 rounded-full mb-5 border ${isBar
                   ? "bg-bar-obsidian border-bar-brass/25"
@@ -219,7 +219,7 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                     }`}
                 >
                   <Wine className="w-3.5 h-3.5" />
-                  <span>Bar &amp; Lounge</span>
+                  <span>Bar &amp; Kitchen</span>
                 </button>
                 <button
                   type="button"
@@ -341,12 +341,12 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                         <>
                           <option value="Main Dining Room">Main Dining Room</option>
                           <option value="Group Table">Reserved Group Table</option>
-                          <option value="Cocktail Lounge">Cocktail Lounge</option>
+                          <option value="Bar Counter">Bar Counter</option>
                         </>
                       ) : (
                         <>
                           <option value="Bar Counter">Bar Counter</option>
-                          <option value="Cocktail Lounge">Cocktail Lounge</option>
+                          <option value="Main Dining Room">Main Dining Room</option>
                         </>
                       )}
                     </select>

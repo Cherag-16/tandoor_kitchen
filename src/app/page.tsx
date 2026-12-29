@@ -11,27 +11,27 @@ import { BarDrinkShowcase } from "@/components/bar/BarDrinkShowcase";
 import { BarReservationCTA } from "@/components/bar/BarReservationCTA";
 
 export const metadata = buildPageMetadata({
-  title: "tandùr Bar & Lounge | Botanical Cocktails, Spirits & Lounge in Oakville",
+  title: "tandùr Bar & Kitchen | Botanical Cocktails, Spirits & Kitchen in Oakville",
   description:
-    "Step inside Tandùr Bar & Lounge in Oakville, Ontario. Warm timber & Edison bulb atmosphere, saffron-cardamom cocktails, zero-proof botanical mocktails, spirits, wine, draught beer & bar bites.",
+    "Step inside Tandùr Bar & Kitchen in Oakville, Ontario. Warm timber & Edison bulb atmosphere, saffron-cardamom cocktails, zero-proof botanical mocktails, spirits, wine, draught beer & bar bites.",
   path: "/",
   ogVariant: "bar",
   keywords: [
-    "Tandur Bar & Lounge",
-    "Cocktail lounge Oakville",
+    "Tandur Bar & Kitchen",
+    "Cocktail bar Oakville",
     "Indian cocktails Oakville",
     "Whisky bar Oakville",
   ],
 });
 
 export default function HomePage() {
-  const breadcrumb = generateBreadcrumbSchema([{ name: "Bar & Lounge", path: "/" }]);
+  const breadcrumb = generateBreadcrumbSchema([{ name: "Bar & Kitchen", path: "/" }]);
   const webPageSchema = generateWebPageSchema({
-    name: "tandùr Bar & Lounge | Botanical Cocktails & Lounge in Oakville",
+    name: "tandùr Bar & Kitchen | Botanical Cocktails & Kitchen in Oakville",
     description:
       "Evening cocktails, zero-proof botanical infusions, single malts, wine, draught beer, and bar bites at 2501 Third Line Unit # D4 in Oakville, Ontario.",
     path: "/",
-    aboutId: "lounge",
+    aboutId: "bar",
   });
 
   return (

@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export const metadata = buildPageMetadata({
   title: "Promotions, Happy Hour & Seasonal Offers | Oakville, ON",
   description:
-    "Explore current promotions, Weekday Happy Hour at Tandùr Bar & Lounge, seasonal biryani features, and culinary specials at tandùr Kitchen & Bar in Oakville.",
+    "Explore current promotions, Weekday Happy Hour at Tandùr Bar & Kitchen, seasonal biryani features, and culinary specials at tandùr Kitchen & Bar in Oakville.",
   path: "/promotions",
   ogVariant: "kitchen",
   keywords: [
@@ -32,9 +32,9 @@ export default async function PromotionsPage() {
   const webPageSchema = generateWebPageSchema({
     name: "Promotions, Happy Hour & Seasonal Offers | Oakville, ON",
     description:
-      "Current Happy Hour specials at Tandùr Bar & Lounge and featured culinary promotions at tandùr Kitchen & Bar in Oakville.",
+      "Current Happy Hour specials at Tandùr Bar & Kitchen and featured culinary promotions at tandùr Kitchen & Bar in Oakville.",
     path: "/promotions",
-    aboutId: "lounge",
+    aboutId: "bar",
   });
 
   return (
@@ -63,13 +63,13 @@ export default async function PromotionsPage() {
         <div className="max-w-3xl mb-7">
           <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-widestPlus text-terracotta-600 font-semibold mb-2">
             <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-            Featured Offers &amp; Lounge Hours
+            Featured Offers &amp; Bar Hours
           </span>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-espresso-900 font-normal leading-tight mb-3">
             Promotions &amp; Seasonal Features
           </h1>
           <p className="text-sm sm:text-base text-espresso-600 font-light leading-relaxed">
-            Discover current culinary highlights from our charcoal clay oven and curated Happy Hour features inside Tandùr Bar &amp; Lounge.
+            Discover current culinary highlights from our charcoal clay oven and curated Happy Hour features inside Tandùr Bar &amp; Kitchen.
           </p>
         </div>
 

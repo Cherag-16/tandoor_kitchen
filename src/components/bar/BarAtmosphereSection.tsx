@@ -21,7 +21,7 @@ const ATMOSPHERE_FRAMES: AtmosphereFrame[] = [
     caption:
       "Suspended filament bulbs cast a warm amber glow above the timber ceiling and frosted -BAR- sign.",
     image: "/assets/bar/tandur-bar-lights.webp",
-    alt: "Warm amber lighting, suspended glassware rack, and -BAR- glow inside Tandùr Bar & Lounge",
+    alt: "Warm amber lighting, suspended glassware rack, and -BAR- glow inside Tandùr Bar & Kitchen",
   },
   {
     id: "behind-the-bar",
@@ -30,14 +30,14 @@ const ATMOSPHERE_FRAMES: AtmosphereFrame[] = [
     caption:
       "Cocktails and classic pours built to order beneath curated rows of single malts and botanicals.",
     image: "/assets/bar/tandur-bartender.webp",
-    alt: "Tandùr Bar & Lounge bartender preparing a cocktail in front of the glowing -BAR- sign",
+    alt: "Tandùr Bar & Kitchen bartender preparing a cocktail in front of the glowing -BAR- sign",
   },
   {
     id: "amber-counter",
     scene: "Amber Bar Counter",
-    title: "The Marble Counter & Lounge",
+    title: "The Marble Counter & Bar",
     caption:
-      "A sleek L-shaped counter outlined in golden LED light anchors the evening lounge experience.",
+      "A sleek L-shaped counter outlined in golden LED light anchors the evening bar experience.",
     image: "/assets/bar/tandur-bar-counter.webp",
     alt: "Tandùr Bar L-counter with golden LED trim, neon -BAR- sign, and Edison wood ceiling",
   },
@@ -71,7 +71,7 @@ export const BarAtmosphereSection: React.FC = () => {
             <span className="text-bar-amber italic font-light">STAYING FOR.</span>
           </h2>
           <p className="text-sm sm:text-base text-bar-muted font-light leading-relaxed">
-            Every corner of the Tandùr lounge is shaped by warm wood tones, focused golden light, and unhurried evening hospitality in Oakville.
+            Every corner of Tandùr Bar &amp; Kitchen is shaped by warm wood tones, focused golden light, and unhurried evening hospitality in Oakville.
           </p>
         </div>
 

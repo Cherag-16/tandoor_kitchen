@@ -218,7 +218,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
       { href: "/bar/menu", label: "Drinks & Spirits Menu" },
       { href: "/catering", label: "Catering Services" },
       { href: "/promotions", label: "Promotions & Happy Hour" },
-      { href: "/group-dining", label: "Group Dining & Lounge" },
+      { href: "/group-dining", label: "Group Dining" },
       { href: "/contact", label: "Contact & Hours" },
     ]
     : [
@@ -226,7 +226,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
       { href: "/menu", label: "Kitchen Menu" },
       { href: "/catering", label: "Catering Services" },
       { href: "/promotions", label: "Promotions & Offers" },
-      { href: "/", label: "Bar & Lounge" },
+      { href: "/", label: "Bar & Kitchen" },
       { href: "/bar/menu", label: "Bar Spirits & Cocktail Menu" },
       { href: "/group-dining", label: "Group Dining & Celebrations" },
       { href: "/contact", label: "Contact & Hours" },
@@ -282,12 +282,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
                 className={`text-[10px] sm:text-xs uppercase tracking-widest font-semibold block mt-1 truncate ${isBarRoute ? "text-bar-brass" : "text-terracotta-600"
                   }`}
               >
-                {isBarRoute ? "Bar & Lounge" : "Kitchen & Bar"}
+                {isBarRoute ? "Bar & Kitchen" : "Kitchen & Bar"}
               </span>
             </div>
           </Link>
 
-          {/* Distinctive Bar & Lounge | Kitchen Environment Switcher */}
+          {/* Distinctive Bar & Kitchen | Kitchen Environment Switcher */}
           <div
             className={`hidden md:flex items-center p-1 rounded-full border shrink-0 ${isBarRoute
                 ? "bg-bar-espresso border-bar-brass/30"
@@ -305,7 +305,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
                 }`}
             >
               <Wine className="w-3 h-3 shrink-0" />
-              <span>Bar &amp; Lounge</span>
+              <span>Bar &amp; Kitchen</span>
             </Link>
             <Link
               href="/kitchen"
@@ -368,8 +368,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
               <span>{restaurantInfo.phoneFormatted}</span>
             </a>
 
-            <Link
-              href="/order-online"
+            <a
+              href={restaurantInfo.orderOnlineUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className={`hidden sm:inline-flex items-center gap-1.5 px-3 xl:px-3.5 py-1.5 sm:py-2 rounded-full border text-[11px] xl:text-xs uppercase tracking-wider font-semibold transition-all whitespace-nowrap ${isBarRoute
                   ? "border-bar-brass/45 bg-bar-espresso/90 hover:border-bar-amber hover:bg-bar-espresso text-bar-parchment"
                   : "border-terracotta-600/35 bg-cream-100 hover:border-terracotta-600 hover:bg-cream-200/80 text-espresso-900"
@@ -379,7 +381,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
                 className={`w-3.5 h-3.5 shrink-0 ${isBarRoute ? "text-bar-amber" : "text-terracotta-600"}`}
               />
               <span>Online Order</span>
-            </Link>
+            </a>
 
             <button
               type="button"
@@ -472,7 +474,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
                     className={`text-[10px] uppercase tracking-widest font-semibold block mt-1 ${isBarRoute ? "text-bar-brass" : "text-terracotta-600"
                       }`}
                   >
-                    {isBarRoute ? "Bar & Lounge" : "Kitchen & Bar"}
+                    {isBarRoute ? "Bar & Kitchen" : "Kitchen & Bar"}
                   </span>
                 </div>
               </Link>
@@ -508,7 +510,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
                     }`}
                 >
                   <Wine className="w-3.5 h-3.5 shrink-0" />
-                  <span>Bar &amp; Lounge</span>
+                  <span>Bar &amp; Kitchen</span>
                 </Link>
                 <Link
                   href="/kitchen"
@@ -576,8 +578,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
                 <span>{isBarRoute ? "Reserve a Bar Seat" : "Reserve a Table"}</span>
               </button>
 
-              <Link
-                href="/order-online"
+              <a
+                href={restaurantInfo.orderOnlineUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => finishClose()}
                 className={`w-full py-2.5 rounded-full text-xs uppercase tracking-luxury font-semibold flex items-center justify-center gap-2 border ${isBarRoute
                     ? "border-bar-brass/45 bg-bar-espresso text-bar-parchment hover:border-bar-amber"
@@ -588,7 +592,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenReservation }) => {
                   className={`w-4 h-4 ${isBarRoute ? "text-bar-amber" : "text-terracotta-600"}`}
                 />
                 <span>Online Order</span>
-              </Link>
+              </a>
 
               <a
                 href={`tel:${restaurantInfo.phone}`}

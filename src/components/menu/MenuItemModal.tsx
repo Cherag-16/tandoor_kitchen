@@ -130,7 +130,7 @@ export const MenuItemModal: React.FC<MenuItemModalProps> = ({
                     />
                   </div>
                   <span className="text-[10px] uppercase tracking-widestPlus text-bar-amber font-semibold">
-                    Tandùr Bar &amp; Lounge Selection
+                    Tandùr Bar &amp; Kitchen Selection
                   </span>
                 </div>
               </div>

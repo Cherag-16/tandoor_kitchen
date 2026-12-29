@@ -59,8 +59,8 @@ const HERO_SLIDES = [
   },
   {
     src: "/assets/bar/royal-smoke-old-fashioned.webp",
-    alt: "Royal Smoke Old Fashioned cocktail prepared at tandùr Bar & Lounge",
-    eyebrow: "Bar & Lounge",
+    alt: "Royal Smoke Old Fashioned cocktail prepared at tandùr Bar & Kitchen",
+    eyebrow: "Bar & Kitchen",
     title: "Botanical Cocktails & Spirits",
     caption: "Smoked bourbon infusions, masala sours & evening pours",
   },
@@ -148,7 +148,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenReservation }) =
         >
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cream-50 border border-terracotta-400/30 text-terracotta-700 text-[11px] font-semibold uppercase tracking-widestPlus mb-3 sm:mb-4 shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-terracotta-500" />
-            <span>Oakville, Ontario • Live Clay-Oven &amp; Lounge</span>
+            <span>Oakville, Ontario • Live Clay-Oven &amp; Bar</span>
           </div>
 
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-[68px] text-espresso-900 font-normal leading-[1.06] mb-3.5 sm:mb-4">
@@ -168,12 +168,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenReservation }) =
               </MagneticButton>
             </Link>
 
-            <Link href="/order-online">
+            <a
+              href={restaurantInfo.orderOnlineUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <MagneticButton variant="gold" size="md" className="py-3.5">
                 <ShoppingBag className="w-4 h-4 mr-1.5" />
                 Online Order
               </MagneticButton>
-            </Link>
+            </a>
 
             <MagneticButton variant="outline" size="md" className="py-3.5" onClick={handleReserve}>
               <Calendar className="w-4 h-4 mr-1.5" />
@@ -228,7 +232,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenReservation }) =
             <div
               role="region"
               aria-roledescription="carousel"
-              aria-label="Featured dishes and Bar & Lounge showcase"
+              aria-label="Featured dishes and Bar & Kitchen showcase"
               className="relative z-10 w-full aspect-[5/6] rounded-t-full rounded-b-3xl overflow-hidden border-4 border-terracotta-500/25 shadow-2xl bg-espresso-950 group"
             >
               {HERO_SLIDES.map((slide, idx) => {

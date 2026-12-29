@@ -63,6 +63,7 @@ export interface RestaurantInfo {
   email: string;
   cateringEmail: string;
   baseUrl: string;
+  orderOnlineUrl: string;
   hours: OpeningHours[];
   socials: {
     instagram: string;
@@ -89,7 +90,7 @@ export interface RestaurantInfo {
 export const restaurantInfo: RestaurantInfo = {
   name: "tandùr",
   legalName: "tandùr Kitchen & Bar",
-  barName: "tandùr Bar & Lounge",
+  barName: "tandùr Bar & Kitchen",
   tagline: "Kulcha • Tikka • Naan • Bar",
   subTagline: "Flavours Rooted in Heritage",
   description:
@@ -97,7 +98,7 @@ export const restaurantInfo: RestaurantInfo = {
   shortDescription:
     "Artisanal stuffed kulchas, smoky live charcoal tikkas, slow-dum biryanis, and botanical cocktails in Oakville, Ontario.",
   barDescription:
-    "An intimate, candlelit Oakville cocktail lounge serving saffron and cardamom infusions, smoked Old Fashioneds, zero-proof botanical mocktails, spirits, wine, and bar small bites.",
+    "An intimate, candlelit Oakville cocktail bar serving saffron and cardamom infusions, smoked Old Fashioneds, zero-proof botanical mocktails, spirits, wine, and bar small bites.",
   allergenNotice:
     "Please inform your server of any allergies. All food items may contain or come in contact with wheat, eggs, nuts or dairy.",
   responsibleDrinkingNotice:
@@ -140,6 +141,7 @@ export const restaurantInfo: RestaurantInfo = {
   email: "tanduroakville@gmail.com",
   cateringEmail: "tanduroakville@gmail.com",
   baseUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://tandurkitchenandbar.com",
+  orderOnlineUrl: "https://tandur-kitchen-bar-oakville.cloveronline.com/menu/all",
   hours: [
     {
       label: "Monday – Sunday",
@@ -241,14 +243,14 @@ export const restaurantInfo: RestaurantInfo = {
       capacityLabel: "From 20 Guests",
       minGuests: 20,
       maxGuests: 49,
-      tagline: "Reserved connected tables in our Oakville dining room & lounge starting from 20 guests",
+      tagline: "Reserved connected tables in our Oakville dining room starting from 20 guests",
       description:
-        "Ideal for milestone birthdays, family gatherings, and corporate team lunches or dinners seated together from 20 guests upward in our open dining room and lounge.",
+        "Ideal for milestone birthdays, family gatherings, and corporate team lunches or dinners seated together from 20 guests upward in our open dining room.",
       suitableFor: ["Birthday Celebrations", "Anniversary Dinners", "Corporate Gatherings", "Family Celebrations"],
       image: "/assets/gallery/dining-curries-spread.webp",
       features: [
         "Large group bookings available starting from 20 guests",
-        "Pre-arranged connected tables in our open dining room & lounge",
+        "Pre-arranged connected tables in our open dining room",
         "Family-style or curated multi-course menus with full dietary customization",
       ],
     },
@@ -258,13 +260,13 @@ export const restaurantInfo: RestaurantInfo = {
       capacityLabel: "50 – 80 Guests",
       minGuests: 50,
       maxGuests: 80,
-      tagline: "Exclusive full-venue reservation covering the dining room and Bar & Lounge for 50 to 80 guests",
+      tagline: "Exclusive full-venue reservation covering the dining room and Bar & Kitchen for 50 to 80 guests",
       description:
-        "Complete exclusive venue buyout of our Oakville dining room and Bar & Lounge for 50 to 80 guests—tailored for weddings, sangeets, and corporate galas.",
+        "Complete exclusive venue buyout of our Oakville dining room and Bar & Kitchen for 50 to 80 guests—tailored for weddings, sangeets, and corporate galas.",
       suitableFor: ["Wedding Receptions", "Sangeet Nights", "Corporate Galas", "Diwali Celebrations"],
       image: "/assets/gallery/PMJ072548.webp",
       features: [
-        "Exclusive full-venue access across the Dining Room and Bar & Lounge (50–80 guests)",
+        "Exclusive full-venue access across the Dining Room and Bar & Kitchen (50–80 guests)",
         "Bespoke multi-course menus crafted with our culinary team",
         "Dedicated event coordinator & attentive floor service staff",
       ],

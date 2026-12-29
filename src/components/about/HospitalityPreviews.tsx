@@ -87,7 +87,7 @@ export const HospitalityPreviews: React.FC = () => {
                 Group Dining &amp; Celebrations
               </h2>
               <p className="text-sm text-espresso-600 font-light leading-relaxed mb-4">
-                Celebrate milestone birthdays, family dinners, or cocktail socials with reserved group seating in our dining room and Bar &amp; Lounge (open dining layout; no enclosed private rooms).
+                Celebrate milestone birthdays, family dinners, or cocktail socials with reserved group seating in our dining room and Bar &amp; Kitchen (open dining layout; no enclosed private rooms).
               </p>
               <div className="space-y-1.5 text-xs text-espresso-700">
                 {restaurantInfo.privateSpaces.map((sp) => (

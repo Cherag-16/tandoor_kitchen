@@ -135,7 +135,7 @@ export const BarVideoSection: React.FC = () => {
           {/* Optimized Poster Placeholder (prevents CLS & shows instant preview before video frames start) */}
           <Image
             src="/assets/bar/bar-video-poster.webp"
-            alt="Overhead view of Royal Citrus Whiskey Sour preparation at Tandùr Bar & Lounge"
+            alt="Overhead view of Royal Citrus Whiskey Sour preparation at Tandùr Bar & Kitchen"
             fill
             sizes="(max-width: 1024px) 100vw, 1024px"
             placeholder={imageBlurData["/assets/bar/bar-video-poster.webp"] ? "blur" : "empty"}
@@ -155,7 +155,7 @@ export const BarVideoSection: React.FC = () => {
             onPause={() => setIsPlaying(false)}
             onEnded={() => setIsPlaying(false)}
             className="relative z-10 w-full h-full object-cover"
-            aria-label="Royal Citrus Whiskey Sour cocktail preparation reel at Tandùr Bar & Lounge"
+            aria-label="Royal Citrus Whiskey Sour cocktail preparation reel at Tandùr Bar & Kitchen"
           />
 
           {/* Subtle bottom gradient for accessible control contrast */}

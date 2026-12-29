@@ -41,7 +41,7 @@ export default function NotFound() {
             </h1>
 
             <p className="text-sm sm:text-base text-espresso-600 font-light leading-relaxed max-w-md mb-8">
-              The table or URL you followed may have moved or contains a small typo. Step straight into Bar &amp; Lounge or return to our Oakville Kitchen dining room.
+              The table or URL you followed may have moved or contains a small typo. Step straight into Bar &amp; Kitchen or return to our Oakville Kitchen dining room.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3 mb-8 w-full">
@@ -50,7 +50,7 @@ export default function NotFound() {
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-bar-obsidian hover:bg-bar-espresso text-bar-amber border border-bar-brass/35 text-xs uppercase tracking-luxury font-semibold transition-colors"
               >
                 <Wine className="w-4 h-4" />
-                <span>Enter Bar &amp; Lounge</span>
+                <span>Enter Bar &amp; Kitchen</span>
               </Link>
 
               <Link

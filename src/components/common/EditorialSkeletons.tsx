@@ -6,9 +6,8 @@ export const KitchenPageSkeleton: React.FC<{ variant?: "kitchen" | "bar" }> = ({
   const isBar = variant === "bar";
   return (
     <div
-      className={`min-h-screen flex flex-col ${
-        isBar ? "bg-bar-obsidian text-bar-parchment" : "bg-cream-100 text-espresso-900"
-      }`}
+      className={`min-h-screen flex flex-col ${isBar ? "bg-bar-obsidian text-bar-parchment" : "bg-cream-100 text-espresso-900"
+        }`}
     >
       <p role="status" className="sr-only">
         Loading tandùr Kitchen &amp; Bar experience...
@@ -16,11 +15,10 @@ export const KitchenPageSkeleton: React.FC<{ variant?: "kitchen" | "bar" }> = ({
 
       {/* Topbar Skeleton */}
       <div
-        className={`h-16 border-b px-4 sm:px-8 flex items-center justify-between tandur-skeleton ${
-          isBar
-            ? "tandur-skeleton-bar border-bar-brass/20 bg-bar-obsidian"
-            : "border-cream-300 bg-cream-50"
-        }`}
+        className={`h-16 border-b px-4 sm:px-8 flex items-center justify-between tandur-skeleton ${isBar
+          ? "tandur-skeleton-bar border-bar-brass/20 bg-bar-obsidian"
+          : "border-cream-300 bg-cream-50"
+          }`}
         aria-busy="true"
         aria-hidden="true"
         inert
@@ -43,9 +41,8 @@ export const KitchenPageSkeleton: React.FC<{ variant?: "kitchen" | "bar" }> = ({
 
       {/* Hero + Grid Skeleton */}
       <main
-        className={`flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-10 pb-16 tandur-skeleton ${
-          isBar ? "tandur-skeleton-bar" : ""
-        }`}
+        className={`flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-10 pb-16 tandur-skeleton ${isBar ? "tandur-skeleton-bar" : ""
+          }`}
         aria-busy="true"
         aria-hidden="true"
         inert
@@ -67,9 +64,8 @@ export const KitchenPageSkeleton: React.FC<{ variant?: "kitchen" | "bar" }> = ({
 
           <div className="lg:col-span-5">
             <div
-              className={`sk-media w-full max-w-md mx-auto aspect-[3/4] rounded-t-full rounded-b-3xl border ${
-                isBar ? "border-bar-brass/25" : "border-cream-300"
-              }`}
+              className={`sk-media w-full max-w-md mx-auto aspect-[3/4] rounded-t-full rounded-b-3xl border ${isBar ? "border-bar-brass/25" : "border-cream-300"
+                }`}
             />
           </div>
         </div>
@@ -78,11 +74,10 @@ export const KitchenPageSkeleton: React.FC<{ variant?: "kitchen" | "bar" }> = ({
           {[0, 1, 2].map((idx) => (
             <div
               key={idx}
-              className={`rounded-3xl border overflow-hidden ${
-                isBar
-                  ? "bg-bar-espresso border-bar-brass/20"
-                  : "bg-cream-50 border-cream-300"
-              }`}
+              className={`rounded-3xl border overflow-hidden ${isBar
+                ? "bg-bar-espresso border-bar-brass/20"
+                : "bg-cream-50 border-cream-300"
+                }`}
             >
               <div className="sk-media w-full aspect-[16/10]" />
               <div className="p-5 space-y-3">
@@ -104,25 +99,22 @@ export const MenuRouteSkeleton: React.FC<{ variant?: "kitchen" | "bar" }> = ({
   const isBar = variant === "bar";
   return (
     <div
-      className={`min-h-screen flex flex-col ${
-        isBar ? "bg-bar-obsidian text-bar-parchment" : "bg-cream-100 text-espresso-900"
-      }`}
+      className={`min-h-screen flex flex-col ${isBar ? "bg-bar-obsidian text-bar-parchment" : "bg-cream-100 text-espresso-900"
+        }`}
     >
       <p role="status" className="sr-only">
-        Loading {isBar ? "Bar & Lounge" : "Kitchen"} menu...
+        Loading {isBar ? "Bar & Kitchen" : "Kitchen"} menu...
       </p>
 
       <div
-        className={`h-16 border-b ${
-          isBar ? "border-bar-brass/20 bg-bar-obsidian" : "border-cream-300 bg-cream-50"
-        }`}
+        className={`h-16 border-b ${isBar ? "border-bar-brass/20 bg-bar-obsidian" : "border-cream-300 bg-cream-50"
+          }`}
         aria-hidden="true"
       />
 
       <main
-        className={`flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-10 pb-16 tandur-skeleton ${
-          isBar ? "tandur-skeleton-bar" : ""
-        }`}
+        className={`flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-10 pb-16 tandur-skeleton ${isBar ? "tandur-skeleton-bar" : ""
+          }`}
         aria-busy="true"
         aria-hidden="true"
         inert
@@ -135,11 +127,10 @@ export const MenuRouteSkeleton: React.FC<{ variant?: "kitchen" | "bar" }> = ({
 
         {/* Sticky Filter Bar Placeholder */}
         <div
-          className={`rounded-2xl border p-4 mb-8 space-y-3 ${
-            isBar
-              ? "bg-bar-espresso border-bar-brass/20"
-              : "bg-cream-50 border-cream-300"
-          }`}
+          className={`rounded-2xl border p-4 mb-8 space-y-3 ${isBar
+            ? "bg-bar-espresso border-bar-brass/20"
+            : "bg-cream-50 border-cream-300"
+            }`}
         >
           <div className="flex flex-wrap gap-2">
             {[110, 96, 120, 88, 108, 92].map((w, i) => (
@@ -158,11 +149,10 @@ export const MenuRouteSkeleton: React.FC<{ variant?: "kitchen" | "bar" }> = ({
           {[0, 1, 2, 3, 4, 5].map((idx) => (
             <div
               key={idx}
-              className={`rounded-2xl border overflow-hidden ${
-                isBar
-                  ? "bg-bar-espresso border-bar-brass/20"
-                  : "bg-cream-50 border-cream-300"
-              }`}
+              className={`rounded-2xl border overflow-hidden ${isBar
+                ? "bg-bar-espresso border-bar-brass/20"
+                : "bg-cream-50 border-cream-300"
+                }`}
             >
               <div className="sk-media w-full aspect-[16/10]" />
               <div className="p-5 space-y-2.5">

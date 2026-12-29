@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowRight, ShoppingBag, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { imageBlurData } from "@/data/imageBlurData";
@@ -74,7 +73,7 @@ export const BarHero: React.FC = () => {
   return (
     <section
       className="relative w-full overflow-hidden bg-bar-obsidian text-bar-parchment pt-28 sm:pt-32 pb-10 lg:pb-12 flex items-center"
-      aria-label="Tandùr Bar & Lounge Entrance"
+      aria-label="Tandùr Bar & Kitchen Entrance"
     >
       {/* Ambient lighting radial base */}
       <div className="absolute inset-0 bar-edison-radial pointer-events-none" aria-hidden="true" />
@@ -91,7 +90,7 @@ export const BarHero: React.FC = () => {
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-bar text-bar-amber text-[11px] uppercase tracking-widestPlus font-semibold"
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Tandùr Bar &amp; Lounge</span>
+                <span>Tandùr Bar &amp; Kitchen</span>
               </motion.div>
 
               <button
@@ -143,14 +142,16 @@ export const BarHero: React.FC = () => {
                 <ArrowDown className="w-3.5 h-3.5" />
               </a>
 
-              <Link
-                href="/order-online"
+              <a
+                href={restaurantInfo.orderOnlineUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full glass-bar hover:border-bar-amber text-bar-parchment text-xs uppercase tracking-luxury font-semibold transition-all"
               >
                 <ShoppingBag className="w-3.5 h-3.5 text-bar-amber" />
                 <span>Online Order</span>
                 <ArrowRight className="w-3.5 h-3.5 text-bar-amber" />
-              </Link>
+              </a>
             </motion.div>
 
             <motion.div
@@ -173,7 +174,7 @@ export const BarHero: React.FC = () => {
             <div className="relative w-full max-w-[360px] sm:max-w-[400px] lg:max-w-[420px] aspect-[2/3] rounded-3xl overflow-hidden border border-bar-brass/30 bg-bar-obsidian shadow-[0_28px_75px_-18px_rgba(0,0,0,0.9)]">
               <Image
                 src="/assets/bar/tandur-bar-interior.webp"
-                alt="Tandùr Bar & Lounge interior showing warm slatted wood ceiling Edison lights, glowing tandùr chef emblem, and gold-lit counter"
+                alt="Tandùr Bar & Kitchen interior showing warm slatted wood ceiling Edison lights, glowing tandùr chef emblem, and gold-lit counter"
                 fill
                 priority
                 quality={95}

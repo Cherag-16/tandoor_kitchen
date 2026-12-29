@@ -12,7 +12,7 @@ import { BarMenuExperience } from "@/components/menu/BarMenuExperience";
 export const metadata = buildPageMetadata({
   title: "Bar & Spirits Menu | Cocktails, Mocktails, Wine & Whisky",
   description:
-    "Explore the complete Tandùr Bar & Lounge menu in Oakville: saffron & cardamom cocktails, zero-proof botanical mocktails, bar bites, draught beer, wine, and fine spirits.",
+    "Explore the complete Tandùr Bar & Kitchen menu in Oakville: saffron & cardamom cocktails, zero-proof botanical mocktails, bar bites, draught beer, wine, and fine spirits.",
   path: "/bar/menu",
   ogVariant: "bar",
   keywords: [
@@ -25,7 +25,7 @@ export const metadata = buildPageMetadata({
 
 export default function BarMenuPage() {
   const breadcrumb = generateBreadcrumbSchema([
-    { name: "Bar & Lounge", path: "/" },
+    { name: "Bar & Kitchen", path: "/" },
     { name: "Bar Menu", path: "/bar/menu" },
   ]);
   const barMenuSchema = generateBarMenuSchema();
@@ -64,7 +64,7 @@ export default function BarMenuPage() {
               className="inline-flex items-center gap-2 text-xs uppercase tracking-luxury text-bar-muted hover:text-bar-amber transition-colors font-semibold"
             >
               <ArrowLeft className="w-3.5 h-3.5 text-bar-amber" />
-              Back to Bar &amp; Lounge
+              Back to Bar &amp; Kitchen
             </Link>
           </div>
 
@@ -74,7 +74,7 @@ export default function BarMenuPage() {
               Botanical Mixology &amp; Spirits List
             </span>
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-bar-parchment font-normal leading-tight mb-3">
-              Bar &amp; Lounge Menu
+              Bar &amp; Kitchen Menu
             </h1>
             <p className="text-sm sm:text-base text-bar-muted font-light leading-relaxed">
               House-infused botanical cocktails, zero-proof spice refreshers, crisp bar bites, fine whiskies, wines, and draught pours. Strictly curated from our bar program.
